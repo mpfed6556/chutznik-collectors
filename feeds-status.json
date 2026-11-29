@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-29T10:49:42.367Z",
+  "lastRun": "2026-11-29T19:01:30.592Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -33,7 +33,7 @@
     "Partner": "blocked: robots.txt disallows this path",
     "HOT": "blocked: robots.txt unreachable — skipping to be safe",
     "AACI": "no feed, no scannable items, nothing in the news last 48h",
-    "Janglo": "no feed, no scannable items, nothing in the news last 48h",
+    "Janglo": "ok via page-scan (5 items) — no RSS found",
     "Gvahim": "blocked: robots.txt disallows this path",
     "AllJobs": "blocked: robots.txt disallows this path",
     "Drushim": "ok via page-scan (4 items) — no RSS found",
@@ -61,10 +61,10 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-11-29T10:49:42.363Z",
-      "sent": 1,
+      "lastRun": "2026-11-29T19:01:30.591Z",
+      "sent": 0,
       "sources": {
-        "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (1 upcoming)",
+        "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
         "Jerusalem Municipality": "blocked: robots.txt unreachable — skipping to be safe",
         "Reconnect Shiurim": "ok via https://reconnectshiurim.com/?post_type=product&feed=rss2 (10)",
@@ -82,7 +82,7 @@
         "Bloomfield Science Museum": "no events · HTTP 404",
         "Jerusalem Botanical Gardens": "no events · nothing parsed at https://www.botanic.co.il/en/",
         "Biblical Zoo": "no events · HTTP 403",
-        "Jerusalem Symphony": "no events · nothing parsed at https://www.jso.co.il/feed/",
+        "Jerusalem Symphony": "ok via https://www.jso.co.il/feed/ (10 upcoming)",
         "Janglo events": "no events · nothing parsed at https://www.janglo.net/events",
         "Secret Jerusalem": "no events · HTTP 403"
       },
@@ -213,10 +213,34 @@
         ],
         "Nefesh B'Nefesh": [
           {
-            "title": "Yud Tet Kislev celebration",
-            "date": "2026-11-29",
+            "title": "Getting hired in Tel Aviv | Olim Support Network & Tel Aviv Municipality",
+            "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/yud-tet-kislev-celebration/"
+            "link": "https://www.nbn.org.il/events/getting-hired-in-tel-aviv-olim-support-network-tel-aviv-municipality/"
+          },
+          {
+            "title": "Night Seder Program!",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/night-seder-program/"
+          },
+          {
+            "title": "OT Licensing Exam Preparatory Course",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/ot-licensing-exam-preparatory-course-2/"
+          },
+          {
+            "title": "Duality in Israel through Yaacov Agam’s Art",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/duality-in-israel-through-yaacov-agams-art-for-seniors/"
+          },
+          {
+            "title": "Whole heart torah",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/whole-heart-torah/"
           }
         ],
         "Pardes": [
@@ -284,7 +308,38 @@
         "Bloomfield Science Museum": [],
         "Jerusalem Botanical Gardens": [],
         "Biblical Zoo": [],
-        "Jerusalem Symphony": [],
+        "Jerusalem Symphony": [
+          {
+            "title": "האופרה 'העטלף' מאת שטראוס – בהפקה מלאה!",
+            "date": null,
+            "time": "",
+            "link": "https://www.jso.co.il/%d7%9c%d7%a8%d7%90%d7%a9%d7%95%d7%a0%d7%94-%d7%91%d7%99%d7%a9%d7%a8%d7%90%d7%9c-%d7%94%d7%90%d7%95%d7%a4%d7%a8%d7%94-%d7%94%d7%a2%d7%98%d7%9c%d7%a3-%d7%9e%d7%90%d7%aa-%d7%a9%d7%98%d7%a8%d7%90/"
+          },
+          {
+            "title": "סדרת המוסיקה הקאמרית",
+            "date": "2022-12-27",
+            "time": "",
+            "link": "https://www.jso.co.il/%d7%94%d7%a1%d7%93%d7%a8%d7%94-%d7%94%d7%a7%d7%90%d7%9e%d7%a8%d7%99%d7%aa/"
+          },
+          {
+            "title": "הסדרה הקלאסית",
+            "date": null,
+            "time": "",
+            "link": "https://www.jso.co.il/%d7%94%d7%a1%d7%93%d7%a8%d7%94-%d7%94%d7%a7%d7%9c%d7%90%d7%a1%d7%99%d7%aa/"
+          },
+          {
+            "title": "פסטיבל הללויה",
+            "date": "2022-12-05",
+            "time": "",
+            "link": "https://www.jso.co.il/%d7%a4%d7%a1%d7%98%d7%99%d7%91%d7%9c-%d7%94%d7%9c%d7%9c%d7%95%d7%99%d7%94/"
+          },
+          {
+            "title": "בין הפטיש למגל",
+            "date": "2023-02-04",
+            "time": "",
+            "link": "https://www.jso.co.il/%d7%91%d7%99%d7%9f-%d7%94%d7%a4%d7%98%d7%99%d7%a9-%d7%9c%d7%9e%d7%92%d7%9c/"
+          }
+        ],
         "Janglo events": [],
         "Secret Jerusalem": []
       }
