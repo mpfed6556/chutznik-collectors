@@ -1587,7 +1587,7 @@ const BABYSIT_RE2 = new RegExp('\\b(?:watch|take care of|look(?:ing)? after|mind
 const SELFAD_RE = /\b(?:i'?m|i am|we are|we'?re)\s+(?:currently\s+|also\s+)?available\b|\bavailable\s+(?:today|tonight|tomorrow|this|to|for)\b|\blooking for (?:babysitting|cleaning|work|a job|jobs|hours)\b|\bseminary girls?\b.*\b(?:available|looking)\b/i;
 // ── Cleaners: the same idea, a second shared thread (Miriam, 8 Sep 2026) ────
 const CLEAN_ID = 'wa_CLEANERS';
-const CLEAN_RE = /\bclean(?:er|ers|ing)\b|\bclean(?:ing)? (?:lady|ladies|help|woman|women|girl|person|job|jobs|work)\b|house ?keep(?:er|ers|ing)|\bmaid\b|\bozeret\b|עוזרת(?:\s*בית)?|מנק[הה]|נ?ניקיון|נקיון|house ?help|domestic help|\bhelp (?:with|around) the house\b|\bhousework\b|\bironing\b|\bkitchen help\b|\bfolding laundry\b|\borganiz(?:ing|er)\s+(?:help|my|the|your)\b/i;
+const CLEAN_RE = /\bclean(?:er|ers|ing)\b|\b(?:available|able|happy|free|looking|love|like) to clean\b|\bto clean (?:homes?|houses?|apartments?|your|for)\b|\bclean(?:ing)? (?:lady|ladies|help|woman|women|girl|person|job|jobs|work)\b|house ?keep(?:er|ers|ing)|\bmaid\b|\bozeret\b|עוזרת(?:\s*בית)?|מנק[הה]|נ?ניקיון|נקיון|house ?help|domestic help|\bhelp (?:with|around) the house\b|\bhousework\b|\bironing\b|\bkitchen help\b|\bfolding laundry\b|\borganiz(?:ing|er)\s+(?:help|my|the|your)\b/i;
 const NOT_CLEAN_RE = /dry[- ]?clean|carpet|upholster|window[- ]clean|clean(?:ing)? (?:fee|included|supplies|products?|robot|machine)|\bfor sale\b|\bvacuum\b|\bteeth\b|clean eating|\bclean (?:apartment|apt|flat|room|house|unit|condition)\b|\bgutter|\bduct|\bsofa clean|\bcouch/i;
 const THREAD_DEFS = {
   [BABYSIT_ID]: { title: 'Babysitting in Jerusalem — requests & sitters available',
