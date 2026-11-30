@@ -3293,6 +3293,9 @@ async function start() {
   const sock = makeWASocket({
     version, auth: state, logger: pino({ level: 'silent' }),
     syncFullHistory: false, markOnlineOnConnect: false,
+    // the library stalls up to a minute right after connecting (30 Nov 2026, after the store contacts were saved on the phone):
+    // the line is counted as lost only after two minutes of silence, so the work can finish instead of starting again forever
+    keepAliveIntervalMs: 120000, defaultQueryTimeoutMs: 120000,
     msgRetryCounterCache: retryCache,
     getMessage: async (key) => { const e = key && SENT_CACHE[key.id]; if (e) { log('🔁 a phone asked again for message ' + key.id + ' — sent it once more'); return e.m; } return undefined; },
     // a pairing code is accepted only from a browser WhatsApp knows (27 Oct 2026: "Couldn't link device" with the old made-up name)
