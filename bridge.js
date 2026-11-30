@@ -3332,6 +3332,7 @@ function watchSlowDecrypt(sock) {
   } catch (e) {}
 }
 async function start() {
+  global._wlogN = 0;
   try { asideSlowSessions(); } catch (e) {}
   profileOnce('connect').catch(() => {});
   global._conn = { at: Date.now(), upserts: 0, msgs: 0, hist: 0, histMsgs: 0, frames: 0 }; global._lagMax = 0;
@@ -3342,7 +3343,8 @@ async function start() {
   if (!version) { try { ({ version } = await fetchLatestBaileysVersion()); } catch (e) {} }
   log('🔢 WhatsApp Web version: ' + (version ? version.join('.') : 'the library default'));
   const sock = makeWASocket({
-    version, auth: state, logger: pino({ level: 'silent' }),
+    // the library's own warnings go to the log for a while (30 Nov 2026: messages opened but never handed over), at most 40 per connection
+    version, auth: state, logger: (Date.now() < Date.parse('2026-12-02T00:00:00Z')) ? pino({ level: 'warn' }, { write: (line) => { try { global._wlogN = (global._wlogN || 0) + 1; if (global._wlogN > 40) return; const j = JSON.parse(line); const m = String(j.msg || '') + (j.err ? ' · ' + String(j.err.message || j.err).slice(0, 120) : '') + (j.key ? ' · ' + String(j.key.remoteJid || '').slice(-18) : ''); log('📚 ' + (j.level >= 50 ? 'error' : 'warn') + ': ' + m.slice(0, 220)); } catch (e) {} } }) : pino({ level: 'silent' }),
     syncFullHistory: false, markOnlineOnConnect: false,
     // the library stalls up to a minute right after connecting (30 Nov 2026, after the store contacts were saved on the phone):
     // the line is counted as lost only after two minutes of silence, so the work can finish instead of starting again forever
@@ -3404,6 +3406,7 @@ async function start() {
       clearTimeout(global._dropReset); global._dropReset = setTimeout(() => { global._dropN = 0; }, 10 * 60000);
       global._loggedOut = 0; global._pairCount = 0; global._pairCode = null; global._pairUntil = 0; pairIdleStop(); try { fs.unlinkSync(path.join(__dirname, 'pair-state.json')); } catch (e) {}
       try { const me = String(sock.user && sock.user.id || '').split(':')[0].replace(/\D/g, ''); if (me) fs.writeFileSync(path.join(__dirname, 'my-number.txt'), me); } catch (e) {}
+      try { log('🪪 this device: ' + String(sock.user && sock.user.id || '') + ' · lid ' + String(sock.user && sock.user.lid || '') + ' · app-state key ' + (state.creds && state.creds.myAppStateKeyId ? 'yes' : 'NO')); } catch (e) {}
       log('✅ Connected. Watching ALL groups. History for the last ' + HOURS + 'h arrives on its own; live messages reach the site within seconds.');
       if (wasOut || global._qrMode) { try { sendStatus(); } catch (e) {} }
       // linked at the console: this one ends by itself after a few seconds and the pasted line starts the bridge the usual way
