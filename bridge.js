@@ -3418,7 +3418,10 @@ async function start() {
       // (26 Nov 2026) — nothing to press, and never two bridges on one link
       if (global._qrMode) { global._qrMode = false; console.log('\n✅ Linked by QR. Wait: the bridge starts by itself in a few seconds. Nothing more to press.\n   (If the prompt comes back and no table appears, type:   pm2 start all )\n');
         setTimeout(async () => { try { await flush(); } catch (e) {} try { sock.end(undefined); } catch (e) {} setTimeout(() => process.exit(0), 1500); }, 8000); }
-      global._linkedAt = Date.now();
+      // the gentle start is for a new link only (30 Nov 2026: it began again at every reconnect, so with the line dropping every few
+      // minutes the backlog waited ten minutes each time); a reconnect reads what is waiting at once
+      if (wasOut || !global._openedOnce) global._linkedAt = Date.now(); else { global._linkedAt = 0; setTimeout(() => { releaseHistory(sock).catch(() => {}); }, 3000); }
+      global._openedOnce = true;
       // a safety: if the library is still holding messages back a minute and a half after connecting, let them through
       setTimeout(() => { try { if (global._sock === sock && global._conn && !global._conn.upserts) { sock.ev.flush(); log('🚿 nothing handed over 25 s after connecting — released what the library was holding'); } } catch (e) {} }, 25 * 1000);
       setTimeout(async () => { await refreshLids(sock); await backfillContacts(); }, GENTLE_MS + 8000);   // gentle start: after the window
