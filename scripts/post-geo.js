@@ -177,7 +177,7 @@ const VENUES = [
   // places posts name as where a thing is held (Miriam, 30 Nov 2026, a women's evening "at the Nevat Yisrael pool" that stood on
   // its organiser's office: "It's a pool. Make it on map and location here. And find all other such kind of things and find
   // their location"). Each spot is the place's own on OpenStreetMap (looked up 30 Nov 2026) or its address in the map's book.
-  ['Nevat Yisrael pool', /\bnev[ao]t (?:y|i)sr[ae]{1,2}l\b|\bnavat yisrael\b|\bneot yisrael pool\b|בריכת נוות ישראל/i, 'שמואל הנביא', '24'],
+  ['Nevat Yisrael pool', /\bn[ae]v[ao]t y?isr[ae]{1,2}l\b|\bneot y?isr[ae]{1,2}l pool\b|בריכת נוות ישראל/i, 'שמואל הנביא', '24'],
   ['National Library', /\bnational library\b|הספרי?יה הלאומית/i, 31.776615, 35.203266],
   ['Muslala Rooftop', /\bmuslala\b|מוסללה/i, 31.784107, 35.214531],
   ['Hadassah Ein Kerem', /\bhadass?ah?,? ein k[ae]rem\b|הדסה עין כרם|\btenn?enbaum hall\b|אולם טננבאום/i, 31.764957, 35.150017],
