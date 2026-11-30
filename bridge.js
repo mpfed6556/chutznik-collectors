@@ -3282,7 +3282,29 @@ function paired(c) { return !!(c && (c.registered || c.account)); }
 // what the bridge is doing in the minute before WhatsApp drops it (30 Nov 2026: every connection dropped ~55 s after it opened,
 // 408 — no word from WhatsApp for 35 s): the event loop's longest stall and what arrived, logged with each drop
 if (!global._lagMon) { global._lagMon = true; let last = Date.now(); setInterval(() => { const now = Date.now(); const lag = now - last - 1000; last = now; if (lag > (global._lagMax || 0)) global._lagMax = lag; if (lag > 5000) log('⏱️ the bridge was busy for ' + Math.round(lag / 1000) + ' s (nothing else could run)'); }, 1000).unref(); }
+// a CPU profile of the first 70 s of a connection, its busiest code written to the log (30 Nov 2026, the minute-long stall)
+async function profileOnce(tag) {
+  if (global._profBusy || (global._profN || 0) >= 3) return; global._profBusy = true; global._profN = (global._profN || 0) + 1;
+  try {
+    const inspector = require('inspector'); const ses = new inspector.Session(); ses.connect();
+    const post = (m, p) => new Promise((ok, no) => ses.post(m, p || {}, (e, r) => e ? no(e) : ok(r)));
+    await post('Profiler.enable'); await post('Profiler.setSamplingInterval', { interval: 2000 }); await post('Profiler.start');
+    await new Promise((ok) => setTimeout(ok, 70000));
+    const { profile } = await post('Profiler.stop'); ses.disconnect();
+    const byId = new Map(profile.nodes.map((n) => [n.id, n])); const self = new Map(); const dt = profile.timeDeltas || [];
+    (profile.samples || []).forEach((id, i) => { const n = byId.get(id); if (!n) return; const cf = n.callFrame; const k = (cf.functionName || '(anon)') + ' ' + String(cf.url || '').replace(/^.*node_modules\//, '').replace(/^file:\/\/.*\//, '') + ':' + (cf.lineNumber + 1); self.set(k, (self.get(k) || 0) + (dt[i] || 0)); });
+    // the stack under the busiest: who called it (three levels up)
+    const parent = new Map(); for (const n of profile.nodes) for (const c of (n.children || [])) parent.set(c, n);
+    const top = [...self.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+    log('🧪 profile (' + tag + '): ' + top.map(([k, v]) => k + ' ' + Math.round(v / 1e6) + 's').join(' | '));
+    let best = null, bestT = 0; const per = new Map(); (profile.samples || []).forEach((id, i) => per.set(id, (per.get(id) || 0) + (dt[i] || 0)));
+    for (const [id, t] of per) if (t > bestT) { bestT = t; best = id; }
+    const chain = []; let n = byId.get(best); for (let i = 0; n && i < 9; i++) { const cf = n.callFrame; chain.push((cf.functionName || '(anon)') + '@' + String(cf.url || '').replace(/^.*node_modules\//, '').replace(/^file:\/\/.*\//, '') + ':' + (cf.lineNumber + 1)); n = parent.get(n.id); }
+    log('🧪 busiest stack: ' + chain.join(' ← '));
+  } catch (e) { log('🧪 profile failed: ' + (e && e.message)); } finally { global._profBusy = false; }
+}
 async function start() {
+  profileOnce('connect').catch(() => {});
   global._conn = { at: Date.now(), upserts: 0, msgs: 0, hist: 0, histMsgs: 0, frames: 0 }; global._lagMax = 0;
   const { state, saveCreds } = await useMultiFileAuthState(path.join(__dirname, 'baileys_auth'));
   // the WhatsApp Web version is asked of WhatsApp itself first (30 Nov 2026: the library's own number had fallen far behind and
