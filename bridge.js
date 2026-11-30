@@ -3394,6 +3394,7 @@ async function start() {
   const onDemand = !!(global._loggedOut && (global._pairPhoneReq || savedNumber) && (global._pairUntil || 0) > Date.now());
   let pairAsked = false;
   sock.ev.on('connection.update', (u) => {
+    try { if (u.receivedPendingNotifications === true) log('📥 WhatsApp says the waiting messages have all been handed over'); } catch (e) {}
     if (u.qr && pairPhone && !state.creds.registered && !pairAsked && (process.env.PAIR_PHONE || onDemand)) {
       pairAsked = true;
       setTimeout(async () => {
@@ -3419,7 +3420,7 @@ async function start() {
         setTimeout(async () => { try { await flush(); } catch (e) {} try { sock.end(undefined); } catch (e) {} setTimeout(() => process.exit(0), 1500); }, 8000); }
       global._linkedAt = Date.now();
       // a safety: if the library is still holding messages back a minute and a half after connecting, let them through
-      setTimeout(() => { try { if (global._sock === sock && global._conn && !global._conn.upserts) { sock.ev.flush(); log('🚿 nothing handed over 90 s after connecting — released what the library was holding'); } } catch (e) {} }, 90 * 1000);
+      setTimeout(() => { try { if (global._sock === sock && global._conn && !global._conn.upserts) { sock.ev.flush(); log('🚿 nothing handed over 25 s after connecting — released what the library was holding'); } } catch (e) {} }, 25 * 1000);
       setTimeout(async () => { await refreshLids(sock); await backfillContacts(); }, GENTLE_MS + 8000);   // gentle start: after the window
       setTimeout(() => { releaseHistory(sock).catch(() => {}); }, GENTLE_MS + 30000);
       if (!global._lidTimer) global._lidTimer = setInterval(async () => { try { await refreshLids(global._sock); await backfillContacts(); } catch (e) {} }, 60 * 60 * 1000);
