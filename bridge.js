@@ -3173,6 +3173,29 @@ async function handleMessages(sock, messages, label) {
   for (const m of messages) {
     try {
       const jid = m.key?.remoteJid || '';
+      // ── WhatsApp Status (Miriam, 30 Nov 2026: "Will you be able to review WhatsApp status like ur doing [the groups]?").
+      //    A contact's Status reaches this number when each has the other saved. It is read like a group message, as the
+      //    chat "WhatsApp Status": only a Status that reads as an advert or a notice (a sale, an event, a service, with a
+      //    phone or a link) goes on, and the site's reader decides on it like any group advert. Its own Status, a STOP
+      //    from the person, and anything personal (no advert words) are left out; nothing is ever sent or marked as seen.
+      if (jid === 'status@broadcast') {
+        try {
+          if (!m.message || (m.key && m.key.fromMe) || label !== 'live') continue;
+          const sid = 's_' + (m.key.id || ''); if (SEEN.has(sid)) continue; SEEN.add(sid);
+          const ts = Number(m.messageTimestamp || 0) * 1000; if (ts && ts < cutoff) continue;
+          const it = await intake(sock, m, 'WhatsApp Status');
+          if (!it.body && !it.media) continue;
+          // stricter than a group: a picture with a word or two is someone's own photo, not an advert; it needs advert words, a phone or a link
+          { const t = String(it.body || '') + ' ' + String(it.docText || ''); const ad = !(NEWS_RE.test(t) && !AD_RE.test(t)) && (AD_RE.test(t) || phonesInText(t).length > 0 || /https?:\/\//.test(t)) && isAdvertText(t, false);
+            if (!ad) { log('⊘ WhatsApp Status · ' + (it.sender || '?') + ': not an advert, left out'); continue; } }
+          if (isOptedOut(it)) continue;
+          buffersPush('WhatsApp Status', it); n++;
+          try { if (SL) SL.memoryPush({ src: 'whatsapp', group: 'WhatsApp Status', ts: ts || Date.now(), author: it.sender || '', text: String(it.body || '') + (it.docText ? '\n' + String(it.docText) : '') }); } catch (e) {}
+          log('💬 WhatsApp Status · ' + it.sender + ' · ' + it.kind + (it.media ? ' 📷' : ''));
+          if (!global._fast) { global._fast = true; setTimeout(() => { log('⚡ sending…'); flush(); }, 10000); }
+        } catch (e) {}
+        continue;
+      }
       if (!jid.endsWith('@g.us')) {
         // a private reply: "STOP" means never message -- or post -- this person again
         try {
