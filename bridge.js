@@ -3420,7 +3420,7 @@ async function start() {
         setTimeout(async () => { try { await flush(); } catch (e) {} try { sock.end(undefined); } catch (e) {} setTimeout(() => process.exit(0), 1500); }, 8000); }
       // the gentle start is for a new link only (30 Nov 2026: it began again at every reconnect, so with the line dropping every few
       // minutes the backlog waited ten minutes each time); a reconnect reads what is waiting at once
-      if (wasOut || !global._openedOnce) global._linkedAt = Date.now(); else { global._linkedAt = 0; setTimeout(() => { releaseHistory(sock).catch(() => {}); }, 3000); }
+      if (wasOut || global._qrMode) global._linkedAt = Date.now(); else { global._linkedAt = 0; setTimeout(() => { releaseHistory(sock).catch(() => {}); }, 3000); }
       global._openedOnce = true;
       // a safety: if the library is still holding messages back a minute and a half after connecting, let them through
       setTimeout(() => { try { if (global._sock === sock && global._conn && !global._conn.upserts) { sock.ev.flush(); log('🚿 nothing handed over 25 s after connecting — released what the library was holding'); } } catch (e) {} }, 25 * 1000);
