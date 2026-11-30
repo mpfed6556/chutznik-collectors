@@ -3303,7 +3303,33 @@ async function profileOnce(tag) {
     log('🧪 busiest stack: ' + chain.join(' ← '));
   } catch (e) { log('🧪 profile failed: ' + (e && e.message)); } finally { global._profBusy = false; }
 }
+// a contact whose encryption session has gone bad makes one message take about a minute to open, and WhatsApp drops the line
+// before it is done, then hands the same message over again (30 Nov 2026: nothing came in from 16:15 UTC). Such a sender is
+// noted; before the next connection their session files are set aside (never deleted) and WhatsApp builds a fresh one.
+const SLOW_FILE = path.join(__dirname, 'slow-senders.json');
+function asideSlowSessions() {
+  let slow = {}; try { slow = JSON.parse(fs.readFileSync(SLOW_FILE, 'utf8')); } catch (e) { return; }
+  const dir = path.join(__dirname, 'baileys_auth'), aside = path.join(dir, 'slow-sessions'); let moved = 0;
+  try { fs.mkdirSync(aside, { recursive: true }); } catch (e) {}
+  for (const jid of Object.keys(slow)) {
+    const user = String(jid).split('@')[0].split(':')[0]; if (!user || !/^[\w.-]+$/.test(user)) continue;
+    let files = []; try { files = fs.readdirSync(dir).filter((f) => f.startsWith('session-' + user + '.') || f.startsWith('session-' + user + '_')); } catch (e) {}
+    for (const f of files) { try { fs.renameSync(path.join(dir, f), path.join(aside, f + '.' + Date.now())); moved++; } catch (e) {} }
+    log('🔧 ' + jid + ': a message from them took ' + Math.round(slow[jid] / 1000) + ' s to open — their ' + files.length + ' session file(s) set aside, WhatsApp makes a fresh one');
+  }
+  try { fs.unlinkSync(SLOW_FILE); } catch (e) {}
+  return moved;
+}
+function watchSlowDecrypt(sock) {
+  try {
+    const repo = sock.signalRepository; if (!repo || repo._czkWrapped || typeof repo.decryptMessage !== 'function') return;
+    const orig = repo.decryptMessage.bind(repo); repo._czkWrapped = true;
+    repo.decryptMessage = async (o) => { const t = Date.now(); try { return await orig(o); } finally { const ms = Date.now() - t;
+      if (ms > 4000) { let slow = {}; try { slow = JSON.parse(fs.readFileSync(SLOW_FILE, 'utf8')); } catch (e) {} const j = String((o && o.jid) || '?'); slow[j] = Math.max(slow[j] || 0, ms); try { fs.writeFileSync(SLOW_FILE, JSON.stringify(slow)); } catch (e) {} log('🐢 a message from ' + j + ' took ' + Math.round(ms / 1000) + ' s to open'); } } };
+  } catch (e) {}
+}
 async function start() {
+  try { asideSlowSessions(); } catch (e) {}
   profileOnce('connect').catch(() => {});
   global._conn = { at: Date.now(), upserts: 0, msgs: 0, hist: 0, histMsgs: 0, frames: 0 }; global._lagMax = 0;
   const { state, saveCreds } = await useMultiFileAuthState(path.join(__dirname, 'baileys_auth'));
@@ -3324,6 +3350,7 @@ async function start() {
     browser: (baileys.Browsers && baileys.Browsers.macOS) ? baileys.Browsers.macOS('Chrome') : ['Mac OS', 'Chrome', '14.4.1'],
   });
   global._sock = sock;
+  watchSlowDecrypt(sock);
   // ── Never a WhatsApp message from the site (Miriam, 27 Oct 2026, the account put under review): the socket itself refuses
   //    to send — poster notes, reply notes, the outbox, codes, sheets, lists, all of it — unless WA_SEND is 'on' in the
   //    site settings. Reading the groups goes on as before.
