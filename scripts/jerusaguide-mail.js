@@ -469,6 +469,72 @@ async function postFlyer(client, uid, mid, subject, text, who, whoName, opts, lo
   return { url: site + '/israel/post/up_' + id, kind };
 }
 
+// ── Events and sales announced to the group go up on Chutznik (Miriam, 30 Nov 2026: "why do I feel like you haven't been
+//    posting any events or sales"). Until now a group message became a post only as a picture flyer, and only while the notes
+//    to posters were live; with the notes off nothing went up at all (two posts in two months). Now every first post that
+//    announces an event or a sale is handed to the site's reader like a WhatsApp advert: it gives the title and the section and
+//    says whether it goes up or waits for Miriam. Nobody is written to for it, nothing is taken in on Shabbos, the group is
+//    never named, a post with no way to reach the advertiser is left out, and the same advert again within two weeks is too.
+const SALE_WORDS = /\b(?:for sale|on sale|selling|sale\b|price drop|price reduc\w+|\d{1,2}\s?% ?off|percent off|discount(?:ed|s)?|clearance|pop[- ]?up (?:shop|sale|store)|stock sale|sample sale|end of season|grand opening|new collection|special (?:price|offer)|taking orders)\b/i;
+const AD_NOT = /\b(?:looking for|looking to buy|iso\b|in search of|wanted|wtb\b|seeking|anyone (?:know|have|has|selling|sell)|does anyone|where can i|recommend\w*|any (?:ideas?|leads?|advice)|need(?:ed|s)? (?:a|an|some|to)\b|lost\b|found\b)/i;
+const ADS_FILE = path.join(__dirname, '..', 'jg-ads.json');   // poster + subject → when it went to the site
+let ADS = {}; try { ADS = JSON.parse(fs.readFileSync(ADS_FILE, 'utf8')) || {}; } catch (e) {}
+const saveAds = () => { try { const cut = Date.now() - 60 * 86400000; for (const k of Object.keys(ADS)) if ((ADS[k] || 0) < cut) delete ADS[k]; fs.writeFileSync(ADS_FILE, JSON.stringify(ADS)); } catch (e) {} };
+const adKey = (who, subject) => String(who || '').toLowerCase() + '|' + String(subject || '').toLowerCase().replace(/[^a-z0-9\u0590-\u05ff]+/g, ' ').trim().slice(0, 60);
+let adsDay = '', adsToday = 0;
+const noJg = (v) => String(v || '').replace(/^\s*(?:hello|hi|hey|dear|shalom|good (?:morning|evening))[\s,]+(?:dear\s+|all\s+)?jerusa?guide(?:rs|\s+(?:team|members|friends|group|family))?\s*[,!.:;-]*[ \t]*\n*/i, '')
+  .replace(/^.*\b(?:advertise|post|share|publish)\b[^\n]{0,40}\bjerusa?guide\b[^\n]*\n+/im, '')
+  .replace(/\s+(?:on|in|to|from|via|at|through)\s+(?:the\s+)?jerusa?guide(?:\s+group)?\b/gi, '').replace(/\bjerusa?guide(?:\s+group)?\b[\s:,-]*/gi, '').replace(/[ \t]{2,}/g, ' ').trim().replace(/^[a-z]/, (c) => c.toUpperCase());
+function groupAdKind(subject, text, c) {
+  const subj = String(subject || ''), body = String(text || ''), all = subj + '\n' + body;
+  if (body.replace(/\s+/g, ' ').trim().length < 25) return '';                     // "Bump", a bare link
+  if (c && (c.kind === 'rental' || c.kind === 'job' || c.kind === 'recommend')) return '';   // those have their own way
+  const head = subj + '\n' + body.split('\n').slice(0, 3).join('\n');
+  if (/\?/.test(subj) || AD_NOT.test(head)) return '';                               // someone asking, not announcing
+  if (/\bon (?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,? .{4,80}\bwrote:/i.test(body) || /\?\s*$/.test(body.split('\n')[0] || '')) return '';   // an answer in a thread, or a question back
+  if (EVENT_WORDS.test(all) && DATE_WORDS.test(all) && !SALE_WORDS.test(subj)) return 'event';
+  if (SALE_WORDS.test(subj) || SALE_WORDS.test(body.slice(0, 400))) return 'sale';
+  return '';
+}
+async function postGroupAd(client, uid, mid, subject, text, who, whoName, when, hasPic, kind, opts, log) {
+  const site = (opts && opts.site) || SITE, key = opts && opts.ingestKey; if (!key || typeof opts.post !== 'function') return false;
+  const today = new Date().toISOString().slice(0, 10); if (today !== adsDay) { adsDay = today; adsToday = 0; }
+  if (adsToday >= 40) return false;
+  const k = adKey(who, subject); if (ADS[k] && Date.now() - ADS[k] < 14 * 86400000) { log('📬 group advert: the same one from this poster went up ' + Math.round((Date.now() - ADS[k]) / 86400000) + ' day(s) ago, left out · "' + String(subject).slice(0, 50) + '"'); return false; }
+  const title = noJg(subject).slice(0, 90); let memo = noJg(String(text || '').replace(/\s*\[image:[^\]]*\]/gi, '').replace(/\n{3,}/g, '\n\n').trim()).slice(0, 1500);
+  if (/jerusa?guide/i.test(title + ' ' + memo)) return false;                       // the group is never named on the site
+  // a way to reach the advertiser that she printed herself: a phone, a link or an address in her own words
+  const flat = memo.replace(/(\w)@(\w[\w-]*)\. (com|net|org|il)\b/g, '$1@$2.$3').replace(/(https?:\/\/[\w.-]+)\. (com|net|org|il|co)\b/g, '$1.$2');
+  const phone = (flat.match(/(?:\+?972[\s-]?|0)(?:5\d|[2-9])[\s-]?\d{3}[\s-]?\d{4}/) || flat.match(/\+?1?[\s-]?\(?\d{3}\)?[\s-]\d{3}[\s-]\d{4}/) || [''])[0];
+  const url = (flat.match(/https?:\/\/[^\s<>"]+/) || [''])[0].replace(/[).,]+$/, '');
+  const mail = (flat.match(/[\w.+-]+@(?!googlegroups)[\w-]+\.[\w.]+/) || [''])[0].replace(/\.$/, '');
+  const reach = !!(phone || mail || (url && !/chat\.whatsapp\.com/i.test(url)));   // a group invite is not a way to reach anyone
+  if (!reach && !hasPic) { log('📬 group advert: no phone, link or address in it, left out · "' + title.slice(0, 50) + '"'); return false; }
+  const id = 'jg_' + require('crypto').createHash('sha1').update(mid).digest('hex').slice(0, 14);
+  const H = { 'Content-Type': 'application/json', 'x-ingest-key': key, 'User-Agent': 'chutznik-bridge' };
+  const attachments = []; let rough = '';
+  if (hasPic) { try {
+    const msg = await client.fetchOne(uid, { source: true }, { uid: true });
+    if (msg && msg.source && msg.source.length <= 12e6) { const { simpleParser } = require('mailparser'); const pics = await flyerPics(await simpleParser(msg.source));
+      for (let i = 0; i < pics.length; i++) { try { const r = await fetch(site + '/api/save-attachment', { method: 'POST', headers: H, body: JSON.stringify({ postId: id, index: i, mime: pics[i].mime, base64: pics[i].content.toString('base64') }), signal: AbortSignal.timeout(60000) });
+        const j = await r.json().catch(() => ({})); if (r.ok && j && j.url) attachments.push({ url: j.url, name: 'flyer.jpg' }); } catch (e) {} }
+      try { if (pics[0] && global._OS && global._OS.ocrBuffer) rough = await Promise.race([global._OS.ocrBuffer(Buffer.from(pics[0].content)), new Promise((r) => setTimeout(() => r(''), 20000))]) || ''; } catch (e) {} }
+  } catch (e) {} }
+  // no contact in her words: the flyer must carry it (its words are read here), or it is an event whose flyer says where and when
+  const picPhone = (String(rough).match(/(?:\+?972[\s-]?|0)(?:5\d|[2-9])[\s-]?\d{3}[\s-]?\d{4}/) || [''])[0];
+  if (!reach && !(attachments.length && (picPhone || kind === 'event'))) { log('📬 group advert: nothing to reach the advertiser by, left out · "' + title.slice(0, 50) + '"'); return false; }
+  const nm = String(whoName || '').trim().split(/\s+/); const author = (!nm[0] || /jerusa?guide|@/i.test(String(whoName))) ? '' : (nm.length > 1 && /^[A-Za-z\u0590-\u05ff]/.test(nm[nm.length - 1]) ? nm[0] + ' ' + nm[nm.length - 1][0].toUpperCase() + '.' : nm[0]).slice(0, 40);
+  const area = areaOf(subject + ' ' + memo);
+  const item = { id, source: 'email', group: '', title: title || (kind === 'event' ? 'Event' : 'For sale'), memo, types: [kind === 'event' ? 'Events' : (/\b(?:for sale|selling|pfs)\b/i.test(subject + ' ' + memo.slice(0, 200)) && !isBusinessAd(subject, memo) ? 'For Sale' : 'Company / Organization / Store / Group')],
+    area: 'Jerusalem & Surrounding', communities: area ? [area] : [], author, contactPhone: (phone || picPhone).replace(/[\s()-]/g, ''), contactWebsite: url && !/chat\.whatsapp\.com/i.test(url) ? url : (mail && !phone ? 'mailto:' + mail : ''),
+    claimEmail: who, created: Math.min(Number(when) || Date.now(), Date.now()), status: 'pending', attachments, dedupeKey: 'jg|' + id, ...(rough ? { picText: rough, picVia: 'ocr' } : {}) };
+  ADS[k] = Date.now(); saveAds(); adsToday++;
+  // the site's reader and the post itself take their time: the round does not wait for them
+  Promise.resolve().then(() => opts.post(item)).then((ok) => { if (!ok) { delete ADS[k]; saveAds(); } }).catch(() => {});
+  log('📬 group advert: ' + (kind === 'event' ? 'an event' : 'a sale') + ' handed to the site\'s reader · "' + item.title.slice(0, 60) + '"' + (attachments.length ? ' · ' + attachments.length + ' picture(s)' : ''));
+  return true;
+}
+
 function noteFor(c, ctx) {
   if (c && c.kind === 'recommend') return null;   // never: "Feel free to share Reply all…" (Miriam, 29 Oct 2026: "This is embarrassing")
   const kind = c.kind === 'recommend' ? 'recommend' : c.kind === 'business' ? 'business' : c.kind === 'job' ? 'job' : c.seek ? 'rental_seek' : 'rental_offer';
@@ -711,6 +777,8 @@ async function run(log, opts) {
       const whoName = String(parsed.from && parsed.from.value && parsed.from.value[0] && parsed.from.value[0].name || '').replace(/\s*via\s+.*$/i, '').trim();
       if (!NOPUSH.has(mid)) try { if (link) link.memoryPush({ src: 'jerusaguide', group: 'jerusaguide', ts: when, author: whoName || who, title: subject, text }); } catch (e) {}
       if (!NOPUSH.has(mid) && looksLikeQuestion(subject, text, c)) { leads.push({ id: mid, group: 'jerusaguide', text: (subject + '\n' + text).trim().slice(0, 700), name: whoName, email: who, at: when }); rep.leads = (rep.leads || 0) + 1; }
+      // an event or a sale announced to the group goes up on Chutznik, whatever the notes are set to (30 Nov 2026)
+      if (!isReply && !shabbos && !NOPUSH.has(mid) && opts && opts.post) { try { const ak = groupAdKind(subject, text, c); if (ak && await postGroupAd(client, uid, mid, subject, text, who, whoName, when, hasPic, ak, opts, log)) rep.ads = (rep.ads || 0) + 1; } catch (e) { log('📬 group advert: ' + (e && e.message)); } }
       if (notesOff) { skipped++; why('notes are off'); continue; }
       // only people posting or seeking a rental are written to — not jobs, not other questions (Miriam, 23 Oct 2026)
       // a first post with a picture that is not a question: a flyer (an event or a business), read and posted for them
@@ -751,6 +819,29 @@ async function run(log, opts) {
       else { sent -= suggestions.length; for (const x of suggestions) SEEN.delete(x.mid); }
     }
     if (leads.length) { const link = (opts && opts.link) || LINK; try { if (link) await link.leadsPush(leads); } catch (e) {} }
+    // once: the events and sales of the last three days, which were read while nothing went up — a few each round, first posts
+    // only, picked by their subject lines so the rest of the mailbox is not read again
+    if (complete && !shabbos && opts && opts.post && Date.now() - roundStart < 120 * 1000) { try {
+      const BF = path.join(__dirname, '..', 'jg-ads-backfill-1130.json'); let bf = null; try { bf = JSON.parse(fs.readFileSync(BF, 'utf8')); } catch (e) {}
+      if (!bf || bf.uv !== uv) {
+        const since3 = new Date(Date.now() - 72 * 3600 * 1000); let ids = [];
+        for (const base of [{ from: GROUP }, { to: GROUP }, { cc: GROUP }, { header: { 'List-ID': GROUP_KEY } }]) { let found = []; try { found = await client.search(Object.assign({ since: since3 }, base), { uid: true }) || []; } catch (e) {} for (const u of found) if (!ids.includes(u)) ids.push(u); }
+        const list = []; if (ids.length) { for await (const m of client.fetch(ids.join(','), { uid: true, envelope: true }, { uid: true })) { const env = m.envelope || {}; const sj = String(env.subject || '');
+          if (/^\s*(?:re|fw|fwd)\s*:/i.test(sj)) continue; const cl = sj.replace(/\[[^\]]*\]\s*/g, '').trim(); if (/\?/.test(cl) || AD_NOT.test(cl)) continue;
+          if (!(SALE_WORDS.test(cl) || EVENT_WORDS.test(cl))) continue; list.push({ uid: m.uid, mid: 'jg_' + String(env.messageId || m.uid).replace(/[<>\s]/g, '').slice(0, 80) }); } }
+        bf = { uv, at: Date.now(), list }; fs.writeFileSync(BF, JSON.stringify(bf)); log('📬 group adverts: looking back three days, ' + list.length + ' to read');
+      }
+      let did = 0;
+      for (const x of bf.list) { if (x.done) continue; if (did >= 5 || Date.now() - roundStart > 150 * 1000) break; did++; x.done = true;
+        try { const msg = await client.fetchOne(x.uid, { source: { maxLength: 48000 } }, { uid: true }); if (!msg || !msg.source) continue; const hasPic = /Content-Type:\s*image\/(?:jpe?g|png|webp|gif)/i.test(msg.source.toString('latin1')); const parsed = await simpleParser(msg.source);
+          const who = posterAddress(parsed); if (!who || ours.has(who) || neverWrite(who, '')) continue;
+          const when = (parsed.date && new Date(parsed.date).getTime()) || Date.now(); let onShabbos = false; try { onShabbos = require('./shabbos.js').isShabbos(when); } catch (e) {} if (onShabbos) continue;
+          const subject = String(parsed.subject || '').replace(/\[[^\]]*\]\s*/g, '').trim(); const text = freshText(cleanText(parsed.text || (parsed.html ? String(parsed.html).replace(/<[^>]+>/g, ' ') : '')));
+          const whoName = String(parsed.from && parsed.from.value && parsed.from.value[0] && parsed.from.value[0].name || '').replace(/\s*via\s+.*$/i, '').trim();
+          const c = classify(subject, text); const ak = groupAdKind(subject, text, c); if (ak && await postGroupAd(client, x.uid, x.mid, subject, text, who, whoName, when, hasPic, ak, opts, log)) rep.ads = (rep.ads || 0) + 1;
+        } catch (e) {} }
+      if (did) fs.writeFileSync(BF, JSON.stringify(bf));
+    } catch (e) { log('📬 group adverts, looking back: ' + (e && e.message)); } }
     // the high-water mark moves only when every new message was read: a round cut short reads the rest next time
     if (complete && uv && maxUid > hw) { HIGH[uv] = maxUid; saveHigh(); }
     if (rejudgeOk && global._jgRejudge) { try { const R = global._jgRejudge; for (const x of R.list) if (R.todo.has(x.mid) && SEEN.has(x.mid)) x.done = true;
@@ -847,7 +938,7 @@ async function outreachTick() {
 // OFF (28 Oct 2026, Miriam: "i dont want it to go from that email. send them through resend") — runs only with OUTREACH_GMAIL=on
 if (require.main !== module && process.env.OUTREACH_GMAIL === 'on') { const t = setInterval(outreachTick, 45 * 1000); if (t.unref) t.unref(); }
 
-module.exports = { run, approve, neverWrite, flyerNote, flyerKind, recommendationIn, bizTypeOf, pendingCount, resuggest, askTopic, classify, classifyReply, noteFor, freshText, isBusinessAd, posterAddress, modeNow, get MODE() { return modeNow(); } };
+module.exports = { run, approve, neverWrite, flyerNote, flyerKind, groupAdKind, noJg, recommendationIn, bizTypeOf, pendingCount, resuggest, askTopic, classify, classifyReply, noteFor, freshText, isBusinessAd, posterAddress, modeNow, get MODE() { return modeNow(); } };
 
 if (require.main === module) {
   // a quick look at the classifier: node scripts/jerusaguide-mail.js

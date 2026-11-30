@@ -2064,7 +2064,18 @@ let OS = null;
   const modPath = path.join(__dirname, 'scripts', 'jerusaguide-mail.js');
   if (!fs.existsSync(modPath)) { log('📬 jerusaguide notes: off (scripts/jerusaguide-mail.js missing)'); return; }
   const JG = require(modPath); global._JG = JG;
-  const opts = () => ({ site: SITE, ingestKey: INGEST_KEY, to: global._jgTo || [], wa: global._jgWa || [], sock: () => global._sock, link: SL });
+  // an event or a sale from the group: the site's reader titles it, picks its section and says whether it goes up or waits for
+  // Miriam, exactly as for a WhatsApp advert (30 Nov 2026); one at a time, so a burst never floods the reader
+  let adChain = Promise.resolve();
+  const postAd = (item) => { const job = adChain.then(async () => {
+    try { const c = (await curateItems([item]))[String(item.id)];
+      if (c) { if (c.title && String(c.title).trim().length >= 8 && !/https?:\/\//i.test(c.title) && !/jerusa?guide/i.test(c.title)) item.title = String(c.title).trim().substring(0, 150); aiCategory(item, c);
+        if (c.publish) { item.status = 'public'; item.curated = 'published'; } else { item.status = 'pending'; item.curated = 'waiting'; }
+        log('   ✍️ group advert ' + (c.publish ? 'published' : 'waits for Miriam') + ' · "' + String(item.title).slice(0, 60) + '"' + (c.why ? ' · ' + c.why : '')); }
+      else { item.status = 'pending'; item.curated = 'waiting'; }
+    } catch (e) { item.status = 'pending'; item.curated = 'waiting'; }
+    return sendToQueue(item); }); adChain = job.catch(() => false); return job; };
+  const opts = () => ({ site: SITE, ingestKey: INGEST_KEY, to: global._jgTo || [], wa: global._jgWa || [], sock: () => global._sock, link: SL, post: postAd });
   // every few minutes, faster at night in Israel (Miriam, 14 Oct 2026: "more often, especially at night time Israel time")
   const everyNow = () => { const h = israelHour(); const night = h >= 20 || h < 8; return Math.max(2, Number(night ? (global._jgNightMinutes || process.env.JG_NIGHT_MINUTES || 3) : (global._jgMinutes || process.env.JG_MINUTES || 5))); };
   let lastRun = 0;
