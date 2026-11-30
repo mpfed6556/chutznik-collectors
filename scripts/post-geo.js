@@ -174,6 +174,23 @@ const VENUES = [
   ['YMCA', /\bymca\b|ימק"?א/i, 31.774287, 35.221463],
   ['Shaare Zedek', /\bsha'?are[iy]? [tz]+edek\b|שערי צדק/i, 31.773036, 35.185597],
   ['Nitzanim Shul', /\bnitzanim (?:shul|synagogue)\b/i, 31.759042, 35.216244],
+  // places posts name as where a thing is held (Miriam, 30 Nov 2026, a women's evening "at the Nevat Yisrael pool" that stood on
+  // its organiser's office: "It's a pool. Make it on map and location here. And find all other such kind of things and find
+  // their location"). Each spot is the place's own on OpenStreetMap (looked up 30 Nov 2026) or its address in the map's book.
+  ['Nevat Yisrael pool', /\bnev[ao]t (?:y|i)sr[ae]{1,2}l\b|\bnavat yisrael\b|\bneot yisrael pool\b|בריכת נוות ישראל/i, 'שמואל הנביא', '24'],
+  ['National Library', /\bnational library\b|הספרי?יה הלאומית/i, 31.776615, 35.203266],
+  ['Muslala Rooftop', /\bmuslala\b|מוסללה/i, 31.784107, 35.214531],
+  ['Hadassah Ein Kerem', /\bhadass?ah?,? ein k[ae]rem\b|הדסה עין כרם|\btenn?enbaum hall\b|אולם טננבאום/i, 31.764957, 35.150017],
+  ['Ein Yael', /\bein ya'?el\b|עין יעל/i, 31.743277, 35.177723],
+  ['Hadarya', /\bhadarya\b|הדריה/i, 31.746907, 35.213537],
+  ['Ramada Jerusalem', /\bramada (?:jerusalem )?hotel\b|\bramada jerusalem\b|מלון רמדה/i, 31.783456, 35.196608],
+  ['House of Quality', /\bhouse of quality\b|בית אות המוצר/i, 31.768896, 35.225946],
+  ['Western Wall', /\bwestern wall\b|\bkotel\b(?!\s+tunnels?)|הכותל המערבי/i, 31.776747, 35.234448],
+  ['YOLO Bakery', /\byolo['’]?s? bakery\b/i, 31.784516, 35.21454],
+  ['Yismach Moshe halls', /\byismach moshe\b|ישמח משה/i, 31.791783, 35.206382],
+  ['Beit Mazia Theater', /\bbeit mazia\b|בית מזי"?א/i, 31.782148, 35.215141],
+  ["Nefesh B'Nefesh Aliyah Campus", /\bnefesh b['’]?nefesh (?:aliyah |jerusalem )?campus\b|\bnbn (?:aliyah |jerusalem )?campus\b/i, 31.782675, 35.203903],
+  ['Prima Palace Hotel', /\bprima palace\b|פרימה פאלאס/i, 'פינס', '6'],
   // these three by their address in the map's own book
   ['OU Israel Center', /\bou israel cent(?:er|re)\b/i, 'קרן היסוד', '22'],
   ['Kivun Center', /\bkivun cent(?:er|re)\b|מרכז כיוון/i, 'הצבי', '5'],
@@ -182,11 +199,14 @@ const VENUES = [
 // a place that runs its own events (Miriam, 15 Nov 2026, an event of the Romema community centre that only named it as the
 // organiser: no "View on map"): on an event, its name anywhere is enough — the organiser's own hall is where it is held
 const V_HOSTS = new Set(['Romema Community Center', 'OU Israel Center', 'Beit Avi Chai', 'Pardes Institute', 'Nishmat', 'Kivun Center', 'Begin Heritage Center', 'Israel Museum', 'Bible Lands Museum', 'Bloomfield Science Museum',
-  'Tower of David', 'Friends of Zion Museum', 'Botanical Gardens', 'Biblical Zoo', 'Cinematheque', 'Khan Theatre', 'Jerusalem Theatre', 'Train Theater', 'Hansen House', 'Museum of Tolerance', 'Yad Vashem']);
+  'Tower of David', 'Friends of Zion Museum', 'Botanical Gardens', 'Biblical Zoo', 'Cinematheque', 'Khan Theatre', 'Jerusalem Theatre', 'Train Theater', 'Hansen House', 'Museum of Tolerance', 'Yad Vashem', 'National Library', 'Ein Yael', 'Ramada Jerusalem', 'House of Quality', 'YOLO Bakery', 'Beit Mazia Theater', "Nefesh B'Nefesh Aliyah Campus"]);
 const V_NEAR = /(?:\bnear(?:by)?|\bclose to|\bnext to|\bsteps? (?:from|to|away)|\bwalk(?:ing)?(?: distance)?(?: from| to)?|\bmin(?:ute)?s?\.? (?:from|to|walk|away)|\bacross from|\bopposite|\bbehind|\bbeside|\bby the|\btoward|\bview of|\boverlooking|\bbetween|\bdeliver\w*(?: to)?|ליד|קרוב|סמוך|מול|דקות|הליכה|משלוח\w*)[^\n.!?]{0,40}$/i;
 const V_AT = /(?:@|📍|\bat|\bin|\binside|\bvenue|\blocation|\bwhere|\bplace|\bmeet(?:ing)? (?:at|in)|מיקום|מקום|כתובת|איפה)\s*[:\-–]?\s*(?:the\s+|ה)?(?:new\s+|beautiful\s+|famous\s+)?[*_"“]*$|(?:^|[\s(])[בל]ה?$/i;
 const V_RENTAL = /rent|apartment|sublet|real estate|housing|דירה|השכרה/i;
-function findVenue(ix, p) {
+// strict (30 Nov 2026): true — only a place the words say the thing is held AT ("at the Nevat Yisrael pool", "📍 Hadarya",
+// "in the National Library"); 'title' — only a place named in the title. Not a host named somewhere in the words. For an
+// event such a place comes before any street address in the post, which is often the organiser's office.
+function findVenue(ix, p, strict) {
   if (!p || V_RENTAL.test([].concat(p.types || [], p.category || []).join(' '))) return null;
   const t = [p.title, p.memo, p.picText].filter(Boolean).join('\n').replace(/<[^>]+>/g, ' ').slice(0, 6000);
   const titleLen = String(p.title || '').length;
@@ -201,7 +221,7 @@ function findVenue(ix, p) {
       const atHead = /^[\s*_•·\-–—:|]*$/.test(line);
       const inTitle = m.index < titleLen, host = isEvent && V_HOSTS.has(v[0]);
       if (isTour && !inTitle) continue;
-      if (/^[\d\s-]+$/.test(m[0]) ? !host : !(V_AT.test(line) || atHead || inTitle || host)) continue;   // a phone number alone says who runs it, not where: only for a host's own event
+      if (strict ? (/^[\d\s-]+$/.test(m[0]) || !(strict === 'title' ? inTitle : V_AT.test(line))) : (/^[\d\s-]+$/.test(m[0]) ? !host : !(V_AT.test(line) || atHead || inTitle || host))) continue;   // a phone number alone says who runs it, not where: only for a host's own event
       if (typeof v[2] === 'number') return { lat: v[2], lon: v[3], label: v[0] };
       const book = ix && ix.addr && ix.addr.get(normHe(v[2])); const g = book && book.get(String(v[3]));
       if (g) return { lat: g[0], lon: g[1], label: v[0] };
@@ -221,7 +241,10 @@ function geocodePosts(ix, updates, posts) {
     if (!p || p.deleted || (p.status && p.status !== 'public')) return;
     // the title and the address field are addresses by their place: marked, so a number the map lacks may be worked out there
     const text = [p.title ? '📍 ' + p.title : '', p.memo, p.contactAddress ? '📍 ' + p.contactAddress : '', p.picText].filter(Boolean).join('\n');
-    const g = findAddress(ix, text) || findVenue(ix, p);   // a street address first; failing that, the place it is held at
+    // an event: the place its title names, or the place its words say it is held at, comes before a street address (which is
+    // often the organiser's office). Anything else — a doctor, a shop, a question — keeps its own address first.
+    const ev = /event/i.test([].concat(p.types || [], p.category || []).join(' '));
+    const g = (ev && (findVenue(ix, p, 'title') || findVenue(ix, p, true))) || findAddress(ix, text) || findVenue(ix, p);
     if (g) { out[key] = [g.lat, g.lon, g.label.slice(0, 60)]; const bk = branchKey(String(p.title || '')); if (bk && !branches.has(bk)) branches.set(bk, out[key]); }
     else later.push([p, key, text]);
   };
