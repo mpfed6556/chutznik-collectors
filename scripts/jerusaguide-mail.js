@@ -501,12 +501,13 @@ async function postGroupAd(client, uid, mid, subject, text, who, whoName, when, 
   const today = new Date().toISOString().slice(0, 10); if (today !== adsDay) { adsDay = today; adsToday = 0; }
   if (adsToday >= 40) return false;
   const k = adKey(who, subject); if (ADS[k] && Date.now() - ADS[k] < 14 * 86400000) { log('📬 group advert: the same one from this poster went up ' + Math.round((Date.now() - ADS[k]) / 86400000) + ' day(s) ago, left out · "' + String(subject).slice(0, 50) + '"'); return false; }
-  const title = noJg(subject).slice(0, 90); let memo = noJg(String(text || '').replace(/\s*\[image:[^\]]*\]/gi, '').replace(/\n{3,}/g, '\n\n').trim()).slice(0, 1500);
+  const title = noJg(String(subject || '').replace(/^\s*(?:(?:re|fw|fwd)\s*:\s*)+/i, '')).slice(0, 90); let memo = noJg(String(text || '').replace(/\s*\[image:[^\]]*\]/gi, '').replace(/\n{3,}/g, '\n\n').trim()).slice(0, 1500);
   if (/jerusa?guide/i.test(title + ' ' + memo)) return false;                       // the group is never named on the site
   // a way to reach the advertiser that she printed herself: a phone, a link or an address in her own words
-  const flat = memo.replace(/(\w)@(\w[\w-]*)\. (com|net|org|il)\b/g, '$1@$2.$3').replace(/(https?:\/\/[\w.-]+)\. (com|net|org|il|co)\b/g, '$1.$2');
+  // the group's emails break addresses at their dots ("www. shop. com"): joined again before anything is read from them
+  const flat = memo.replace(/\bwww\. (?=\w)/gi, 'www.').replace(/([a-z0-9-])\. (com|net|org|il|co|io|shop|store)\b/gi, '$1.$2').replace(/(\w)@(\w[\w-]*)\. (com|net|org|il)\b/g, '$1@$2.$3');
   const phone = (flat.match(/(?:\+?972[\s-]?|0)(?:5\d|[2-9])[\s-]?\d{3}[\s-]?\d{4}/) || flat.match(/\+?1?[\s-]?\(?\d{3}\)?[\s-]\d{3}[\s-]\d{4}/) || [''])[0];
-  const url = (flat.match(/https?:\/\/[^\s<>"]+/) || [''])[0].replace(/[).,]+$/, '');
+  let url = (flat.match(/https?:\/\/[^\s<>"]+\.[a-z]{2,}[^\s<>"]*/i) || flat.match(/\bwww\.[^\s<>"]+\.[a-z]{2,}[^\s<>"]*/i) || [''])[0].replace(/[).,]+$/, ''); if (url && !/^https?:/i.test(url)) url = 'https://' + url;
   const mail = (flat.match(/[\w.+-]+@(?!googlegroups)[\w-]+\.[\w.]+/) || [''])[0].replace(/\.$/, '');
   const reach = !!(phone || mail || (url && !/chat\.whatsapp\.com/i.test(url)));   // a group invite is not a way to reach anyone
   if (!reach && !hasPic) { log('📬 group advert: no phone, link or address in it, left out · "' + title.slice(0, 50) + '"'); return false; }
