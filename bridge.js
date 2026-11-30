@@ -3346,6 +3346,10 @@ async function start() {
     // the library's own warnings go to the log for a while (30 Nov 2026: messages opened but never handed over), at most 40 per connection
     version, auth: state, logger: (Date.now() < Date.parse('2026-12-02T00:00:00Z')) ? pino({ level: 'warn' }, { write: (line) => { try { global._wlogN = (global._wlogN || 0) + 1; if (global._wlogN > 40) return; const j = JSON.parse(line); const m = String(j.msg || '') + (j.err ? ' · ' + String(j.err.message || j.err).slice(0, 120) : '') + (j.key ? ' · ' + String(j.key.remoteJid || '').slice(-18) : ''); log('📚 ' + (j.level >= 50 ? 'error' : 'warn') + ': ' + m.slice(0, 220)); } catch (e) {} } }) : pino({ level: 'silent' }),
     syncFullHistory: false, markOnlineOnConnect: false,
+    // the phone's history hand-over held every message back (30 Nov 2026: the library waits for it before passing anything on,
+    // and the phone's messages to this device would not open); the groups' own messages still come as they are sent and as the
+    // backlog WhatsApp keeps for this device. HISTORY_SYNC=on in .env brings the hand-over back.
+    shouldSyncHistoryMessage: () => /^on$/i.test(String(process.env.HISTORY_SYNC || '')),
     // the library stalls up to a minute right after connecting (30 Nov 2026, after the store contacts were saved on the phone):
     // the line is counted as lost only after two minutes of silence, so the work can finish instead of starting again forever
     keepAliveIntervalMs: 120000, defaultQueryTimeoutMs: 120000,
@@ -3414,6 +3418,8 @@ async function start() {
       if (global._qrMode) { global._qrMode = false; console.log('\n✅ Linked by QR. Wait: the bridge starts by itself in a few seconds. Nothing more to press.\n   (If the prompt comes back and no table appears, type:   pm2 start all )\n');
         setTimeout(async () => { try { await flush(); } catch (e) {} try { sock.end(undefined); } catch (e) {} setTimeout(() => process.exit(0), 1500); }, 8000); }
       global._linkedAt = Date.now();
+      // a safety: if the library is still holding messages back a minute and a half after connecting, let them through
+      setTimeout(() => { try { if (global._sock === sock && global._conn && !global._conn.upserts) { sock.ev.flush(); log('🚿 nothing handed over 90 s after connecting — released what the library was holding'); } } catch (e) {} }, 90 * 1000);
       setTimeout(async () => { await refreshLids(sock); await backfillContacts(); }, GENTLE_MS + 8000);   // gentle start: after the window
       setTimeout(() => { releaseHistory(sock).catch(() => {}); }, GENTLE_MS + 30000);
       if (!global._lidTimer) global._lidTimer = setInterval(async () => { try { await refreshLids(global._sock); await backfillContacts(); } catch (e) {} }, 60 * 60 * 1000);
