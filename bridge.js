@@ -3281,7 +3281,11 @@ const retryCache = { get: (k) => RETRY_MAP.get(k), set: (k, v) => { RETRY_MAP.se
 function paired(c) { return !!(c && (c.registered || c.account)); }
 async function start() {
   const { state, saveCreds } = await useMultiFileAuthState(path.join(__dirname, 'baileys_auth'));
-  let version; try { ({ version } = await fetchLatestBaileysVersion()); } catch (e) {}
+  // the WhatsApp Web version is asked of WhatsApp itself first (30 Nov 2026: the library's own number had fallen far behind and
+  // every connection dropped about a minute after it opened, 408 after 408); the library's number is only the fallback
+  let version; try { if (typeof baileys.fetchLatestWaWebVersion === 'function') { const w = await baileys.fetchLatestWaWebVersion({ timeout: 15000 }); if (w && w.isLatest && Array.isArray(w.version)) version = w.version; } } catch (e) {}
+  if (!version) { try { ({ version } = await fetchLatestBaileysVersion()); } catch (e) {} }
+  log('🔢 WhatsApp Web version: ' + (version ? version.join('.') : 'the library default'));
   const sock = makeWASocket({
     version, auth: state, logger: pino({ level: 'silent' }),
     syncFullHistory: false, markOnlineOnConnect: false,
