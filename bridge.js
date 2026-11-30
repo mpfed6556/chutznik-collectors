@@ -3279,7 +3279,11 @@ const retryCache = { get: (k) => RETRY_MAP.get(k), set: (k, v) => { RETRY_MAP.se
 
 // linked = paired by code (registered) or by the QR (the library marks a QR link only with `account`, never `registered`)
 function paired(c) { return !!(c && (c.registered || c.account)); }
+// what the bridge is doing in the minute before WhatsApp drops it (30 Nov 2026: every connection dropped ~55 s after it opened,
+// 408 — no word from WhatsApp for 35 s): the event loop's longest stall and what arrived, logged with each drop
+if (!global._lagMon) { global._lagMon = true; let last = Date.now(); setInterval(() => { const now = Date.now(); const lag = now - last - 1000; last = now; if (lag > (global._lagMax || 0)) global._lagMax = lag; if (lag > 5000) log('⏱️ the bridge was busy for ' + Math.round(lag / 1000) + ' s (nothing else could run)'); }, 1000).unref(); }
 async function start() {
+  global._conn = { at: Date.now(), upserts: 0, msgs: 0, hist: 0, histMsgs: 0, frames: 0 }; global._lagMax = 0;
   const { state, saveCreds } = await useMultiFileAuthState(path.join(__dirname, 'baileys_auth'));
   // the WhatsApp Web version is asked of WhatsApp itself first (30 Nov 2026: the library's own number had fallen far behind and
   // every connection dropped about a minute after it opened, 408 after 408); the library's number is only the fallback
@@ -3401,16 +3405,19 @@ async function start() {
       // an ordinary drop (the network, WhatsApp restarting the line): try again, a little later each time it keeps dropping
       global._dropN = (global._dropN || 0) + 1; clearTimeout(global._dropReset);
       const waitS = Number(code) === 515 ? 2 : [5, 15, 30, 60, 120, 300][Math.min(5, global._dropN - 1)];   // 515 is WhatsApp's own "restart now" straight after linking
+      try { const c = global._conn || {}; log('   that connection: ' + Math.round((Date.now() - (c.at || Date.now())) / 1000) + ' s, ' + (c.frames || 0) + ' frames from WhatsApp, ' + (c.upserts || 0) + ' message batches (' + (c.msgs || 0) + ' messages), ' + (c.hist || 0) + ' history batches (' + (c.histMsgs || 0) + '), longest stall ' + Math.round((global._lagMax || 0) / 100) / 10 + ' s'); } catch (e) {}
       log('🔌 Connection dropped (' + code + ') — reconnecting in ' + waitS + 's' + (global._dropN > 3 ? ' (drop ' + global._dropN + ' in a row)' : '') + '…');
       setTimeout(start, waitS * 1000);
     }
   });
+  try { sock.ws.on('frame', () => { if (global._conn) global._conn.frames++; }); } catch (e) {}
   sock.ev.on('messaging-history.set', ({ messages, syncType, isLatest }) => {
+    if (global._conn) { global._conn.hist++; global._conn.histMsgs += (messages || []).length; }
     try { const ms = (messages || []); const ts = ms.map((m) => Number(m.messageTimestamp || 0)).filter(Boolean); if (global._backfillSince) log('⏪ history arrived: ' + ms.length + ' message(s)' + (ts.length ? ', oldest ' + new Date(Math.min(...ts) * 1000).toISOString().slice(5, 16) : '') + (syncType ? ' (sync ' + syncType + ')' : '')); } catch (e) {}
     if (gentle()) { holdHistory(sock, messages || []); return; }
     handleMessages(sock, messages || [], 'history');
   });
-  sock.ev.on('messages.upsert', ({ messages, type }) => { if (type !== 'notify' && gentle()) { holdHistory(sock, messages || []); return; } handleMessages(sock, messages || [], type === 'notify' ? 'live' : 'history'); });
+  sock.ev.on('messages.upsert', ({ messages, type }) => { if (global._conn) { global._conn.upserts++; global._conn.msgs += (messages || []).length; } if (type !== 'notify' && gentle()) { holdHistory(sock, messages || []); return; } handleMessages(sock, messages || [], type === 'notify' ? 'live' : 'history'); });
 }
 process.on('SIGINT', async () => { log('flushing before exit…'); await flush(); try { if (SL) await SL.memoryFlush(); } catch (e) {} process.exit(0); });
 // A stray error must never take the whole feed down (the bridge went quiet for a day, 15 Sep 2026):
