@@ -3324,8 +3324,11 @@ function watchSlowDecrypt(sock) {
   try {
     const repo = sock.signalRepository; if (!repo || repo._czkWrapped || typeof repo.decryptMessage !== 'function') return;
     const orig = repo.decryptMessage.bind(repo); repo._czkWrapped = true;
-    repo.decryptMessage = async (o) => { const t = Date.now(); try { return await orig(o); } finally { const ms = Date.now() - t;
-      if (ms > 4000) { let slow = {}; try { slow = JSON.parse(fs.readFileSync(SLOW_FILE, 'utf8')); } catch (e) {} const j = String((o && o.jid) || '?'); slow[j] = Math.max(slow[j] || 0, ms); try { fs.writeFileSync(SLOW_FILE, JSON.stringify(slow)); } catch (e) {} log('🐢 a message from ' + j + ' took ' + Math.round(ms / 1000) + ' s to open'); } } };
+    // every opening is timed and added up per sender for this connection; a sender over 3 s in all (or 1 s for one message) is noted
+    repo.decryptMessage = async (o) => { const t = Date.now(); try { return await orig(o); } finally { const ms = Date.now() - t; const j = String((o && o.jid) || '?');
+      const D = global._dec = global._dec || {}; const e = D[j] = D[j] || { n: 0, ms: 0, max: 0 }; e.n++; e.ms += ms; e.max = Math.max(e.max, ms);
+      if ((e.ms > 3000 || ms > 1000) && !e.noted) { e.noted = true; let slow = {}; try { slow = JSON.parse(fs.readFileSync(SLOW_FILE, 'utf8')); } catch (x) {} slow[j] = Math.max(slow[j] || 0, e.ms); try { fs.writeFileSync(SLOW_FILE, JSON.stringify(slow)); } catch (x) {} }
+      if (ms > 4000) log('🐢 a message from ' + j + ' took ' + Math.round(ms / 1000) + ' s to open'); } };
   } catch (e) {}
 }
 async function start() {
@@ -3457,6 +3460,8 @@ async function start() {
       // an ordinary drop (the network, WhatsApp restarting the line): try again, a little later each time it keeps dropping
       global._dropN = (global._dropN || 0) + 1; clearTimeout(global._dropReset);
       const waitS = Number(code) === 515 ? 2 : [5, 15, 30, 60, 120, 300][Math.min(5, global._dropN - 1)];   // 515 is WhatsApp's own "restart now" straight after linking
+      try { const D = global._dec || {}; const top = Object.entries(D).sort((a, b) => b[1].ms - a[1].ms).slice(0, 6); const tot = Object.values(D).reduce((a, x) => a + x.ms, 0), n = Object.values(D).reduce((a, x) => a + x.n, 0);
+        log('   opening messages: ' + n + ' from ' + Object.keys(D).length + ' sender(s), ' + Math.round(tot / 100) / 10 + ' s in all' + (top.length ? ' · slowest: ' + top.map(([k, v]) => k.split('@')[0].slice(-6) + ' ' + v.n + '× ' + Math.round(v.ms / 100) / 10 + 's').join(', ') : '')); global._dec = {}; } catch (e) {}
       try { const c = global._conn || {}; log('   that connection: ' + Math.round((Date.now() - (c.at || Date.now())) / 1000) + ' s, ' + (c.frames || 0) + ' frames from WhatsApp, ' + (c.upserts || 0) + ' message batches (' + (c.msgs || 0) + ' messages), ' + (c.hist || 0) + ' history batches (' + (c.histMsgs || 0) + '), longest stall ' + Math.round((global._lagMax || 0) / 100) / 10 + ' s'); } catch (e) {}
       log('🔌 Connection dropped (' + code + ') — reconnecting in ' + waitS + 's' + (global._dropN > 3 ? ' (drop ' + global._dropN + ' in a row)' : '') + '…');
       setTimeout(start, waitS * 1000);
