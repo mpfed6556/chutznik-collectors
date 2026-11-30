@@ -39,6 +39,9 @@ function isJobChat(name){ const n = String(name || '').toLowerCase(); return /\b
 // A rental / real-estate group: anything that reads like housing in it is a
 // Rental (offer or request), even without the word "rent".
 const RENTAL_CHATS = (process.env.RENTAL_CHATS || '').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+// an appeal for furniture and household things is not a rental, whatever it says about apartments and beds (30 Nov 2026: a
+// lone-soldiers appeal listing "300 beds" given out went up as "Wanted: 300 bdrm")
+const GIVE_APPEAL_RE = /\b(?:donat\w+|lone soldiers?|free furniture|your generosity|household items|gemach)\b/i;
 function isRentalChat(name){ const n = String(name || '').toLowerCase(); return /\brent|real ?estate|\bapartments?\b|\bapts?\b|\bdira|\bdirot|\bsublet|\bhousing\b|\bflats?\b|\brealty\b|\bproperties\b|\bproperty\b|\baccommodation|\bvacation\b|\bsukkos? (?:rentals?|apartments?)|נדל|דירות|דירה|השכרה|סאבלט/.test(n) || RENTAL_CHATS.includes(n); }
 const RENT_HINT = /\b(apartment|apt|flat|dira|unit|penthouse|studio|rooms?|bdrms?|bedrooms?|beds?|sublet|rent(?:al)?|furnished|balcony|porch|elevator|floor|sukkah|chagim|sukkos|sukkot|pesach|yom tov|short[- ]term|long[- ]term|per month|per night|a month|a night|nis|shekel)\b|₪|\$\s?\d|\d\s?\$|\/\s*(?:month|night|mo)\b/i;
 // ...but a PRICE on its own must never turn a message in a rental group into a
@@ -972,7 +975,7 @@ function rentalTitle(text) {
   let beds = '';
   let m = low.match(/(\d+)\s*(?:or|to|-|,|\/)\s*(\d+)\s*(?:bdrm|bedroom|bed\b|br\b|room)/);
   if (m) beds = m[1] + '-' + m[2] + ' bdrm';
-  else if ((m = low.match(/(\d+)\s*\+?\s*(?:bdrm|bedrooms?|beds?\b|br\b)/))) beds = m[1] + ' bdrm';
+  else if ((m = low.match(/(?<![\d,.])(\d{1,2})\s*\+?\s*(?:bdrm|bedrooms?|beds?\b|br\b)/)) && Number(m[1]) >= 1 && Number(m[1]) <= 12) beds = m[1] + ' bdrm';
   else if (/\bstudio\b/.test(low)) beds = 'studio';
   else if ((m = low.match(new RegExp('\\b' + NUMW + '\\s*(?:or|to|-)\\s*' + NUMW + '\\s*(?:bdrm|bedrooms?|beds?|br\\b|room)'))))
     { const w = m[0].match(new RegExp(NUMW,'g')); beds = NUMWORDS[w[0]] + '-' + NUMWORDS[w[1]] + ' bdrm'; }
@@ -1052,7 +1055,7 @@ function rentalFacts(text) {
   const out = {};
   let m;
   if (/\bstudio\b/.test(low)) out.beds = 0;
-  else if ((m = low.match(/(\d+(?:\.5)?)\s*\+?\s*(?:bdrm|bdrms|bedrooms?|beds?\b|br\b|rooms?\b)/))) out.beds = Math.round(parseFloat(m[1]));
+  else if ((m = low.match(/(?<![\d,])(\d{1,2}(?:\.5)?)\s*\+?\s*(?:bdrm|bdrms|bedrooms?|beds?\b|br\b|rooms?\b)/)) && parseFloat(m[1]) <= 12) out.beds = Math.round(parseFloat(m[1]));
   else if ((m = low.match(/\b(one|two|three|four|five|six|seven|eight)\s*(?:bdrm|bedrooms?|beds?\b|br\b|rooms?\b)/))) out.beds = _NUMW[m[1]];
   const isLong = /\blong[- ]?term\b|\byearly\b|\bannual\b|\blease\b|\bunfurnished\b|\bfor the year\b/.test(low);
   const isShort = /\bshort[- ]?term\b|\bsukk?o[st]\b|\bsucc?o[st]\b|\bpesach\b|\bpassover\b|\byom kippur\b|\byk\b|\brosh hashan?ah?\b|\brh\b|\bchagim\b|\bchag\b|\btishrei\b|\bholiday\b|\bvacation\b|\bweekend\b|\bshabbo?s\b|\bshabbat\b|\bper night\b|\/night|\ba night\b|\bnightly\b|\bbein hazmanim\b|\bsummer\b|\bshort[- ]?let\b/.test(low);
@@ -1243,10 +1246,10 @@ async function intake(sock, m, chatName) {
   if ((kind === 'info' || kind === 'chatter') && /^(?:he|she|they|his|her|their|here (?:are|is) (?:his|her|their))\b/i.test(body.trim()) && (quotedId || body.length > 40) && !cards.length) kind = 'answer';
   if (personalNote && (kind === 'answer' || kind === 'info')) kind = 'chatter';
   // in a rental group, a housing message is a Rental even without "for rent"
-  if (kind !== 'rental' && kind !== 'chatter' && kind !== 'question' && isRentalChat(chatName) && RENT_STRONG.test(body) && body.length > 25) kind = 'rental';
+  if (kind !== 'rental' && kind !== 'chatter' && kind !== 'question' && isRentalChat(chatName) && RENT_STRONG.test(body) && body.length > 25 && !GIVE_APPEAL_RE.test(body)) kind = 'rental';
   // a home offered or looked for is a Rental in ANY group — "studios to rent in Rechavia?",
   // "vacation rental on Paran after Sukkos" — so it goes public with the rentals (Miriam, 25 Sep 2026)
-  if (kind !== 'rental' && kind !== 'chatter' && HOUSING_RE.test(body) && RENT_WORD_RE.test(body) && body.length > 20 && !GROUP_NOTICE_RE.test(body)) kind = 'rental';
+  if (kind !== 'rental' && kind !== 'chatter' && HOUSING_RE.test(body) && RENT_WORD_RE.test(body) && body.length > 20 && !GROUP_NOTICE_RE.test(body) && !GIVE_APPEAL_RE.test(body)) kind = 'rental';
   if (kind === 'rental' && isRaffle(body)) kind = 'info';
   return { id: key.id || String(Date.now()+Math.random()), ts, chat: chatName, sender, phone, body, media, docText, kind,
            quotedId, quotedText, quotedBy, mentions, cards, link,
@@ -1848,7 +1851,7 @@ async function buildPost(cluster, chatName) {
   // waits for Miriam like any other group message.
   // a housing request/offer in a rental group (asked as a question, with or
   // without replies) is a Rental too, with the structured rental title
-  if (kind !== 'rental' && isRentalChat(chatName) && RENT_STRONG.test(allText)) { kind = 'rental'; title = rentalTitle(first.body + ' ' + allText); }
+  if (kind !== 'rental' && isRentalChat(chatName) && RENT_STRONG.test(allText) && !GIVE_APPEAL_RE.test(allText)) { kind = 'rental'; title = rentalTitle(first.body + ' ' + allText); }
   const jobChat = isJobChat(chatName);
   if (jobChat && kind !== 'rental' && looksLikeJob(allText)) kind = 'job';
   if (isRaffle(allText)) kind = 'appeal';
