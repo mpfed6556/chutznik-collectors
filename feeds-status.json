@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-30T23:25:13.934Z",
+  "lastRun": "2026-12-01T12:04:16.520Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -61,10 +61,10 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-11-30T23:25:13.932Z",
-      "sent": 4,
+      "lastRun": "2026-12-01T12:04:16.519Z",
+      "sent": 2,
       "sources": {
-        "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
+        "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (1 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
         "Jerusalem Municipality": "blocked: robots.txt unreachable — skipping to be safe",
         "Reconnect Shiurim": "ok via https://reconnectshiurim.com/?post_type=product&feed=rss2 (10)",
@@ -181,12 +181,6 @@
         ],
         "OU Israel Center": [
           {
-            "title": "Men's Safrut 5787",
-            "date": "2026-11-30",
-            "time": "",
-            "link": "https://www.ouisrael.org/events/mens-safrut-5787/"
-          },
-          {
             "title": "Yerushalayim NextGen Pre-Chanuka",
             "date": "2026-11-30",
             "time": "20:00",
@@ -209,38 +203,20 @@
             "date": "2026-12-07",
             "time": "17:00",
             "link": "https://www.ouisrael.org/events/md-national/"
+          },
+          {
+            "title": "ATID Chanukah Event",
+            "date": "2026-12-09",
+            "time": "20:00",
+            "link": "https://www.ouisrael.org/events/atid-chanukah-event/"
           }
         ],
         "Nefesh B'Nefesh": [
           {
-            "title": "Your Home in Israel: A Community Fair for Anglo Olim",
-            "date": null,
+            "title": "TLV Laughs Dec 1",
+            "date": "2026-12-01",
             "time": "",
-            "link": "https://www.nbn.org.il/events/your-home-in-israel-a-community-fair-for-anglo-olim/"
-          },
-          {
-            "title": "Nishmat Online Beit Midrash",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
-          },
-          {
-            "title": "After the Dust and Ashes: Book Launch brought to you by Nefesh B’Nefesh and Speakeasy",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/after-the-dust-and-ashes-book-launch-brought-to-you-by-nefesh-bnefesh-and-speakeasy/"
-          },
-          {
-            "title": "Salsa Classes in Spanish",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/salsa-classes-in-spanish/"
-          },
-          {
-            "title": "Tennis Course Advanced",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/tennis-course-advanced-2/"
+            "link": "https://www.nbn.org.il/events/tlv-laughs-dec-1/"
           }
         ],
         "Pardes": [
