@@ -290,10 +290,14 @@ async function readPosts() {
   return _posts || [];
 }
 // every five minutes a look at the site's fingerprint (a few hundred bytes): the map is worked out again only when a post file changed
-let _seenVer = '';
+let _seenVer = '', _ghHr = '', _ghMin = 1e9, _ghWarned = false;
 async function tick() {
   const m = await getJson(SITE + '/api/live-data?type=meta&t=' + Date.now()); if (!m || typeof m !== 'object') return;
   _meta = m; const ver = String(m.updates || '') + '|' + String(m.posts || '');
+  // the site's GitHub allowance (5000 calls an hour): the lowest seen each hour goes to the log, so the daily check sees the busy hours
+  // (2 Dec 2026: "ensure GitHub and Vercel don't run out"); under 1000 left, it says so at once
+  try { const g = Number(m.gh) || 0; if (g) { const hr = new Date().toISOString().slice(0, 13); if (_ghHr !== hr) { if (_ghHr && _ghMin < 1e9) LOG('🐙 GitHub calls left, lowest in the hour ' + _ghHr.slice(11) + ':00 UTC: ' + _ghMin + ' of ' + (m.ghOf || 5000)); _ghHr = hr; _ghMin = 1e9; _ghWarned = false; }
+      if (g < _ghMin) _ghMin = g; if (g < 1000 && !_ghWarned) { _ghWarned = true; LOG('⚠️ GitHub calls running low: ' + g + ' left this hour'); } } } catch (e) {}
   if (ver === _seenVer) return; _seenVer = ver;
   await run();
 }
