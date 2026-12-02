@@ -261,6 +261,42 @@ function geocodePosts(ix, updates, posts) {
 
 async function getJson(url) { try { const r = await fetch(url, { headers: { 'x-ingest-key': KEY, 'User-Agent': 'chutznik-bridge' }, signal: AbortSignal.timeout(120000) }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
 let _running = false, _ix = null, _ixAt = 0, _lastSig = '';
+// the posts, kept here between runs (2 Dec 2026, Miriam: "If it goes more often than 45 min. Like each time a post comes in. Is that
+// expensive?"): the whole list (11 MB) is read once every six hours; between, only what changed since the last look — a few KB —
+// so the map can follow every new post without the site's transfer bill growing
+let _ups = null, _upsSince = 0, _upsFullAt = 0, _posts = null, _postsAt = 0, _postsVer = '', _meta = {};
+async function readUpdates() {
+  if (_ups && _upsSince && Date.now() - _upsFullAt < 6 * 3600 * 1000) {
+    const j = await getJson(SITE + '/api/live-data?type=updates&since=' + (_upsSince - 120000) + '&ids=1&t=' + Date.now());
+    if (j && j.delta && Array.isArray(j.items)) {
+      for (const u of j.items) if (u && u.id != null) _ups.set(String(u.id), u);
+      if (Array.isArray(j.ids) && j.ids.length > 50) { const keep = new Set(j.ids.map(String)); for (const k of Array.from(_ups.keys())) if (!keep.has(k)) _ups.delete(k); }
+      _upsSince = Number(j.now) || Date.now();
+      return Array.from(_ups.values());
+    }
+  }
+  const t0 = Date.now(); const full = await getJson(SITE + '/api/live-data?type=updates&t=' + t0);
+  if (!Array.isArray(full)) return _ups ? Array.from(_ups.values()) : null;
+  _ups = new Map(full.filter((u) => u && u.id != null).map((u) => [String(u.id), u])); _upsSince = t0; _upsFullAt = Date.now();
+  return full;
+}
+// the members' own posts change less often and have no 'changes only' answer: read again only when their file changed, and at most
+// every twenty minutes
+async function readPosts() {
+  const ver = String(_meta.posts || '');
+  if (_posts && (ver === _postsVer || Date.now() - _postsAt < 20 * 60 * 1000)) return _posts;
+  const p = await getJson(SITE + '/api/live-data?type=posts&t=' + Date.now());
+  if (Array.isArray(p)) { _posts = p; _postsAt = Date.now(); _postsVer = ver; }
+  return _posts || [];
+}
+// every five minutes a look at the site's fingerprint (a few hundred bytes): the map is worked out again only when a post file changed
+let _seenVer = '';
+async function tick() {
+  const m = await getJson(SITE + '/api/live-data?type=meta&t=' + Date.now()); if (!m || typeof m !== 'object') return;
+  _meta = m; const ver = String(m.updates || '') + '|' + String(m.posts || '');
+  if (ver === _seenVer) return; _seenVer = ver;
+  await run();
+}
 async function run() {
   if (_running) return; _running = true;
   try {
@@ -274,7 +310,7 @@ async function run() {
       _ix = buildIndex(tiles, city && city.names); _ixAt = Date.now();
     }
     const ix = _ix;
-    const [ups, posts] = await Promise.all([getJson(SITE + '/api/live-data?type=updates&t=' + Date.now()), getJson(SITE + '/api/live-data?type=posts&t=' + Date.now())]);
+    const [ups, posts] = await Promise.all([readUpdates(), readPosts()]);
     if (!Array.isArray(ups)) { LOG('📍 post map: could not read the posts'); return; }
     const map = geocodePosts(ix, ups, Array.isArray(posts) ? posts : []);
     const n = Object.keys(map).length;
@@ -290,5 +326,5 @@ async function run() {
     LOG('📍 post map: ' + n + ' posts with an address placed (' + ix.addr.size + ' streets known)' + (r && r.ok ? '' : ' — the site answered ' + (r ? r.status : 'nothing') + ', after four tries'));
   } catch (e) { LOG('📍 post map: ' + (e && e.message)); } finally { _running = false; }
 }
-function start(log) { if (log) LOG = log; setTimeout(() => run().catch(() => {}), 8 * 60 * 1000); setInterval(() => run().catch(() => {}), 45 * 60 * 1000); }
-module.exports = { start, run, buildIndex, findAddress, findAll, allAddresses, findVenue, VENUES, geocodePosts, normEn, normHe, skel };
+function start(log) { if (log) LOG = log; setTimeout(() => tick().catch(() => {}), 8 * 60 * 1000); setInterval(() => tick().catch(() => {}), 5 * 60 * 1000); }
+module.exports = { start, run, tick, readUpdates, buildIndex, findAddress, findAll, allAddresses, findVenue, VENUES, geocodePosts, normEn, normHe, skel };
