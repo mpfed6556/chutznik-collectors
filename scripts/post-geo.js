@@ -51,10 +51,11 @@ function buildIndex(tiles, cityNames) {
 }
 
 const HE_RE = /([\u05d0-\u05ea][\u05d0-\u05ea"'׳״\- ]{1,30}?)\s+(\d{1,3}[\u05d0-\u05ea]?)(?![\d:\/.]\d|\s*(?:ש"ח|שח|₪|%|שקל|דקות|שעות|חדרים|קומה))/g;
-const EN_A = /\b([A-Z][A-Za-z'’\-]+(?:\s+[A-Z][A-Za-z'’\-]+){0,3})\s+(?:St\.?|Street|Rd\.?|Road)?\s*#?(\d{1,3}[a-zA-Z]?)\b(?![:\/.,]?\d|\s*(?:am|pm|nis|₪|%|shekel|rooms?|bdrm|bedrooms?|years?|yrs|min|minutes|hours?|kg|cm|m2|sqm|people|kids|children|floor|th\b|st\b|nd\b|rd\b))/g;
+const EN_A = /\b([A-Z][A-Za-z'’\-]+(?:\s+[A-Z][A-Za-z'’\-]+){0,3})\s+(?:St\.?|Street|Rd\.?|Road)?\s*#?(\d{1,3}[a-zA-Z]?)\b(?![:\/.,]?\d|\s*,\s*\d{1,2}\s*(?:&|and)\s*\d|\s*(?:&|and)\s*\d|\s*(?:am|pm|nis|₪|%|shekel|rooms?|bdrm|bedrooms?|years?|yrs|min|minutes|hours?|kg|cm|m2|sqm|people|kids|children|floor|th\b|st\b|nd\b|rd\b))/g;
 const EN_B = /(?:^|[^\d₪$:\/.])(\d{1,3}[a-zA-Z]?)\s+([A-Z][A-Za-z'’\-]+(?:\s+[A-Z][A-Za-z'’\-]+){0,3})/g;
 
-const NOT_STREET = /^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december|sun|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sunday|monday|tuesday|wednesday|thursday|friday|saturday|shabbos|shabbat|day|week|room|rooms|bus|line|floor|apt|apartment|age|ages|grade|size|page|chapter|kislev|tishrei|cheshvan|teves|tevet|shevat|adar|nissan|iyar|sivan|tammuz|av|elul)$/;
+// a formula's stage (2 Dec 2026, Miriam: "Why does shlav one take u to the map? Isn't it the name of a formula?" — it sounded like HaSachlav)
+const NOT_STREET = /^(?:shlav|shalav|stage|step|size|grade|level|jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december|sun|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sunday|monday|tuesday|wednesday|thursday|friday|saturday|shabbos|shabbat|day|week|room|rooms|bus|line|floor|apt|apartment|age|ages|grade|size|page|chapter|kislev|tishrei|cheshvan|teves|tevet|shevat|adar|nissan|iyar|sivan|tammuz|av|elul)$/;
 function lookupStreet(ix, words, he) {
   for (let k = Math.min(4, words.length); k >= 1; k--) {
     const cand = words.slice(-k).join(' ');
