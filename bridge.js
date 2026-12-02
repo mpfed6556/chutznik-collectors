@@ -3350,9 +3350,10 @@ async function start() {
     // and the phone's messages to this device would not open); the groups' own messages still come as they are sent and as the
     // backlog WhatsApp keeps for this device. HISTORY_SYNC=on in .env brings the hand-over back.
     shouldSyncHistoryMessage: () => /^on$/i.test(String(process.env.HISTORY_SYNC || '')),
-    // the library stalls up to a minute right after connecting (30 Nov 2026, after the store contacts were saved on the phone):
-    // the line is counted as lost only after two minutes of silence, so the work can finish instead of starting again forever
-    keepAliveIntervalMs: 120000, defaultQueryTimeoutMs: 120000,
+    // a ping every 25 seconds, as WhatsApp Web does (2 Dec 2026): with one every two minutes (set on 30 Nov against the stalls, since
+    // cured by setting the slow sessions aside) WhatsApp closed the line 43 s after every connect (428), 138 times in a row, before
+    // the waiting messages were handed over. The queries keep their longer wait.
+    keepAliveIntervalMs: 25000, defaultQueryTimeoutMs: 120000,
     msgRetryCounterCache: retryCache,
     getMessage: async (key) => { const e = key && SENT_CACHE[key.id]; if (e) { log('🔁 a phone asked again for message ' + key.id + ' — sent it once more'); return e.m; } return undefined; },
     // a pairing code is accepted only from a browser WhatsApp knows (27 Oct 2026: "Couldn't link device" with the old made-up name)
