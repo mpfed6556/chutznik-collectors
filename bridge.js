@@ -3333,7 +3333,9 @@ function watchSlowDecrypt(sock) {
 }
 async function start() {
   global._wlogN = 0;
-  try { asideSlowSessions(); } catch (e) {}
+  // the keys are never touched again (2 Dec 2026): setting a sender's session aside on 30 Nov took the account's own one with it, and
+  // the bridge's link with the phone broke (messages from the account would no longer open). A slow sender is only written in the log.
+  try { const slow = JSON.parse(fs.readFileSync(SLOW_FILE, 'utf8')); for (const j of Object.keys(slow)) log('🐢 slow to open last time: ' + j + ' (' + Math.round(slow[j] / 1000) + ' s) — left as it is'); fs.unlinkSync(SLOW_FILE); } catch (e) {}
   profileOnce('connect').catch(() => {});
   global._conn = { at: Date.now(), upserts: 0, msgs: 0, hist: 0, histMsgs: 0, frames: 0 }; global._lagMax = 0;
   const { state, saveCreds } = await useMultiFileAuthState(path.join(__dirname, 'baileys_auth'));
