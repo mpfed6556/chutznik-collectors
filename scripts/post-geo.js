@@ -90,7 +90,11 @@ function findAddress(ix, text) {
   let m, soft = null;
   const CUE = /📍|\baddress\b|\blocat(?:ed|ion)\b|\bstreet\b|\bst\.?(?=\s|,|$)|\bre[ck]?hov\b|\bcorner of\b|רחוב|רח['׳]|כתובת|מיקום/i;
   const lineAt = (i) => { const a = t.lastIndexOf('\n', i - 1) + 1; let b = t.indexOf('\n', i); if (b < 0) b = t.length; return t.slice(a, b); };
-  const take = (g) => { if (g && !g.about) return g; if (g && !soft && m && CUE.test(lineAt(m.index))) soft = g; return null; };
+  // a neighbourhood's name on the line itself or the line above is a cue as well: a flyer prints "RAMAT ESHKOL / MISHMAR HAGVUL 3"
+  // under a "Location" the rough read of the picture dropped (Miriam, 2 Dec 2026: "Why didn't this catch the location to mark")
+  const HOOD = /\b(?:ramat eshkol|romema|sanhedria|geula|maalot dafna|ma'alot dafna|givat shaul|har nof|bayit vegan|kiryat sanz|ezras torah|mekor baruch|zichron moshe|nachlaot|rechavia|rehavia|ramot|arzei habira|givat hamivtar|french hill|kiryat moshe|beit hakerem|bais hakerem|neve yaakov|ramat shlomo|katamon|talpiot|baka|givat mordechai|old city|kiryat belz|tel arza|shmuel hanavi|mattersdorf|kiryat mattersdorf|unsdorf)\b|רמת אשכול|רוממה|סנהדריה|גאולה|מעלות דפנה|גבעת שאול|הר נוף|בית וגן|קרית צאנז|עזרת תורה|מקור ברוך|זכרון משה|נחלאות|רחביה|רמות|קרית בעלז|תל ארזה/i;
+  const prevLine = (i) => { const a = t.lastIndexOf('\n', i - 1); if (a <= 0) return ''; const b = t.lastIndexOf('\n', a - 1) + 1; return t.slice(b, a); };
+  const take = (g) => { if (g && !g.about) return g; if (g && !soft && m) { const end = m.index + m[0].length - 1, ln = lineAt(end), pv = prevLine(end); const alone = ln.trim().length <= 32; if (CUE.test(ln) || (alone && !/📍/.test(pv) && (CUE.test(pv) || HOOD.test(pv)))) soft = g; } return null; };
   HE_RE.lastIndex = 0; while ((m = HE_RE.exec(t))) { const words = m[1].trim().split(/\s+/); const hk = lookupStreet(ix, words, true); if (hk) { const g = take(hit(hk, m[2])); if (g) return g; } }
   EN_A.lastIndex = 0; while ((m = EN_A.exec(t))) { const words = m[1].trim().split(/\s+/); const hk = lookupStreet(ix, words, false); if (hk) { const g = take(hit(hk, m[2])); if (g) return g; } }
   EN_B.lastIndex = 0; while ((m = EN_B.exec(t))) { const words = m[2].trim().split(/\s+/); for (let k = Math.min(4, words.length); k >= 1; k--) { const hk = lookupStreet(ix, words.slice(0, k), false); if (hk) { const g = take(hit(hk, m[1])); if (g) return g; break; } } }
