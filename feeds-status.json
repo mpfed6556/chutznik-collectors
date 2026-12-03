@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-02T10:48:59.324Z",
+  "lastRun": "2026-12-03T13:02:06.582Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -16,7 +16,7 @@
     "Employment Service": "page HTTP 403",
     "Meuhedet": "no feed, no scannable items, nothing in the news last 48h",
     "Clalit": "blocked: robots.txt unreachable — skipping to be safe",
-    "Maccabi": "no feed, no scannable items, nothing in the news last 48h",
+    "Maccabi": "ok via page-scan (1 items) — no RSS found",
     "Leumit": "no feed, no scannable items, nothing in the news last 48h",
     "Ben Gurion Airport": "page HTTP 404",
     "El Al": "no feed, no scannable items, nothing in the news last 48h",
@@ -24,7 +24,7 @@
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
-    "Superbus": "ok via page-scan (4 items) — no RSS found",
+    "Superbus": "blocked: robots.txt unreachable — skipping to be safe",
     "Dan": "ok via page-scan (3 items) — no RSS found",
     "Rav-Kav": "ok via page-scan (5 items) — no RSS found",
     "Bezeq": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,16 +61,16 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-02T10:48:59.322Z",
-      "sent": 1,
+      "lastRun": "2026-12-03T13:02:06.580Z",
+      "sent": 4,
       "sources": {
-        "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
+        "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (2 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
         "Jerusalem Municipality": "blocked: robots.txt unreachable — skipping to be safe",
         "Reconnect Shiurim": "ok via https://reconnectshiurim.com/?post_type=product&feed=rss2 (10)",
         "The Kotel": "ok via https://thekotel.org/en/feed/ (10)",
         "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId vhxIwPL8W_jHi0Z33i66V",
-        "iTravelJerusalem": "40 cards, nothing new (20 distinct)",
+        "iTravelJerusalem": "ok via listing cards (1 new of 40)",
         "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (10 upcoming)",
         "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (11 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (9 upcoming)",
@@ -152,7 +152,15 @@
           }
         ],
         "Jerusalem Municipality": [],
-        "iTravelJerusalem": [],
+        "iTravelJerusalem": [
+          {
+            "title": "Hanukkah of Journeys: The HaKaron Theater",
+            "date": "2026-12-06",
+            "time": "16:00",
+            "link": "https://www.itraveljerusalem.com/event/hanukkah-of-journeys",
+            "raw": "1 dates; first {\"startDate\":\"2026-12-06T14:00:00.000Z\",\"endDate\":\"\",\"startTime\":\"16:00\",\"endTime\":\"18:30\",\"repeats\":\"no\"}"
+          }
+        ],
         "Fun In Jerusalem": [
           {
             "title": "The Inbal Soup Festival",
@@ -187,12 +195,6 @@
         ],
         "OU Israel Center": [
           {
-            "title": "North Central Region: Chanukah Leil Iyun in Harish",
-            "date": "2026-12-01",
-            "time": "19:00",
-            "link": "https://www.ouisrael.org/events/leil-iyun-harish/"
-          },
-          {
             "title": "Mother Daughter National Chanukah Event",
             "date": "2026-12-07",
             "time": "17:00",
@@ -215,38 +217,26 @@
             "date": "2026-12-10",
             "time": "09:15",
             "link": "https://www.ouisrael.org/events/tevet2026bs/"
+          },
+          {
+            "title": "Tuesday Learning for Women",
+            "date": "2026-12-15",
+            "time": "09:15",
+            "link": "https://www.ouisrael.org/events/tuesday-learning-for-women-3-2026-12-15/"
           }
         ],
         "Nefesh B'Nefesh": [
           {
-            "title": "High Tea & Torah in the Garden",
-            "date": null,
+            "title": "Pre-Hanukkah Event: Pizza & Sufganiyot",
+            "date": "2026-12-03",
             "time": "",
-            "link": "https://www.nbn.org.il/events/high-tea-torah-in-the-garden/"
+            "link": "https://www.nbn.org.il/events/pre-hanukkah-event-pizza-sufganiyot/"
           },
           {
-            "title": "Translation Station TLV",
-            "date": null,
+            "title": "Leil Shishi – Music, Chulent, Cigars, Boutique Wine, Beer",
+            "date": "2026-12-03",
             "time": "",
-            "link": "https://www.nbn.org.il/events/translation-station-2/"
-          },
-          {
-            "title": "Bullet Journaling for Real Life: Find Focus, Direction & Your Next Step",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/bullet-journaling-for-real-life-find-focus-direction-your-next-step/"
-          },
-          {
-            "title": "Nishmat Online Beit Midrash",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
-          },
-          {
-            "title": "Art Wednesday",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/art-wednesday/"
+            "link": "https://www.nbn.org.il/events/leil-shishi-music-chulent-cigars-boutique-wine-beer/"
           }
         ],
         "Pardes": [
