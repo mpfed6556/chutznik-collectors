@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-03T13:02:06.582Z",
+  "lastRun": "2026-12-04T08:22:17.867Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -19,7 +19,7 @@
     "Maccabi": "ok via page-scan (1 items) — no RSS found",
     "Leumit": "no feed, no scannable items, nothing in the news last 48h",
     "Ben Gurion Airport": "page HTTP 404",
-    "El Al": "no feed, no scannable items, nothing in the news last 48h",
+    "El Al": "page HTTP 492",
     "Israir": "ok via page-scan (1 items) — no RSS found",
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
@@ -61,10 +61,10 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-03T13:02:06.580Z",
-      "sent": 4,
+      "lastRun": "2026-12-04T08:22:17.865Z",
+      "sent": 1,
       "sources": {
-        "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (2 upcoming)",
+        "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
         "Jerusalem Municipality": "blocked: robots.txt unreachable — skipping to be safe",
         "Reconnect Shiurim": "ok via https://reconnectshiurim.com/?post_type=product&feed=rss2 (10)",
@@ -154,11 +154,11 @@
         "Jerusalem Municipality": [],
         "iTravelJerusalem": [
           {
-            "title": "Hanukkah of Journeys: The HaKaron Theater",
+            "title": "Windows of Light: A Journey Through Jewish Communities and Hanukkah Menorahs",
             "date": "2026-12-06",
-            "time": "16:00",
-            "link": "https://www.itraveljerusalem.com/event/hanukkah-of-journeys",
-            "raw": "1 dates; first {\"startDate\":\"2026-12-06T14:00:00.000Z\",\"endDate\":\"\",\"startTime\":\"16:00\",\"endTime\":\"18:30\",\"repeats\":\"no\"}"
+            "time": "17:00",
+            "link": "https://www.itraveljerusalem.com/event/windows-of-light",
+            "raw": "1 dates; first {\"startDate\":\"2026-12-06T15:00:00.000Z\",\"endDate\":\"\",\"startTime\":\"17:00\",\"endTime\":\"21:00\",\"repeats\":\"no\"}"
           }
         ],
         "Fun In Jerusalem": [
@@ -227,16 +227,34 @@
         ],
         "Nefesh B'Nefesh": [
           {
-            "title": "Pre-Hanukkah Event: Pizza & Sufganiyot",
-            "date": "2026-12-03",
+            "title": "ESRA Camera Club: Panning Techniques & Triptych Storytelling",
+            "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/pre-hanukkah-event-pizza-sufganiyot/"
+            "link": "https://www.nbn.org.il/events/esra-camera-club-panning-techniques-triptych-storytelling/"
           },
           {
-            "title": "Leil Shishi – Music, Chulent, Cigars, Boutique Wine, Beer",
-            "date": "2026-12-03",
+            "title": "Padel Open #1 JLeM",
+            "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/leil-shishi-music-chulent-cigars-boutique-wine-beer/"
+            "link": "https://www.nbn.org.il/events/padel-open-1-jlem/"
+          },
+          {
+            "title": "Special Hanukkah Shabbat dinner this week",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/special-hanukkah-shabbat-dinner-this-week/"
+          },
+          {
+            "title": "MielureTLV Shabbat Supper Club",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/mieluretlv-shabbat-supper-club/"
+          },
+          {
+            "title": "A Great Miracle Happened Here: a free Chanukah menorah walk on your phone",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/a-great-miracle-happened-here-a-free-chanukah-menorah-walk-on-your-phone/"
           }
         ],
         "Pardes": [
