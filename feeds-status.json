@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-04T08:22:17.867Z",
+  "lastRun": "2026-12-04T17:12:38.063Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -19,12 +19,12 @@
     "Maccabi": "ok via page-scan (1 items) — no RSS found",
     "Leumit": "no feed, no scannable items, nothing in the news last 48h",
     "Ben Gurion Airport": "page HTTP 404",
-    "El Al": "page HTTP 492",
+    "El Al": "no feed, no scannable items, nothing in the news last 48h",
     "Israir": "ok via page-scan (1 items) — no RSS found",
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
-    "Superbus": "blocked: robots.txt unreachable — skipping to be safe",
+    "Superbus": "ok via page-scan (4 items) — no RSS found",
     "Dan": "ok via page-scan (3 items) — no RSS found",
     "Rav-Kav": "ok via page-scan (5 items) — no RSS found",
     "Bezeq": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,8 +61,8 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-04T08:22:17.865Z",
-      "sent": 1,
+      "lastRun": "2026-12-04T17:12:38.062Z",
+      "sent": 2,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
@@ -70,7 +70,7 @@
         "Reconnect Shiurim": "ok via https://reconnectshiurim.com/?post_type=product&feed=rss2 (10)",
         "The Kotel": "ok via https://thekotel.org/en/feed/ (10)",
         "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId vhxIwPL8W_jHi0Z33i66V",
-        "iTravelJerusalem": "ok via listing cards (1 new of 40)",
+        "iTravelJerusalem": "ok via listing cards (2 new of 40)",
         "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (10 upcoming)",
         "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (11 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (9 upcoming)",
@@ -154,11 +154,18 @@
         "Jerusalem Municipality": [],
         "iTravelJerusalem": [
           {
-            "title": "Windows of Light: A Journey Through Jewish Communities and Hanukkah Menorahs",
+            "title": "A Luminous Jerusalem Experience: Hanukkah Menorah Tour with the Time Elevator",
             "date": "2026-12-06",
-            "time": "17:00",
-            "link": "https://www.itraveljerusalem.com/event/windows-of-light",
-            "raw": "1 dates; first {\"startDate\":\"2026-12-06T15:00:00.000Z\",\"endDate\":\"\",\"startTime\":\"17:00\",\"endTime\":\"21:00\",\"repeats\":\"no\"}"
+            "time": "16:00",
+            "link": "https://www.itraveljerusalem.com/event/hanukkah-time-elevator-1",
+            "raw": "1 dates; first {\"startDate\":\"2026-12-06T14:00:00.000Z\",\"endDate\":\"\",\"startTime\":\"16:00\",\"endTime\":\"18:00\",\"repeats\":\"no\"}"
+          },
+          {
+            "title": "Family Hanukkah Lantern Tour at the Tower of David",
+            "date": "2026-12-06",
+            "time": "16:45",
+            "link": "https://www.itraveljerusalem.com/event/hanukkah-lantern-tour",
+            "raw": "1 dates; first {\"startDate\":\"2026-12-06T14:45:00.000Z\",\"endDate\":\"\",\"startTime\":\"16:45\",\"endTime\":\"18:15\",\"repeats\":\"no\"}"
           }
         ],
         "Fun In Jerusalem": [
