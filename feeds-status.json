@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-05T16:34:06.165Z",
+  "lastRun": "2026-12-05T22:57:01.700Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -19,12 +19,12 @@
     "Maccabi": "ok via page-scan (1 items) — no RSS found",
     "Leumit": "no feed, no scannable items, nothing in the news last 48h",
     "Ben Gurion Airport": "page HTTP 404",
-    "El Al": "no feed, no scannable items, nothing in the news last 48h",
+    "El Al": "page HTTP 492",
     "Israir": "ok via page-scan (1 items) — no RSS found",
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
-    "Superbus": "ok via page-scan (4 items) — no RSS found",
+    "Superbus": "blocked: robots.txt unreachable — skipping to be safe",
     "Dan": "ok via page-scan (3 items) — no RSS found",
     "Rav-Kav": "ok via page-scan (5 items) — no RSS found",
     "Bezeq": "no feed, no scannable items, nothing in the news last 48h",
@@ -48,7 +48,7 @@
     "Hagihon (Jerusalem Water)": "blocked: robots.txt unreachable — skipping to be safe",
     "Magen David Adom": "no feed, no scannable items, nothing in the news last 48h",
     "United Hatzalah": "page HTTP 403",
-    "Yad Sarah": "ok via RSS (6 items)",
+    "Yad Sarah": "no feed, no scannable items, nothing in the news last 48h",
     "Chief Rabbinate (kashrut alerts)": "page HTTP 403",
     "Bank of Israel": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Welfare": "page HTTP 403",
@@ -61,7 +61,7 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-05T16:34:06.164Z",
+      "lastRun": "2026-12-05T22:57:01.699Z",
       "sent": 1,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
@@ -154,11 +154,11 @@
         "Jerusalem Municipality": [],
         "iTravelJerusalem": [
           {
-            "title": "Alef to Taf Festival 2026",
-            "date": "2026-12-07",
-            "time": "11:00",
-            "link": "https://www.itraveljerusalem.com/event/alef-ad-taf",
-            "raw": "1 dates; first {\"startDate\":\"2026-12-07T09:00:00.000Z\",\"endDate\":\"\",\"startTime\":\"11:00\",\"endTime\":\"19:00\",\"repeats\":\"no\"}"
+            "title": "Hanukkah Menorah Tour in Nachlaot",
+            "date": "2026-12-08",
+            "time": "16:45",
+            "link": "https://www.itraveljerusalem.com/event/menorahs-in-nachalot-tour-joof",
+            "raw": "1 dates; first {\"startDate\":\"2026-12-08T14:45:00.000Z\",\"endDate\":\"\",\"startTime\":\"16:45\",\"endTime\":\"18:45\",\"repeats\":\"no\"}"
           }
         ],
         "Fun In Jerusalem": [
