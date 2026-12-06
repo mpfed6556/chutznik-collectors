@@ -260,6 +260,144 @@ function geocodePosts(ix, updates, posts) {
   return out;
 }
 
+// ── An address in another town (Miriam, 6 Dec 2026, a CPA "Based in Kfar Chabad (HaBaal Shem Tov 8)": "why is there no address
+//    on map!!! there are so many mistakes like this. fix past and future forever"). The address book is Jerusalem's own; a post
+//    that names another town beside a street and a number is looked up on OpenStreetMap: the house, else the street, else the
+//    town itself — the label always says the address as written and the town. Each address is looked up once and remembered.
+const TOWNS = [
+  ['Kfar Chabad', /\bkfar cha?bad\b|כפר חב"?ד/i, 31.98858, 34.84737, 'כפר חב"ד'],
+  ['Beit Shemesh', /\b(?:ramat\s+)?be[iy]t\s+shemesh\b|\brbs\b|בית שמש/i, 31.74621, 34.98868, 'בית שמש'],
+  ['Beitar Illit', /\bbei?tar(?:\s+ill?it)?\b|ביתר עילית/i, 31.70185, 35.10732, 'ביתר עילית'],
+  ['Modiin Illit', /\bmodi'?in\s+ill?it\b|\bkiryat\s+sefer\b|מודיעין עילית/i, 31.93245, 35.04334, 'מודיעין עילית'],
+  ['Modiin', /\bmodi'?in\b(?!\s+ill?it)|מודיעין/i, 31.90857, 35.00693, 'מודיעין'],
+  ['Bnei Brak', /\bbnei\s+bra[kq]\b|בני ברק/i, 32.08739, 34.83244, 'בני ברק'],
+  ['Tel Aviv', /\btel[- ]aviv\b|תל אביב/i, 32.08530, 34.78181, 'תל אביב'],
+  ['Petach Tikva', /\bpeta[ch]h?\s+tikva?h?\b|פתח תקו{1,2}ה/i, 32.08776, 34.88600, 'פתח תקווה'],
+  ['Elad', /\bel'?ad\b|אלעד/i, 32.05007, 34.95215, 'אלעד'],
+  ['Tzfat', /\btz?fat\b|\bsafed\b|\bzefat\b|צפת/i, 32.96463, 35.50245, 'צפת'],
+  ['Haifa', /\bhaifa\b|חיפה/i, 32.81912, 34.99839, 'חיפה'],
+  ['Netanya', /\bnetanya\b|נתניה/i, 32.32862, 34.85662, 'נתניה'],
+  ['Raanana', /\bra'?anana\b|רעננה/i, 32.18602, 34.86784, 'רעננה'],
+  ['Efrat', /\befrat\b|אפרת/i, 31.65365, 35.15087, 'אפרת'],
+  ['Maale Adumim', /\bma'?ale[h]?\s+adumim\b|מעלה אדומים/i, 31.78051, 35.31161, 'מעלה אדומים'],
+  ['Givat Zeev', /\bgivat\s+ze'?ev\b|גבעת זאב/i, 31.86233, 35.16875, 'גבעת זאב'],
+  ['Telz Stone', /\btelz[- ]stone\b|\bkiryat\s+ye'?arim\b|קרי{1,2}ת יערים/i, 31.80950, 35.10100, 'קריית יערים'],
+  ['Mevaseret Zion', /\bmevas+eret(?:\s+t?zion)?\b|מבשרת ציון/i, 31.80572, 35.15273, 'מבשרת ציון'],
+  ['Ashdod', /\bashdod\b|אשדוד/i, 31.79773, 34.65299, 'אשדוד'],
+  ['Rechovot', /\bre[ch]{1,2}ovot\b|רחובות/i, 31.89525, 34.81056, 'רחובות'],
+  ['Tiberias', /\btiberias\b|\btveria\b|טבריה/i, 32.79385, 35.53286, 'טבריה'],
+  ['Beer Sheva', /\bbe'?er[- ]sheva\b|באר שבע/i, 31.24574, 34.79252, 'באר שבע'],
+  ['Lod', /\blod\b|לוד/i, 31.94890, 34.88849, 'לוד'],
+  ['Ramla', /\bramla\b|רמלה/i, 31.92800, 34.86235, 'רמלה'],
+  ['Rishon LeZion', /\brishon\s+le[- ]?t?zion\b|ראשון לציון/i, 31.96357, 34.81011, 'ראשון לציון'],
+  ['Holon', /\bholon\b|חולון/i, 32.01931, 34.78041, 'חולון'],
+  ['Bat Yam', /\bbat\s+yam\b|בת ים/i, 32.01546, 34.75053, 'בת ים'],
+  ['Ramat Gan', /\bramat\s+gan\b|רמת גן/i, 32.07056, 34.82762, 'רמת גן'],
+  ['Givat Shmuel', /\bgivat\s+shmuel\b|גבעת שמואל/i, 32.07695, 34.85247, 'גבעת שמואל'],
+  ['Herzliya', /\bherzl[iy]+a\b|הרצליה/i, 32.16563, 34.84690, 'הרצליה'],
+  ['Kfar Saba', /\bkfar\s+saba\b|כפר סבא/i, 32.17735, 34.90746, 'כפר סבא'],
+  ['Hadera', /\bhadera\b|חדרה/i, 32.44074, 34.94011, 'חדרה'],
+  ['Ashkelon', /\bashkelon\b|אשקלון/i, 31.66532, 34.56504, 'אשקלון'],
+  ['Kiryat Gat', /\bkiryat\s+gat\b|קרי{1,2}ת גת/i, 31.61000, 34.76420, 'קריית גת'],
+  ['Ofakim', /\bofakim\b|אופקים/i, 31.31258, 34.62085, 'אופקים'],
+  ['Netivot', /\bnetivot\b|נתיבות/i, 31.42135, 34.58843, 'נתיבות'],
+  ['Arad', /\barad\b|ערד/i, 31.25997, 35.19512, 'ערד'],
+  ['Eilat', /\beilat\b|אילת/i, 29.55693, 34.94979, 'אילת'],
+  ['Meron', /\bmeron\b|מירון/i, 32.98864, 35.44028, 'מירון'],
+  ['Rechasim', /\bre[ck]hasim\b|רכסים/i, 32.75096, 35.10136, 'רכסים'],
+  ['Karmiel', /\b[kc]armiel\b|כרמיאל/i, 32.91591, 35.29343, 'כרמיאל'],
+  ['Afula', /\bafula\b|עפולה/i, 32.60756, 35.28909, 'עפולה'],
+  ['Kochav Yaakov', /\bkochav\s+ya'?akov\b|\btel\s+t?zion\b|כוכב יעקב/i, 31.88143, 35.24529, 'כוכב יעקב'],
+  ['Alon Shvut', /\balon\s+shvut\b|אלון שבות/i, 31.65492, 35.12677, 'אלון שבות'],
+  ['Neve Daniel', /\bneve\s+daniel\b|נווה דניאל/i, 31.67619, 35.14283, 'נווה דניאל'],
+  ['Kiryat Arba', /\bkiryat\s+arba\b|קרי{1,2}ת ארבע/i, 31.52776, 35.11917, 'קריית ארבע'],
+  ['Yavne', /\byavne\b|יבנה/i, 31.87689, 34.73830, 'יבנה'],
+  ['Nof HaGalil', /\bnof\s+hagalil\b|נוף הגליל/i, 32.70231, 35.31832, 'נוף הגליל'],
+  ['Kiryat Malachi', /\bkiryat\s+malachi\b|קרי{1,2}ת מלאכי/i, 31.73000, 34.74600, 'קריית מלאכי'],
+  ['Emmanuel', /\bemm?anuel\b(?=[^.\n]{0,30}\b(?:shomron|samaria)\b)|עמנואל/i, 32.16190, 35.13614, 'עמנואל'],
+];
+const fsG = require('fs'), pathG = require('path');
+const OUT_FILE = pathG.join(__dirname, '..', 'geo-outside.json');
+let OUT_CACHE = null; const outCache = () => { if (!OUT_CACHE) { try { OUT_CACHE = JSON.parse(fsG.readFileSync(OUT_FILE, 'utf8')) || {}; } catch (e) { OUT_CACHE = {}; } } return OUT_CACHE; };
+const OUT_WORDS = /\b(?:Based|Located|Address|At|In|Our|The|Office|Offices|Studio|Clinic|Store|Shop|Phone|Website|Call|Visit|Open|From|Corner|Floor|Sale|Shiur|Class|Event|Trip|On|To|And|For|Dec|Nov|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct)\b/g;
+// the street and number a text gives right beside a town outside Jerusalem — "Kfar Chabad (HaBaal Shem Tov 8)", "Rabbi Akiva 54,
+// Bnei Brak", "12 Nachal Dolev, Ramat Beit Shemesh", "הרצל 15 בני ברק": { raw, street, num, town, he, lat, lon } or null. Only
+// when the two stand together: a shop that lists its Jerusalem address and then its branch in another town is not this.
+const OUT_UNIT = /^(?:bed)?rooms?$|^bedrooms?$|^bdrm|^floors?$|^min(?:ute)?s?$|^years?$|^kids$|^children$|^people$|^nights?$|^days?$|^weeks?$|^months?$|^hours?$|^shekels?$|^nis$|^sessions?$|^classes$|^families$|^girls$|^boys$|^women$|^men$|^students$|^new$|^free$|^off$|^percent$|^bathrooms?$|^beds?$|^meters?$|^spots?$|^places?$|^seats?$|^channel$|^jerusalem$|^israel$|^whatsapp$|^tel$|^phone$|^call$|^with$|^also$|^route$|^highway$|^road$|^chabad$|^bus$|^line$|^age[sd]?$|^grade$|^apt$|^apartment$|^unit$|^suite$/i;
+const O_A = "((?:[A-Z][A-Za-z'’\\-]+)(?:\\s+[A-Z][A-Za-z'’\\-]+){0,3})\\s+(?:St\\.?|Street|Rd\\.?|Road)?\\s*#?(\\d{1,3}[a-zA-Z]?)";
+const O_B = "(\\d{1,3}[a-zA-Z]?)\\s+((?:[A-Z][A-Za-z'’\\-]+)(?:\\s+[A-Z][A-Za-z'’\\-]+){0,3})(?:\\s+(?:St\\.?|Street|Rd\\.?|Road))?";
+const O_H = "(?:רחוב|רח['׳]?)?\\s*([\\u05d0-\\u05ea][\\u05d0-\\u05ea\"'׳״\\- ]{1,24}?)\\s+(\\d{1,3})";
+const O_AFTER = [new RegExp('^\\s*[(,:\\-–—]\\s*' + O_A + '(?![\\d:\\/.])'), new RegExp('^\\s*[(,:\\-–—]\\s*' + O_B), new RegExp('^\\s*[(,:\\-–—]?\\s*' + O_H + '(?![\\d:\\/.])')];
+const O_BEFORE = [new RegExp('(?:^|[^A-Za-z])' + O_A + '\\s*[,)\\-–—]?\\s*(?:in\\s+)?$'), new RegExp('(?:^|[^\\d₪$:\\/.])' + O_B + '\\s*[,)\\-–—]?\\s*(?:in\\s+)?$'), new RegExp('(?:^|[^\\u05d0-\\u05ea])' + O_H + '\\s*[,)\\-–—]?\\s*ב?$')];
+function findOutside(text) {
+  const t = String(text || '').replace(/<[^>]+>/g, ' ').slice(0, 6000);
+  const ok = (st, num, heb) => { st = String(st || '').replace(OUT_WORDS, ' ').replace(/\s+(?:St\.?|Street|Rd\.?|Road)$/i, '').replace(/\s+/g, ' ').trim(); if (heb) { st = normHe(String(st).replace(/^.*(?:רחוב|רח['׳])\s*/, '')).replace(/^ב(?=[\u05d0-\u05ea]{3})/, ''); if (st.split(' ').length > 3 || st.split(' ').some((x) => x.length < 2)) return null; }
+    if (st.length < (heb ? 2 : 3) || /^0/.test(num)) return null; const w = st.split(' ');
+    if (!heb && (w.some((x) => OUT_UNIT.test(x)) || NOT_STREET.test(normEn(w[0])) || NOT_STREET.test(normEn(w[w.length - 1])))) return null;
+    if (heb && /^(?:בשעה|שעה|גיל|גילאי|מחיר|טלפון|קומה|כיתה|יום|ימים|נשים|בן|בת|מעל|עד|רק|וואטסאפ)$/.test(w[w.length - 1])) return null;
+    return st; };
+  for (const T of TOWNS) {
+    const re = new RegExp(T[1].source, 'gi'); let m;
+    while ((m = re.exec(t))) {
+      let after = t.slice(m.index + m[0].length, m.index + m[0].length + 70), before = t.slice(Math.max(0, m.index - 70), m.index);
+      const nlA = after.indexOf('\n'); if (nlA >= 0) after = after.slice(0, nlA); const nlB = before.lastIndexOf('\n'); if (nlB >= 0) before = before.slice(nlB + 1);   // one line: never across a break
+      const tries = [[O_AFTER[0].exec(after), 1, 2, 0], [O_AFTER[1].exec(after), 2, 1, 0], [O_AFTER[2].exec(after), 1, 2, 1], [O_BEFORE[0].exec(before), 1, 2, 0], [O_BEFORE[1].exec(before), 2, 1, 0], [O_BEFORE[2].exec(before), 1, 2, 1]];
+      for (const [x, si, ni, heb] of tries) { if (!x) continue; const st = ok(x[si], x[ni], !!heb); if (!st) continue;
+        // the words as they stand in the text, for the small green button
+        const raw = heb ? (t.indexOf(st + ' ' + x[ni]) >= 0 ? st + ' ' + x[ni] : '') : (si === 1 ? (t.indexOf(st + ' ' + x[ni]) >= 0 ? st + ' ' + x[ni] : x[si].trim() + ' ' + x[ni]) : (x[ni] + ' ' + x[si].trim()));
+        if (!raw || t.indexOf(raw) < 0 || raw.length < 4 || raw.length > 60) continue;
+        return { raw, street: st, num: x[ni], heb: !!heb, town: T[0], he: T[4], lat: T[2], lon: T[3] }; }
+    }
+  }
+  return null;
+}
+let _outBusy = false, _outAskedAt = 0;
+// the open map's search (Photon, on OpenStreetMap's data): it reads a street written in English letters as well as in Hebrew
+async function mapSearch(q, o) {
+  const wait = 1300 - (Date.now() - _outAskedAt); if (wait > 0) await new Promise((ok) => setTimeout(ok, wait)); _outAskedAt = Date.now();
+  try { const r = await fetch('https://photon.komoot.io/api/?limit=4&lat=' + o.lat + '&lon=' + o.lon + '&q=' + encodeURIComponent(q), { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) return null; const j = await r.json(); return j && Array.isArray(j.features) ? j.features : null; } catch (e) { return null; }
+}
+// where it is: asked once per address (a miss is remembered too, and asked again after a month)
+async function geoOutside(o) {
+  const C = outCache(); const key = (o.street + ' ' + o.num + '|' + o.town).toLowerCase(); const had = C[key];
+  if (had && (had.lat || Date.now() - (had.at || 0) < 30 * 864e5)) return had.lat ? had : { lat: o.lat, lon: o.lon, town: true };
+  const at = (f) => f && f.geometry && Array.isArray(f.geometry.coordinates) ? [+f.geometry.coordinates[1], +f.geometry.coordinates[0]] : null;
+  const near = (f) => { const p = at(f); return !!p && Math.hypot((p[0] - o.lat) * 111, (p[1] - o.lon) * 94) < 12; };   // inside the town, not a namesake street elsewhere
+  let got = null;
+  const tn = o.heb ? o.he : o.town, bare = o.heb ? o.street : o.street.replace(/^Ha(?=[A-Z])/, '').replace(/^(?:Rabbi|Rav|Harav|HaRav|Rechov|Rehov)\s+/i, '');
+  const asks = [o.street + ' ' + o.num + ' ' + tn, o.street + ' ' + tn]; if (bare !== o.street) asks.push(bare + ' ' + tn);
+  for (const q of asks) {
+    const L = await mapSearch(q, o); if (L === null) return { lat: o.lat, lon: o.lon, town: true };   // the map service is not answering: the town for now, asked again next time
+    const P = (f) => (f && f.properties) || {};
+    const house = L.find((f) => near(f) && String(P(f).housenumber || '') === String(o.num).replace(/[a-z]$/i, ''));
+    const street = house || L.find((f) => near(f) && (P(f).osm_key === 'highway' || P(f).street));
+    if (street) { const p = at(street); got = { lat: +p[0].toFixed(6), lon: +p[1].toFixed(6) }; if (!house) got.street = true; break; }
+  }
+  C[key] = got ? Object.assign({ at: Date.now() }, got) : { at: Date.now() };
+  try { fsG.writeFileSync(OUT_FILE, JSON.stringify(C)); } catch (e) {}
+  return got || { lat: o.lat, lon: o.lon, town: true };
+}
+// every post that names a street and a number in another town: its place on the map and its small green button
+async function outsidePass(updates, posts, map, all, max) {
+  if (_outBusy) return 0; _outBusy = true; let n = 0, asked = 0;
+  try {
+    const each = async (p, key) => {
+      if (!p || p.deleted || (p.status && p.status !== 'public')) return;
+      if (map[key]) return;   // placed already, by Jerusalem's own address book or a place it names
+      const text = [p.title, p.memo, p.contactAddress].filter(Boolean).join('\n'); const o = findOutside(text); if (!o) return;
+      const C = outCache(); const known = C[(o.street + ' ' + o.num + '|' + o.town).toLowerCase()];
+      if (!known) { if (asked >= (max || 25)) return; asked++; }
+      const g = await geoOutside(o); if (!g) return;
+      const label = ((g.town || g.street ? 'about ' : '') + o.raw + ', ' + o.town).slice(0, 60);
+      if (!map[key]) map[key] = [g.lat, g.lon, label];   // a post already placed in Jerusalem stays where it is
+      const L = (all[key] || []).filter((a) => a && a[0] !== o.raw); L.unshift([o.raw, g.lat, g.lon, label]); all[key] = L.slice(0, 12); n++;
+    };
+    for (const u of updates || []) await each(u, 'up_' + u.id);
+    for (const p of posts || []) if (p && !p._ad && !p._cfg) await each(p, String(p.id));
+  } catch (e) { LOG('📍 post map, other towns: ' + (e && e.message)); } finally { _outBusy = false; }
+  return n;
+}
 async function getJson(url) { try { const r = await fetch(url, { headers: { 'x-ingest-key': KEY, 'User-Agent': 'chutznik-bridge' }, signal: AbortSignal.timeout(120000) }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
 let _running = false, _ix = null, _ixAt = 0, _lastSig = '';
 // the posts, kept here between runs (2 Dec 2026, Miriam: "If it goes more often than 45 min. Like each time a post comes in. Is that
@@ -320,6 +458,7 @@ async function run() {
     const map = geocodePosts(ix, ups, Array.isArray(posts) ? posts : []);
     const n = Object.keys(map).length;
     let all = {}; try { all = allAddresses(ix, ups, Array.isArray(posts) ? posts : []); } catch (e) { all = {}; }
+    let outN = 0; try { outN = await outsidePass(ups, Array.isArray(posts) ? posts : [], map, all, 25); } catch (e) {}
     const sig = JSON.stringify([map, all]); if (sig === _lastSig) return;   // nothing moved since the last save: no write
     // the save is tried again when the site is busy (15 Nov 2026: a save lost to a busy moment left the map three hours behind)
     let r = null;
@@ -328,8 +467,8 @@ async function run() {
       if (r && r.ok) { _lastSig = sig; break; }
       await new Promise((ok) => setTimeout(ok, 45000 * (a + 1)));
     }
-    LOG('📍 post map: ' + n + ' posts with an address placed (' + ix.addr.size + ' streets known)' + (r && r.ok ? '' : ' — the site answered ' + (r ? r.status : 'nothing') + ', after four tries'));
+    LOG('📍 post map: ' + n + ' posts with an address placed (' + ix.addr.size + ' streets known' + (outN ? ', ' + outN + ' in other towns' : '') + ')' + (r && r.ok ? '' : ' — the site answered ' + (r ? r.status : 'nothing') + ', after four tries'));
   } catch (e) { LOG('📍 post map: ' + (e && e.message)); } finally { _running = false; }
 }
 function start(log) { if (log) LOG = log; setTimeout(() => tick().catch(() => {}), 8 * 60 * 1000); setInterval(() => tick().catch(() => {}), 5 * 60 * 1000); }
-module.exports = { start, run, tick, readUpdates, buildIndex, findAddress, findAll, allAddresses, findVenue, VENUES, geocodePosts, normEn, normHe, skel };
+module.exports = { start, run, tick, readUpdates, findOutside, geoOutside, outsidePass, TOWNS, buildIndex, findAddress, findAll, allAddresses, findVenue, VENUES, geocodePosts, normEn, normHe, skel };
