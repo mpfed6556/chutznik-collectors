@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-05T22:57:01.700Z",
+  "lastRun": "2026-12-06T12:47:59.610Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -19,7 +19,7 @@
     "Maccabi": "ok via page-scan (1 items) — no RSS found",
     "Leumit": "no feed, no scannable items, nothing in the news last 48h",
     "Ben Gurion Airport": "page HTTP 404",
-    "El Al": "page HTTP 492",
+    "El Al": "no feed, no scannable items, nothing in the news last 48h",
     "Israir": "ok via page-scan (1 items) — no RSS found",
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
@@ -61,8 +61,8 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-05T22:57:01.699Z",
-      "sent": 1,
+      "lastRun": "2026-12-06T12:47:59.609Z",
+      "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
@@ -70,7 +70,7 @@
         "Reconnect Shiurim": "ok via https://reconnectshiurim.com/?post_type=product&feed=rss2 (10)",
         "The Kotel": "ok via https://thekotel.org/en/feed/ (10)",
         "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId vhxIwPL8W_jHi0Z33i66V",
-        "iTravelJerusalem": "ok via listing cards (1 new of 40)",
+        "iTravelJerusalem": "40 cards, nothing new (20 distinct)",
         "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (10 upcoming)",
         "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (11 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (9 upcoming)",
@@ -152,15 +152,7 @@
           }
         ],
         "Jerusalem Municipality": [],
-        "iTravelJerusalem": [
-          {
-            "title": "Hanukkah Menorah Tour in Nachlaot",
-            "date": "2026-12-08",
-            "time": "16:45",
-            "link": "https://www.itraveljerusalem.com/event/menorahs-in-nachalot-tour-joof",
-            "raw": "1 dates; first {\"startDate\":\"2026-12-08T14:45:00.000Z\",\"endDate\":\"\",\"startTime\":\"16:45\",\"endTime\":\"18:45\",\"repeats\":\"no\"}"
-          }
-        ],
+        "iTravelJerusalem": [],
         "Fun In Jerusalem": [
           {
             "title": "The Inbal Soup Festival",
@@ -227,34 +219,34 @@
         ],
         "Nefesh B'Nefesh": [
           {
-            "title": "ESRA Camera Club: Panning Techniques & Triptych Storytelling",
+            "title": "The Hanukkah Toothbrush Challenge – 8 Nights of Light",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/esra-camera-club-panning-techniques-triptych-storytelling/"
+            "link": "https://www.nbn.org.il/events/the-hanukkah-toothbrush-challenge-8-nights-of-light/"
           },
           {
-            "title": "Padel Open #1 JLeM",
+            "title": "Nishmat Online Beit Midrash",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/padel-open-1-jlem/"
+            "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
           },
           {
-            "title": "Special Hanukkah Shabbat dinner this week",
+            "title": "Lecture Series",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/special-hanukkah-shabbat-dinner-this-week/"
-          },
-          {
-            "title": "MielureTLV Shabbat Supper Club",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/mieluretlv-shabbat-supper-club/"
+            "link": "https://www.nbn.org.il/events/lecture-series-2/"
           },
           {
             "title": "A Great Miracle Happened Here: a free Chanukah menorah walk on your phone",
             "date": null,
             "time": "",
             "link": "https://www.nbn.org.il/events/a-great-miracle-happened-here-a-free-chanukah-menorah-walk-on-your-phone/"
+          },
+          {
+            "title": "Finding Your Footing – Workshop Series for Olim",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/finding-your-footing-workshop-series-for-olim/"
           }
         ],
         "Pardes": [
