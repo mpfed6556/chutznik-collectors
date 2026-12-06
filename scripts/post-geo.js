@@ -378,6 +378,79 @@ async function geoOutside(o) {
   try { fsG.writeFileSync(OUT_FILE, JSON.stringify(C)); } catch (e) {}
   return got || { lat: o.lat, lon: o.lon, town: true };
 }
+// ── A street named without a house number (Miriam, 6 Dec 2026, on "parking on Hadassah Lampel Street", where only "Hadassah" had
+//    been made a button: "It should make the whole word a location if it is one"). The words as written, "… Street" / "… Road" /
+//    "Rechov …" / "רחוב …" with no number beside them, become one small green button for the whole name, placed at the middle of
+//    that street: from Jerusalem's own address book when it knows the street, otherwise asked of the open map once and kept.
+const STREET_ALIAS = { 'hadassah lampel': [31.78899, 35.246147], 'hadassa lampel': [31.78899, 35.246147] };   // streets the open map knows only in Hebrew
+const STREET_NOT = /^(?:main|high|wall|sesame|easy|one way|dead end|side|back|front|same|next|this|that|our|your|the|new|old|whole|entire|every|busy|quiet|shopping|market|pedestrian|private|public)$/i;
+const STREET_EN = /(^|[^A-Za-z0-9])((?:[A-Z][A-Za-z'’\-]+)(?:\s+[A-Z][A-Za-z'’\-]+){0,2})\s+(Street|St\.|Road|Rd\.)(?![A-Za-z])(?!\s*#?\d)/g;
+const STREET_RE = /(^|[^A-Za-z0-9])((?:Rechov|Rehov|Rechov\.)\s+((?:[A-Z][A-Za-z'’\-]+)(?:\s+[A-Z][A-Za-z'’\-]+){0,2}))(?![A-Za-z])(?!\s*#?\d)/g;
+const STREET_HE = /(?:רחוב|רח['׳])\s+([\u05d0-\u05ea][\u05d0-\u05ea"'׳״\-]*(?:\s+[\u05d0-\u05ea][\u05d0-\u05ea"'׳״\-]*){0,2})/g;
+// a loose match is taken for a street with no number only when it is plainly the same name: as many words, each starting alike
+// ("Harav Agan St." had been read as Rav Hai Gaon Street)
+function sameStreetName(ix, name, hk) { const en = String(ix.enName.get(hk) || ''); if (!en) return false; const a = normEn(name), b = normEn(en); if (a === b) return true;
+  const w = (v) => v.replace(/\bha(?=[a-z]{3})/g, '').split(' ').filter(Boolean); const x = w(a), y = w(b); if (x.length !== y.length) return false;
+  const c = (ch) => ({ k: 'c', q: 'c', v: 'w', z: 's', y: 'i', j: 'i' }[ch] || ch);
+  // …and spelled nearly alike, word for word ("Ben Ze'ev" is not Ben Zvi)
+  const lev = (p, q) => { const d = Array.from({ length: p.length + 1 }, (_, i) => [i]); for (let j = 1; j <= q.length; j++) d[0][j] = j; for (let i = 1; i <= p.length; i++) for (let j = 1; j <= q.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (p[i - 1] === q[j - 1] ? 0 : 1)); return d[p.length][q.length]; };
+  return x.every((p, i) => c(p[0]) === c(y[i][0]) && lev(p, y[i]) <= (Math.min(p.length, y[i].length) <= 4 ? 1 : 2)); }
+function streetMiddle(ix, hk) { const m = ix.addr.get(hk); if (!m) return null; const L = []; for (const [k, g] of m) { if (/^\d+$/.test(k)) L.push([+k, g]); } if (!L.length) { const any = m.values().next().value; return any ? [any[0], any[1]] : null; } L.sort((a, b) => a[0] - b[0]); const g = L[Math.floor(L.length / 2)][1]; return [g[0], g[1]]; }
+// the street names a text gives without a number: [{ raw, name, he }]
+function namedStreets(ix, text) {
+  const t = String(text || '').replace(/<[^>]+>/g, ' ').slice(0, 9000); const out = []; const seen = new Set(); let m;
+  const add = (raw, name, hk, he) => { raw = String(raw || '').trim(); if (raw.length < 6 || raw.length > 60 || /\n/.test(raw) || seen.has(raw.toLowerCase())) return; seen.add(raw.toLowerCase()); out.push({ raw, name, hk: hk || null, he: !!he }); };
+  const tidy = (words) => { const w = words.slice(); while (w.length && (OUT_WORDS.test(w[0]) || NOT_STREET.test(normEn(w[0])))) { OUT_WORDS.lastIndex = 0; w.shift(); } OUT_WORDS.lastIndex = 0; return w; };
+  STREET_EN.lastIndex = 0; while ((m = STREET_EN.exec(t)) && out.length < 6) { if (/\d\s*$/.test(t.slice(Math.max(0, m.index - 6), m.index + m[1].length))) continue;   // "12 Yirmiyahu Street" is the numbered kind
+    const w = tidy(m[2].trim().split(/\s+/)); if (!w.length || w.some((x) => OUT_UNIT.test(x)) || (w.length === 1 && STREET_NOT.test(w[0]))) continue;
+    lookupStreet.k = 0; let hk = lookupStreet(ix, w, false); let k = hk ? (lookupStreet.k || w.length) : w.length; if (hk && !sameStreetName(ix, w.slice(-k).join(' '), hk)) { hk = null; k = w.length; } const name = w.slice(-k).join(' ');
+    const at = t.indexOf(name + ' ', m.index); if (at < 0) continue; add(t.slice(at, m.index + m[0].length), name, hk, false); }
+  STREET_RE.lastIndex = 0; while ((m = STREET_RE.exec(t)) && out.length < 6) { const w = m[3].trim().split(/\s+/); let hk = null, kk = 0;
+    for (let k = Math.min(3, w.length); k >= 1; k--) { lookupStreet.k = 0; const h = lookupStreet(ix, w.slice(0, k), false); if (h && lookupStreet.k === k && sameStreetName(ix, w.slice(0, k).join(' '), h)) { hk = h; kk = k; break; } }
+    const name = hk ? w.slice(0, kk).join(' ') : w.join(' '); const at = m.index + m[1].length; const end = t.indexOf(name, at); if (end < 0) continue; add(t.slice(at, end + name.length), name, hk, false); }
+  STREET_HE.lastIndex = 0; while ((m = STREET_HE.exec(t)) && out.length < 6) { if (/^\s*\d/.test(t.slice(m.index + m[0].length, m.index + m[0].length + 4))) continue;
+    const w = m[1].trim().split(/\s+/); let hk = null, kk = 0; for (let k = Math.min(3, w.length); k >= 1; k--) { const h = normHe(w.slice(0, k).join(' ')); if (ix.addr.has(h)) { hk = h; kk = k; break; } }
+    if (!hk) continue; const name = w.slice(0, kk).join(' '); const end = t.indexOf(name, m.index); if (end < 0) continue; add(t.slice(m.index, end + name.length), name, hk, true); }
+  return out;
+}
+const JLM = { lat: 31.78, lon: 35.22 };
+async function geoStreet(ix, o) {
+  if (o.hk) { const g = streetMiddle(ix, o.hk); if (g) return { lat: +g[0].toFixed(6), lon: +g[1].toFixed(6) }; }
+  const al = STREET_ALIAS[normEn(o.name)]; if (al) return { lat: al[0], lon: al[1] };
+  if (o.he) return null;
+  const C = outCache(); const key = ('street|' + normEn(o.name)); const had = C[key];
+  if (had && (had.lat || Date.now() - (had.at || 0) < 30 * 864e5)) return had.lat ? had : null;
+  const L = await mapSearch(o.name + ' Street Jerusalem', JLM); if (L === null) return null;   // the map service is not answering: asked again next time
+  const P = (f) => (f && f.properties) || {}; const at = (f) => f && f.geometry && Array.isArray(f.geometry.coordinates) ? [+f.geometry.coordinates[1], +f.geometry.coordinates[0]] : null;
+  // a road, inside Jerusalem, whose own name carries every word asked for (never the nearest thing the search happened to find)
+  const want = skel(o.name); const hit = L.find((f) => { const p = at(f); if (!p || P(f).osm_key !== 'highway') return false; if (Math.hypot((p[0] - JLM.lat) * 111, (p[1] - JLM.lon) * 94) > 11) return false; const nm = skel(String(P(f).name || '')); return want.length >= 3 && nm.length >= 3 && (nm === want || nm.indexOf(want) >= 0 || want.indexOf(nm) >= 0); });
+  const got = hit ? { lat: +at(hit)[0].toFixed(6), lon: +at(hit)[1].toFixed(6) } : null;
+  C[key] = got ? Object.assign({ at: Date.now() }, got) : { at: Date.now() };
+  try { fsG.writeFileSync(OUT_FILE, JSON.stringify(C)); } catch (e) {}
+  return got;
+}
+let _stBusy = false;
+async function streetPass(ix, updates, posts, map, all, max) {
+  if (_stBusy) return 0; _stBusy = true; let n = 0, asked = 0;
+  try {
+    const each = async (p, key) => {
+      if (!p || p.deleted || (p.status && p.status !== 'public')) return;
+      const text = [p.memo, p.memoHTML].filter(Boolean).join('\n'); if (!/Street|St\.|Road|Rd\.|Rechov|Rehov|רחוב|רח['׳]/.test(text)) return;
+      for (const o of namedStreets(ix, text)) {
+        const L = all[key] || []; if (L.length >= 12 || L.some((a) => a && (String(a[0]).indexOf(o.raw) >= 0 || o.raw.indexOf(String(a[0])) >= 0))) continue;   // a numbered address there already says it
+        if (!o.hk && !STREET_ALIAS[normEn(o.name)] && !o.he) { const C = outCache(); if (!C['street|' + normEn(o.name)]) { if (asked >= (max || 12)) continue; asked++; } }
+        const g = await geoStreet(ix, o); if (!g) continue;
+        const en0 = o.hk ? String(ix.enName.get(o.hk) || o.name) : ''; const nice = o.hk ? (en0 + (/(?:street|road|st\.?|rd\.?|square|alley|lane|steps)$/i.test(en0) ? '' : ' Street')) : o.raw;
+        L.push([o.raw, g.lat, g.lon, nice.slice(0, 60)]); all[key] = L; n++;
+        // the post itself goes on the map there only when it had no place and the line says this is where it is
+        if (!map[key]) { const i = text.indexOf(o.raw); const a = text.lastIndexOf('\n', i - 1) + 1; let b = text.indexOf('\n', i); if (b < 0) b = text.length; if (/📍|\baddress\b|\blocat(?:ed|ion)\b|כתובת|מיקום/i.test(text.slice(a, b))) map[key] = [g.lat, g.lon, ('about ' + nice).slice(0, 60)]; }
+      }
+    };
+    for (const u of updates || []) await each(u, 'up_' + u.id);
+    for (const p of posts || []) if (p && !p._ad && !p._cfg) await each(p, String(p.id));
+  } catch (e) { LOG('📍 post map, streets without a number: ' + (e && e.message)); } finally { _stBusy = false; }
+  return n;
+}
 // every post that names a street and a number in another town: its place on the map and its small green button
 async function outsidePass(updates, posts, map, all, max) {
   if (_outBusy) return 0; _outBusy = true; let n = 0, asked = 0;
@@ -459,6 +532,7 @@ async function run() {
     const n = Object.keys(map).length;
     let all = {}; try { all = allAddresses(ix, ups, Array.isArray(posts) ? posts : []); } catch (e) { all = {}; }
     let outN = 0; try { outN = await outsidePass(ups, Array.isArray(posts) ? posts : [], map, all, 25); } catch (e) {}
+    let stN = 0; try { stN = await streetPass(ix, ups, Array.isArray(posts) ? posts : [], map, all, 12); } catch (e) {}
     const sig = JSON.stringify([map, all]); if (sig === _lastSig) return;   // nothing moved since the last save: no write
     // the save is tried again when the site is busy (15 Nov 2026: a save lost to a busy moment left the map three hours behind)
     let r = null;
@@ -467,8 +541,8 @@ async function run() {
       if (r && r.ok) { _lastSig = sig; break; }
       await new Promise((ok) => setTimeout(ok, 45000 * (a + 1)));
     }
-    LOG('📍 post map: ' + n + ' posts with an address placed (' + ix.addr.size + ' streets known' + (outN ? ', ' + outN + ' in other towns' : '') + ')' + (r && r.ok ? '' : ' — the site answered ' + (r ? r.status : 'nothing') + ', after four tries'));
+    LOG('📍 post map: ' + n + ' posts with an address placed (' + ix.addr.size + ' streets known' + (outN ? ', ' + outN + ' in other towns' : '') + (stN ? ', ' + stN + ' streets named without a number' : '') + ')' + (r && r.ok ? '' : ' — the site answered ' + (r ? r.status : 'nothing') + ', after four tries'));
   } catch (e) { LOG('📍 post map: ' + (e && e.message)); } finally { _running = false; }
 }
 function start(log) { if (log) LOG = log; setTimeout(() => tick().catch(() => {}), 8 * 60 * 1000); setInterval(() => tick().catch(() => {}), 5 * 60 * 1000); }
-module.exports = { start, run, tick, readUpdates, findOutside, geoOutside, outsidePass, TOWNS, buildIndex, findAddress, findAll, allAddresses, findVenue, VENUES, geocodePosts, normEn, normHe, skel };
+module.exports = { namedStreets, geoStreet, streetPass, streetMiddle, start, run, tick, readUpdates, findOutside, geoOutside, outsidePass, TOWNS, buildIndex, findAddress, findAll, allAddresses, findVenue, VENUES, geocodePosts, normEn, normHe, skel };
