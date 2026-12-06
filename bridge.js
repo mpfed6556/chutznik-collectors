@@ -363,7 +363,7 @@ async function photoTwin(post, cl) {
       // the same flyer a store posts every day is a repeat however often it comes (its words overlap); a logo on unrelated
       // messages is not (the words differ), and a second item in the same picture within two hours joins the first
       if (now - p.ts <= 2 * 3600e3 && (p.n || 1) < 3) return { id: p.id, how: 'add' };
-      if (now - p.ts <= 60 * 864e5) return { id: p.id, how: wordsJacc(words, new Set(p.words || [])) >= 0.15 ? 'replace' : 'add' };
+      if (now - p.ts <= 60 * 864e5) return { id: p.id, how: wordsJacc(words, new Set(p.words || [])) >= 0.15 ? 'replace' : 'add', age: now - p.ts };
       // (2 Nov 2026, Miriam: "duplicate" — Yahel's workshop flyer, byte for byte the same, six days apart, "early bird" then
       // "last chance": the words overlapped by 0.27 and it went up twice. The very same picture from the same sender is the
       // same thing being advertised again unless the words are nearly unrelated, as with a logo on different messages.)
@@ -3005,6 +3005,13 @@ async function flush() {
           // the replies still belong to it
           const prior = [...THREADS.values()].find(t => t.dedupeKey === post.dedupeKey);
           if (prior && cl.kind === 'combined') for (const a of cl.answers) await sendComment(prior, a);
+          // (Miriam, 6 Dec 2026: "every single ad should go onto chutznik"): the very same advert — its picture and its words —
+          // sent again by its own sender most of a day later is not a second post, but its thread comes back up the list.
+          // Nothing of the post is rewritten (its title was already put right by the curator); only its place in the list moves.
+          try { const again = cl.kind === 'combined' ? null : await photoTwin(post, cl);
+            if (again && again.how === 'replace' && again.age >= 20 * 3600e3) {
+              const r = await mergeInto(again.id, { created: post.created, dedupeKey: post.dedupeKey }, 'replace');
+              if (r) { log('   ⇡ the same advert again after ' + Math.round(again.age / 3600e3) + 'h — its thread comes back up (' + again.id + ') · "' + String(post.title || '').slice(0, 50) + '"'); rememberPhotos(post, again.id); continue; } } } catch (e) {}
           log('   ≈ similar post already sent — skipped'); continue;
         }
         // the same photo from the same sender (1 Nov 2026: a desk and two monitors in one picture, each with its own message):
