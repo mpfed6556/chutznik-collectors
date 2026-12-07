@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-06T21:03:30.480Z",
+  "lastRun": "2026-12-07T02:30:41.950Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -61,7 +61,7 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-06T21:03:30.478Z",
+      "lastRun": "2026-12-07T02:30:41.949Z",
       "sent": 1,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
@@ -154,11 +154,11 @@
         "Jerusalem Municipality": [],
         "iTravelJerusalem": [
           {
-            "title": "Ein Karem Music Festival",
+            "title": "Hanukkah Lights Festival 2026 by Psik Theater",
             "date": "2026-12-09",
             "time": "11:00",
-            "link": "https://www.itraveljerusalem.com/event/music-festival-ein-carem",
-            "raw": "1 dates; first {\"startDate\":\"2026-12-09T09:00:00.000Z\",\"endDate\":\"\",\"startTime\":\"11:00\",\"endTime\":\"22:00\",\"repeats\":\"no\"}"
+            "link": "https://www.itraveljerusalem.com/event/hanukkah-lights-psik-theater",
+            "raw": "1 dates; first {\"startDate\":\"2026-12-09T09:00:00.000Z\",\"endDate\":\"\",\"startTime\":\"11:00\",\"endTime\":\"19:00\",\"repeats\":\"no\"}"
           }
         ],
         "Fun In Jerusalem": [
