@@ -387,12 +387,37 @@ async function mergeInto(id, post, how) {
     const j = await r.json().catch(() => ({})); return !!(r.ok && j.ok);
   } catch (e) { return false; }
 }
+// ── The site's GitHub allowance comes first (7 Dec 2026: about 700 messages that had been waiting at WhatsApp came in at
+//    once, the bridge passed them to the site as fast as it could, and the site's 5,000 GitHub calls for the hour were gone
+//    in half an hour — Chutznik would not open until the hour turned, and every post the bridge tried meanwhile was dropped).
+//    Before a post is worked on, the bridge looks at how many calls the site has left (asked at most every 90 seconds): under
+//    SITE_ROOM_MIN it waits for the hour to turn, under SITE_ROOM_SLOW it leaves a pause between posts. And a post the site
+//    could not take (busy, down, out of calls) is kept and tried again until it goes in; it is never dropped.
+const SITE_ROOM_MIN = Number(process.env.SITE_ROOM_MIN || 1500), SITE_ROOM_SLOW = Number(process.env.SITE_ROOM_SLOW || 3000);
+let _roomAt = 0, _room = null, _roomSaid = 0;
+const _nap = (ms) => new Promise((res) => setTimeout(res, ms));
+async function siteRoomLeft() {
+  try { const r = await fetch(SITE + '/api/live-data?type=meta', { headers: { Referer: SITE + '/israel' } }); const j = await r.json().catch(() => ({}));
+    return (j && typeof j.gh === 'number' && j.ghOf) ? j.gh : null; } catch (e) { return null; }
+}
+async function siteRoom() {
+  try {
+    for (let i = 0; i < 100; i++) {
+      if (Date.now() - _roomAt > (_room != null && _room < SITE_ROOM_MIN ? 55000 : 90000)) { _roomAt = Date.now(); _room = await siteRoomLeft(); }
+      if (_room == null || _room >= SITE_ROOM_MIN) break;   // not known: the post is tried, and kept if the site cannot take it
+      if (Date.now() - _roomSaid > 10 * 60000) { _roomSaid = Date.now(); log('⏸ the site has ' + _room + ' GitHub call(s) left this hour — WhatsApp posts wait until it has room again (nothing is dropped)'); }
+      await _nap(60000);
+    }
+    if (_room != null && _room < SITE_ROOM_SLOW) await _nap(15000);
+  } catch (e) {}
+}
 async function sendToQueue(item) {
   // Same text already came through another group in the last few hours? Skip.
   if (item._contentKey && isRecentDuplicate(item._contentKey, item.created || Date.now())) {
     log('   ⊘ duplicate of a post from another group — skipped · "' + String(item.title || '').slice(0, 60) + '"');
     return true;
   }
+  await siteRoom();
   const itemKind = item._kind || ''; const senderD9 = String(item._senderPhone || '').replace(/\D/g, '').slice(-9);
   const senderPhone = String(item._senderPhone || ''), senderJid = String(item._senderJid || ''), senderName = String(item.senderName || '').trim();
   delete item._contentKey; delete item._kind; delete item._msgIds; delete item._senderPhone; delete item._senderJid; delete item._photoHashes; delete item._photoLooks;
@@ -468,21 +493,28 @@ async function sendToQueue(item) {
       }
     }
   }
-  try {
-    const r = await fetch(INGEST_URL + '?file=updates', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY },
-      body: JSON.stringify({ file: 'updates', items: [item] }),
-    });
-    const j = await r.json().catch(() => ({}));
-    if (r.ok && j.added) {
-      log('   → ' + (item.status === 'public' ? 'PUBLISHED (' + (item.source === 'email' ? 'email' : (item.types || [])[0] || 'auto') + ')' : 'queued for review') + ': "' + item.title.slice(0, 60) + '"');
-      return true;
-    }
-    if (r.ok) { log('   → duplicate, site skipped it'); return true; }
-    log('   ✗ ingest error ' + r.status + ' ' + (j.error || '') + (r.status === 401 ? '  (check INGEST_KEY!)' : ''));
-    return false;
-  } catch (e) { log('   ✗ could not reach Chutznik: ' + (e && e.message)); return false; }
+  for (let attempt = 0; ; attempt++) {
+    let why = '';
+    try {
+      const r = await fetch(INGEST_URL + '?file=updates', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY },
+        body: JSON.stringify({ file: 'updates', items: [item] }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.added) {
+        log('   → ' + (item.status === 'public' ? 'PUBLISHED (' + (item.source === 'email' ? 'email' : (item.types || [])[0] || 'auto') + ')' : 'queued for review') + ': "' + item.title.slice(0, 60) + '"');
+        return true;
+      }
+      if (r.ok) { log('   → duplicate, site skipped it'); return true; }
+      if (!(r.status >= 500 || r.status === 429) || attempt >= 40) { log('   ✗ ingest error ' + r.status + ' ' + (j.error || '') + (r.status === 401 ? '  (check INGEST_KEY!)' : '')); return false; }
+      why = 'the site answered ' + r.status + (j.error ? ' (' + String(j.error).slice(0, 90) + ')' : '');
+    } catch (e) { if (attempt >= 40) { log('   ✗ could not reach Chutznik: ' + (e && e.message)); return false; } why = 'Chutznik could not be reached (' + (e && e.message) + ')'; }
+    const waitS = [20, 40, 60, 120, 180, 300][Math.min(5, attempt)];
+    if (attempt === 0 || attempt % 5 === 0) log('   ⏳ ' + why + ' — "' + String(item.title || '').slice(0, 40) + '" is kept and tried again in ' + waitS + ' s');
+    _roomAt = 0;   // the next post looks at the site's room afresh
+    await _nap(waitS * 1000);
+  }
 }
 
 
