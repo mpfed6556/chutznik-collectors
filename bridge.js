@@ -1327,6 +1327,7 @@ function saveMsgs() {
 // the messages this one replies to, nearest first (the quoted one, what that quoted, …), up to six steps; a message
 // whose quote we never saw still gives the quoted words WhatsApp carried; an answer that quotes nothing follows the
 // chat's last open question
+const ASKED_RE = /\?|\b(?:anyone|anybody|someone|somebody|seeking|looking for|searching for|in search of|recommend\w*|where can|where do|who has|who knows|who can|know of|does any|do any|is there|are there|need(?:ed|s|ing)?\b|iso\b|wanted|number for|contact for|phone for|suggestions?|ideas? for|advice|help (?:me|with|finding))\b|מחפש|מחפשת|מישהו|מישהי|המלצ|צריכ|איפה|יש למישה/i;
 function chainOf(m) {
   const out = []; const seenIds = new Set([m.id]);
   let id = m.quotedId, text = m.quotedText;
@@ -1793,7 +1794,7 @@ async function buildPost(cluster, chatName) {
     const card = first.cards[0];
     title = card.name || smartTitle(cleanBody(first.body, contacts), first.kind, chatName);
     const praise = stripEmoji(first.body || '').trim();
-    const asked = first.quotedText ? 'Someone asked: \u201c' + stripEmoji(first.quotedText) + '\u201d' : '';
+    const asked = (first.quotedText && ASKED_RE.test(stripEmoji(String(first.quotedText)).replace(/https?:\/\/\S+/g, ' '))) ? 'Someone asked: \u201c' + stripEmoji(first.quotedText) + '\u201d' : '';   // only a real question (7 Dec 2026)
     memo = [asked, praise, ...first.cards.map(c => [c.name, c.phones.join(', ')].filter(Boolean).join(' — '))].filter(Boolean).join('\n\n');
     if (asked) title = 'Recommended: ' + smartTitle(cleanBody(first.quotedText, contacts), 'question', chatName).replace(/^(?:anyone|does anyone|do you|who)\s+(?:know|have|has|recommend)s?\s*(?:a |an |of |the )?/i, '').replace(/\?+$/, '').slice(0, 60) + (card.name ? ' \u2014 ' + card.name : '');
   } else if (first.link && first.link.title && !first.kind.match(/rental|ad/)) {
@@ -1818,7 +1819,13 @@ async function buildPost(cluster, chatName) {
     // answer reads as an answer ("I used him and he's fantastic" alone said nothing)
     // the whole exchange this reply belongs to goes on top — the question at the root, then the steps down to this
     // answer — and the person named along the way goes into the title (Miriam, 9 Nov 2026: "it's missing the name of the dr")
-    const chain = cluster.kind !== 'combined' ? chainOf(first) : [];   // her own earlier words too: the name is often there ("try Dr. Joava")
+    let chain = cluster.kind !== 'combined' ? chainOf(first) : [];   // her own earlier words too: the name is often there ("try Dr. Joava")
+    // (7 Dec 2026, Miriam: "Lashes and Chanukah? Is this bunching all authors things together? No! I just mean same concepts".)
+    // A brewery's flyer was sent as a reply to a lash artist's advert; the advert went on top as "Someone asked: …", the post
+    // was titled from it, and the two businesses became one post. A message only carries what it replies to when that was a
+    // question or a request; a reply to an advert, a notice or a bare link is a post of its own.
+    if (chain.length) { const rootTxt = stripEmoji(String((chain[chain.length - 1] || {}).body || '')).replace(/https?:\/\/\S+/g, ' ');
+      if (!ASKED_RE.test(rootTxt)) chain = []; }
     if (chain.length && !/^wanted/i.test(title)) {
       const lines = chain.slice().reverse().map(a => stripEmoji(a.body || '').replace(/\s+/g, ' ').trim().slice(0, 240)).filter(Boolean);
       const root = lines[0] || '';
