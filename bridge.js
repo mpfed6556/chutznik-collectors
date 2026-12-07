@@ -3361,7 +3361,8 @@ function waReport() {
     return { connectedSecs: Math.round((now - (c.at || now)) / 1000), frames: c.frames || 0, batches: c.upserts || 0, messages: c.msgs || 0, historyBatches: c.hist || 0, dropsInARow: global._dropN || 0,
       lastHour: sums(W.hour.filter((x) => now - x[0] < 3600000)), lastTenMin: sums(W.hour.filter((x) => now - x[0] < 600000)),
       opening: { n: dv.reduce((a, x) => a + x.n, 0), senders: dv.length, secs: Math.round(dv.reduce((a, x) => a + x.ms, 0) / 100) / 10, slowestSecs: Math.round(dv.reduce((a, x) => Math.max(a, x.max), 0) / 100) / 10 },
-      longestStallSecs: Math.round((global._lagMax || 0) / 100) / 10 };
+      longestStallSecs: Math.round((global._lagMax || 0) / 100) / 10,
+      pile: global._off ? { done: !!global._off.done, handedOver: global._off.total, askedAgain: global._off.asked, sinceLastItemSecs: global._off.lastAt ? Math.round((now - global._off.lastAt) / 1000) : null, heldAtConnect: global._off.preview || null } : null };
   } catch (e) { return null; }
 }
 async function start() {
@@ -3517,13 +3518,42 @@ async function start() {
     }
   });
   try { sock.ws.on('frame', () => { if (global._conn) global._conn.frames++; }); } catch (e) {}
+  // ── The waiting pile is read to its end (7 Dec 2026: every WhatsApp post reached the site about six hours late). When a
+  //    device connects, WhatsApp says how much it is holding for it and the library asks for the first 100 items — once. With
+  //    more than 100 waiting, WhatsApp hands those over and then sends nothing more on that connection (151 frames in ten
+  //    minutes, one lot of 44 group messages, not one live message): the rest waits for the next connection, new messages go
+  //    to the back of the pile, and the pile never empties. So when a lot has been handed over and read all the way to the
+  //    site, and WhatsApp has not said the pile is done, the same request the library makes is made again, for the next
+  //    100. One request for each lot received, never one after a request that brought nothing; none on Shabbos, none in the
+  //    gentle start after a new link. It reads only: nothing is sent to anyone and nothing shows on the phone.
+  try {
+    const O = global._off = { at: Date.now(), done: false, seen: 0, total: 0, lastAt: 0, asked: 0, askedAt: Date.now(), preview: null };
+    sock.ws.on('frame', (f) => { try {
+      if (!f || global._off !== O) return;
+      if (f.attrs && f.attrs.offline) { O.seen++; O.total++; O.lastAt = Date.now(); }
+      if (f.tag === 'ib' && Array.isArray(f.content)) for (const k of f.content) {
+        if (k && k.tag === 'offline_preview') { O.preview = k.attrs || {}; O.askedAt = Date.now(); log('📥 WhatsApp is holding ' + ((k.attrs && k.attrs.count) || '?') + ' item(s) for this device (' + ((k.attrs && k.attrs.message) || '?') + ' message(s))'); }   // the library asks for the first 100 itself
+        if (k && k.tag === 'offline') { O.done = true; log('✅ the waiting pile is empty (' + O.total + ' item(s) handed over on this connection' + (O.asked ? ', asked again ' + O.asked + ' time(s)' : '') + ') — messages come as they are sent from here'); }
+      }
+    } catch (e) {} });
+    const iv = setInterval(() => { try {
+      if (global._sock !== sock || global._off !== O) { clearInterval(iv); return; }
+      if (O.done || !O.seen || !sock.user || typeof sock.sendNode !== 'function' || gentle() || SH.isShabbos()) return;
+      const now = Date.now(); if (now - O.at < 45000 || now - O.lastAt < 20000 || now - O.askedAt < 30000) return;
+      // only once the last lot has gone all the way to the site: the bridge never holds more than one lot in memory
+      if (_flushing || (global._hm || 0) > 0 || (global._histBuf || []).length || [...buffers.values()].some((a) => a.length)) return;
+      const got = O.seen; O.asked++; O.askedAt = now; O.seen = 0;
+      Promise.resolve(sock.sendNode({ tag: 'ib', attrs: {}, content: [{ tag: 'offline_batch', attrs: { count: '100' } }] })).catch(() => {});
+      if (O.asked <= 3 || O.asked % 10 === 0) log('📥 the last ' + got + ' waiting item(s) are read — asked WhatsApp for the next 100 (request ' + O.asked + ' on this connection, ' + O.total + ' handed over so far)');
+    } catch (e) {} }, 5000);
+  } catch (e) {}
   sock.ev.on('messaging-history.set', ({ messages, syncType, isLatest }) => {
     if (global._conn) { global._conn.hist++; global._conn.histMsgs += (messages || []).length; }
     try { const ms = (messages || []); const ts = ms.map((m) => Number(m.messageTimestamp || 0)).filter(Boolean); if (global._backfillSince) log('⏪ history arrived: ' + ms.length + ' message(s)' + (ts.length ? ', oldest ' + new Date(Math.min(...ts) * 1000).toISOString().slice(5, 16) : '') + (syncType ? ' (sync ' + syncType + ')' : '')); } catch (e) {}
     if (gentle()) { holdHistory(sock, messages || []); return; }
     handleMessages(sock, messages || [], 'history');
   });
-  sock.ev.on('messages.upsert', ({ messages, type }) => { if (global._conn) { global._conn.upserts++; global._conn.msgs += (messages || []).length; } waNote(messages, type); if (type !== 'notify' && gentle()) { holdHistory(sock, messages || []); return; } handleMessages(sock, messages || [], type === 'notify' ? 'live' : 'history'); });
+  sock.ev.on('messages.upsert', ({ messages, type }) => { if (global._conn) { global._conn.upserts++; global._conn.msgs += (messages || []).length; } waNote(messages, type); if (type !== 'notify' && gentle()) { holdHistory(sock, messages || []); return; } global._hm = (global._hm || 0) + 1; Promise.resolve(handleMessages(sock, messages || [], type === 'notify' ? 'live' : 'history')).catch(() => {}).then(() => { global._hm = Math.max(0, (global._hm || 0) - 1); }); });
 }
 process.on('SIGINT', async () => { log('flushing before exit…'); await flush(); try { if (SL) await SL.memoryFlush(); } catch (e) {} process.exit(0); });
 // A stray error must never take the whole feed down (the bridge went quiet for a day, 15 Sep 2026):
