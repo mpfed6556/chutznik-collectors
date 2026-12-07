@@ -2737,6 +2737,7 @@ async function sendStatus() {
       connected: !!(global._sock && global._sock.user), refused: global._f403At ? { since: new Date(global._f403At).toISOString(), times: global._f403 || 0, stopped: true, why: global._stopWhy || '', code: global._stopCode || 0 } : null, receiveOnly: RECEIVE_ONLY, loggedOut: global._loggedOut ? new Date(global._loggedOut).toISOString() : null, pairing: global._pairCount || 0, pairCode: global._pairCode || null, pairCodeAt: global._pairCodeAt || 0, pairUntil: global._pairUntil || 0, me: global._sock && global._sock.user ? String(global._sock.user.id || '').split(':')[0] : '',
       lids: Object.keys(LIDS).length, seen: SEEN.size, posted: Object.keys(POSTED).length, notifyMode: NOTIFY_MODE, waSend: RECEIVE_ONLY ? 'off' : global._waSendOn ? 'on' : (global._waCommentsOn ? 'comments' : 'off'),
       log: LOG_RING.slice(-80),
+      wa: waReport(),
       events: global._eventsReport || null,
       jerusaguide: global._jgReport || null,
       signups: global._signupReport || null,
@@ -3338,6 +3339,31 @@ function watchSlowDecrypt(sock) {
       if (ms > 4000) log('🐢 a message from ' + j + ' took ' + Math.round(ms / 1000) + ' s to open'); } };
   } catch (e) {}
 }
+// ── How late the groups' messages are (7 Dec 2026: the site's newest WhatsApp posts were six hours old while the bridge read
+//    "connected"): each group message handed over is noted for an hour — whether WhatsApp passed it on as it was sent (live) or
+//    from the pile it keeps for a device that was away, how old it was on arrival, and whether it could be opened. The status
+//    report carries the sums, so the delay shows on the admin's bridge tile and not only when a connection ends. Only reads.
+function waNote(messages, type) {
+  try {
+    const W = global._wa = global._wa || { hour: [] }, now = Date.now();
+    for (const m of messages || []) { const jid = (m && m.key && m.key.remoteJid) || ''; if (!jid.endsWith('@g.us')) continue; const ts = Number(m.messageTimestamp || 0) * 1000; if (!ts) continue;
+      W.hour.push([now, type === 'notify' ? 1 : 0, Math.round((now - ts) / 1000), m.message ? 1 : 0]); }
+    while (W.hour.length && now - W.hour[0][0] > 3600000) W.hour.shift();
+    if (W.hour.length > 20000) W.hour.splice(0, W.hour.length - 20000);
+  } catch (e) {}
+}
+function waReport() {
+  try {
+    const W = global._wa || { hour: [] }, c = global._conn || {}, now = Date.now();
+    const sums = (rows) => { const lag = rows.map((x) => x[2]).sort((a, b) => a - b); const mins = (v) => (v == null ? null : Math.round(v / 6) / 10);
+      return { n: rows.length, live: rows.filter((x) => x[1]).length, notOpened: rows.filter((x) => !x[3]).length, lagMinMedian: mins(lag.length ? lag[Math.floor(lag.length / 2)] : null), lagMinLeast: mins(lag.length ? lag[0] : null), lagMinMost: mins(lag.length ? lag[lag.length - 1] : null) }; };
+    const dv = Object.values(global._dec || {});
+    return { connectedSecs: Math.round((now - (c.at || now)) / 1000), frames: c.frames || 0, batches: c.upserts || 0, messages: c.msgs || 0, historyBatches: c.hist || 0, dropsInARow: global._dropN || 0,
+      lastHour: sums(W.hour.filter((x) => now - x[0] < 3600000)), lastTenMin: sums(W.hour.filter((x) => now - x[0] < 600000)),
+      opening: { n: dv.reduce((a, x) => a + x.n, 0), senders: dv.length, secs: Math.round(dv.reduce((a, x) => a + x.ms, 0) / 100) / 10, slowestSecs: Math.round(dv.reduce((a, x) => Math.max(a, x.max), 0) / 100) / 10 },
+      longestStallSecs: Math.round((global._lagMax || 0) / 100) / 10 };
+  } catch (e) { return null; }
+}
 async function start() {
   global._wlogN = 0;
   // the keys are never touched again (2 Dec 2026): setting a sender's session aside on 30 Nov took the account's own one with it, and
@@ -3497,7 +3523,7 @@ async function start() {
     if (gentle()) { holdHistory(sock, messages || []); return; }
     handleMessages(sock, messages || [], 'history');
   });
-  sock.ev.on('messages.upsert', ({ messages, type }) => { if (global._conn) { global._conn.upserts++; global._conn.msgs += (messages || []).length; } if (type !== 'notify' && gentle()) { holdHistory(sock, messages || []); return; } handleMessages(sock, messages || [], type === 'notify' ? 'live' : 'history'); });
+  sock.ev.on('messages.upsert', ({ messages, type }) => { if (global._conn) { global._conn.upserts++; global._conn.msgs += (messages || []).length; } waNote(messages, type); if (type !== 'notify' && gentle()) { holdHistory(sock, messages || []); return; } handleMessages(sock, messages || [], type === 'notify' ? 'live' : 'history'); });
 }
 process.on('SIGINT', async () => { log('flushing before exit…'); await flush(); try { if (SL) await SL.memoryFlush(); } catch (e) {} process.exit(0); });
 // A stray error must never take the whole feed down (the bridge went quiet for a day, 15 Sep 2026):
