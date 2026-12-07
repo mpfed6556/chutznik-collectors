@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-07T02:30:41.950Z",
+  "lastRun": "2026-12-07T12:05:00.757Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -16,7 +16,7 @@
     "Employment Service": "page HTTP 403",
     "Meuhedet": "no feed, no scannable items, nothing in the news last 48h",
     "Clalit": "blocked: robots.txt unreachable — skipping to be safe",
-    "Maccabi": "ok via page-scan (1 items) — no RSS found",
+    "Maccabi": "no feed, no scannable items, nothing in the news last 48h",
     "Leumit": "no feed, no scannable items, nothing in the news last 48h",
     "Ben Gurion Airport": "page HTTP 404",
     "El Al": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,8 +61,8 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-07T02:30:41.949Z",
-      "sent": 1,
+      "lastRun": "2026-12-07T12:05:00.755Z",
+      "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
@@ -70,7 +70,7 @@
         "Reconnect Shiurim": "ok via https://reconnectshiurim.com/?post_type=product&feed=rss2 (10)",
         "The Kotel": "ok via https://thekotel.org/en/feed/ (10)",
         "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId vhxIwPL8W_jHi0Z33i66V",
-        "iTravelJerusalem": "ok via listing cards (1 new of 40)",
+        "iTravelJerusalem": "40 cards, nothing new (20 distinct)",
         "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (10 upcoming)",
         "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (11 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (9 upcoming)",
@@ -152,15 +152,7 @@
           }
         ],
         "Jerusalem Municipality": [],
-        "iTravelJerusalem": [
-          {
-            "title": "Hanukkah Lights Festival 2026 by Psik Theater",
-            "date": "2026-12-09",
-            "time": "11:00",
-            "link": "https://www.itraveljerusalem.com/event/hanukkah-lights-psik-theater",
-            "raw": "1 dates; first {\"startDate\":\"2026-12-09T09:00:00.000Z\",\"endDate\":\"\",\"startTime\":\"11:00\",\"endTime\":\"19:00\",\"repeats\":\"no\"}"
-          }
-        ],
+        "iTravelJerusalem": [],
         "Fun In Jerusalem": [
           {
             "title": "The Inbal Soup Festival",
@@ -239,22 +231,22 @@
             "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
           },
           {
-            "title": "Lecture Series",
+            "title": "JERUSALEM WINTER TOURS IN ENGLISH! ❄️",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/lecture-series-2/"
+            "link": "https://www.nbn.org.il/events/jerusalem-winter-tours-in-english-%e2%9d%84%ef%b8%8f/"
           },
           {
-            "title": "A Great Miracle Happened Here: a free Chanukah menorah walk on your phone",
+            "title": "OU Israel Summer Chanukah Extravaganza",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/a-great-miracle-happened-here-a-free-chanukah-menorah-walk-on-your-phone/"
+            "link": "https://www.nbn.org.il/events/ou-israel-summer-chanukah-extravaganza/"
           },
           {
-            "title": "Finding Your Footing – Workshop Series for Olim",
+            "title": "Spin-tastic Dreidel Dipping Workshop & Storytime",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/finding-your-footing-workshop-series-for-olim/"
+            "link": "https://www.nbn.org.il/events/spin-tastic-dreidel-dipping-workshop-storytime/"
           }
         ],
         "Pardes": [
