@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-08T01:54:00.691Z",
+  "lastRun": "2026-12-08T13:06:00.853Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -61,7 +61,7 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-08T01:54:00.690Z",
+      "lastRun": "2026-12-08T13:06:00.851Z",
       "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
@@ -225,28 +225,28 @@
             "link": "https://www.nbn.org.il/events/the-hanukkah-toothbrush-challenge-8-nights-of-light/"
           },
           {
-            "title": "JERUSALEM WINTER TOURS IN ENGLISH! ❄️",
+            "title": "Memoir Workshop with Carol Ungar",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/jerusalem-winter-tours-in-english-%e2%9d%84%ef%b8%8f/"
+            "link": "https://www.nbn.org.il/events/memoir-workshop-with-carol-ungar/"
+          },
+          {
+            "title": "Journey Through the Chakras (in English), Jaffa Port",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/journey-through-the-chakras-in-english-jaffa-port-3/"
+          },
+          {
+            "title": "The Nighters Chess Club – Adults",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/the-nighters-chess-club-adults/"
           },
           {
             "title": "Nishmat Online Beit Midrash",
             "date": null,
             "time": "",
             "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
-          },
-          {
-            "title": "OU Israel Summer Chanukah Extravaganza",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/ou-israel-summer-chanukah-extravaganza/"
-          },
-          {
-            "title": "Spin-tastic Dreidel Dipping Workshop & Storytime",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/spin-tastic-dreidel-dipping-workshop-storytime/"
           }
         ],
         "Pardes": [
