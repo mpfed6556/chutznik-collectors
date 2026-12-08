@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-07T12:05:00.757Z",
+  "lastRun": "2026-12-08T01:54:00.691Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -20,7 +20,7 @@
     "Leumit": "no feed, no scannable items, nothing in the news last 48h",
     "Ben Gurion Airport": "page HTTP 404",
     "El Al": "no feed, no scannable items, nothing in the news last 48h",
-    "Israir": "ok via page-scan (1 items) — no RSS found",
+    "Israir": "no feed, no scannable items, nothing in the news last 48h",
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,7 +61,7 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-07T12:05:00.755Z",
+      "lastRun": "2026-12-08T01:54:00.690Z",
       "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
@@ -167,12 +167,6 @@
             "link": "https://www.funinjerusalem.com/events/kids-tours-national-library-of-israel/"
           },
           {
-            "title": "Moonlight Stories - Kislev",
-            "date": "2026-11-10",
-            "time": "",
-            "link": "https://www.funinjerusalem.com/events/moonlight-stories-kislev/"
-          },
-          {
             "title": "Hanukkah Gift Ideas from Tamarim Concierge",
             "date": "2026-11-11",
             "time": "",
@@ -183,6 +177,12 @@
             "date": "2026-11-17",
             "time": "",
             "link": "https://www.funinjerusalem.com/events/winter-lights-festival/"
+          },
+          {
+            "title": "Hebron: A Family Friendly Tour this Hanukkah",
+            "date": "2026-11-25",
+            "time": "",
+            "link": "https://www.funinjerusalem.com/events/hebron-hanukkah/"
           }
         ],
         "OU Israel Center": [
@@ -225,16 +225,16 @@
             "link": "https://www.nbn.org.il/events/the-hanukkah-toothbrush-challenge-8-nights-of-light/"
           },
           {
-            "title": "Nishmat Online Beit Midrash",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
-          },
-          {
             "title": "JERUSALEM WINTER TOURS IN ENGLISH! ❄️",
             "date": null,
             "time": "",
             "link": "https://www.nbn.org.il/events/jerusalem-winter-tours-in-english-%e2%9d%84%ef%b8%8f/"
+          },
+          {
+            "title": "Nishmat Online Beit Midrash",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
           },
           {
             "title": "OU Israel Summer Chanukah Extravaganza",
