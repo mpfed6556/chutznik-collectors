@@ -13,6 +13,7 @@ const normEn = (s) => String(s || '').toLowerCase().replace(/['’`]/g, '').repl
 const skel = (s) => normEn(s).replace(/\bha\s*/g, '').replace(/tz|ts|z/g, 'z').replace(/ch|kh|h/g, 'h').replace(/v|w/g, 'v').replace(/k|q|c/g, 'k').replace(/[aeiouy ]/g, '').replace(/(.)\1+/g, '$1');
 
 // the address book: Hebrew street → number → place; and every English spelling the map knows for that street
+const ADDR_FIX = { 'יפו': { '180': [31.787112, 35.209887] } };
 function buildIndex(tiles, cityNames) {
   const addr = new Map();
   for (const t of tiles) {
@@ -47,6 +48,9 @@ function buildIndex(tiles, cityNames) {
   for (const alias of ['yaffo', 'yafo', 'jaffa', 'jaffa road', 'rechov yaffo', 'derech yaffo']) { const hk = normHe('יפו'); if (addr.has(hk) && !en.has(alias)) en.set(alias, hk); }
   for (const [alias, he] of [['chaggai', 'חגי'], ['chagai', 'חגי'], ['shpitzer', 'שפיצר'], ['spitzer', 'שפיצר'], ['pitchiya', 'פתחיה'], ['pesachya', 'פתחיה'], ['alkabetz', 'אלקבץ']]) { const hk = normHe(he); if (addr.has(hk) && !en.has(alias)) en.set(alias, hk); }
   for (const alias of ['sderot eshkol', 'sderos eshkol', 'shderot eshkol', 'sd eshkol', 'sderot levi eshkol', 'sderos levi eshkol', 'shderot levi eshkol', 'sd levi eshkol']) { const hk = normHe('לוי אשכול'); if (addr.has(hk)) en.set(alias, hk); }
+  // numbers the map's address book lacks, set by hand where Miriam knows the place (9 Dec 2026: "yafo 180 is around here" — the
+  // building marked הטורים; the odd side of Yafo there is a whole block away). A number the book carries is never overridden.
+  for (const [st0, nums] of Object.entries(ADDR_FIX)) { const st = normHe(st0); const m = addr.get(st) || new Map(); addr.set(st, m); for (const [n, g] of Object.entries(nums)) if (!m.has(n)) m.set(n, g); }
   return { addr, en, sk, enName };
 }
 
@@ -75,7 +79,8 @@ function aboutSpot(m, num) {
     let lo = null, hi = null;
     for (const [k, g] of m) { if (!/^\d+$/.test(k)) continue; const v = +k; if ((v - n) % 2 !== 0) continue; if (v < n && n - v <= 12 && (!lo || v > lo.v)) lo = { v, g }; if (v > n && v - n <= 12 && (!hi || v < hi.v)) hi = { v, g }; }
     if (lo && hi) { const f = (n - lo.v) / (hi.v - lo.v); const d = Math.hypot((hi.g[0] - lo.g[0]) * 111000, (hi.g[1] - lo.g[1]) * 94000); if (d < 400) return [lo.g[0] + (hi.g[0] - lo.g[0]) * f, lo.g[1] + (hi.g[1] - lo.g[1]) * f]; }
-    let best = null; for (const [k, g] of m) { if (!/^\d+$/.test(k)) continue; const d = Math.abs(+k - n); if (d && d <= 2 && (!best || d < best.d)) best = { d, g }; }
+    // a house one number off is across the street, which can be a block away (Yafo 182 was put on 183): the same side only
+    let best = null; for (const [k, g] of m) { if (!/^\d+$/.test(k)) continue; const d = Math.abs(+k - n); if (d && d <= 2 && d % 2 === 0 && (!best || d < best.d)) best = { d, g }; }
     if (best) return [best.g[0], best.g[1]];
     const one = lo || hi; return one && Math.abs(one.v - n) <= 4 ? [one.g[0], one.g[1]] : null;
   }
