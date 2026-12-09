@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-09T00:10:41.307Z",
+  "lastRun": "2026-12-09T11:18:07.634Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -20,11 +20,11 @@
     "Leumit": "no feed, no scannable items, nothing in the news last 48h",
     "Ben Gurion Airport": "page HTTP 404",
     "El Al": "no feed, no scannable items, nothing in the news last 48h",
-    "Israir": "no feed, no scannable items, nothing in the news last 48h",
+    "Israir": "ok via page-scan (1 items) — no RSS found",
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
-    "Superbus": "blocked: robots.txt unreachable — skipping to be safe",
+    "Superbus": "ok via page-scan (4 items) — no RSS found",
     "Dan": "ok via page-scan (3 items) — no RSS found",
     "Rav-Kav": "ok via page-scan (5 items) — no RSS found",
     "Bezeq": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,7 +61,7 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-09T00:10:41.305Z",
+      "lastRun": "2026-12-09T11:18:07.633Z",
       "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
@@ -225,10 +225,16 @@
             "link": "https://www.nbn.org.il/events/the-hanukkah-toothbrush-challenge-8-nights-of-light/"
           },
           {
-            "title": "Memoir Workshop with Carol Ungar",
+            "title": "High Tea & Torah in the Garden",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/memoir-workshop-with-carol-ungar/"
+            "link": "https://www.nbn.org.il/events/high-tea-torah-in-the-garden/"
+          },
+          {
+            "title": "Translation Station TLV",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/translation-station-2/"
           },
           {
             "title": "Nishmat Online Beit Midrash",
@@ -237,16 +243,10 @@
             "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
           },
           {
-            "title": "Maor Youth Prize Ceremony & Movie for Miluim Families | Chanukah 2026",
+            "title": "A Great Miracle Happened Here: a free Chanukah menorah walk on your phone",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/maor-youth-prize-ceremony-movie-for-miluim-families-chanukah-2026/"
-          },
-          {
-            "title": "The Nighters Chess Club – Children",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/the-nighters-chess-club-children/"
+            "link": "https://www.nbn.org.il/events/a-great-miracle-happened-here-a-free-chanukah-menorah-walk-on-your-phone/"
           }
         ],
         "Pardes": [
