@@ -249,7 +249,11 @@ function geocodePosts(ix, updates, posts) {
     // an event: the place its title names, or the place its words say it is held at, comes before a street address (which is
     // often the organiser's office). Anything else — a doctor, a shop, a question — keeps its own address first.
     const ev = /event/i.test([].concat(p.types || [], p.category || []).join(' '));
-    const g = (ev && (findVenue(ix, p, 'title') || findVenue(ix, p, true))) || findAddress(ix, text) || findVenue(ix, p);
+    let g = (ev && (findVenue(ix, p, 'title') || findVenue(ix, p, true))) || findAddress(ix, text) || findVenue(ix, p);
+    // nothing in the post itself: an address someone gave in a reply puts it on the map (Miriam, 9 Dec 2026: "a small text can
+    // flash to add a location to a comment so it can register somewhere"). Chutznik's own replies never count.
+    if (!g) { const cm = (Array.isArray(p.comments) ? p.comments : []).filter((c) => c && c.content && !c._chutznik && !c._welcome && !c.deleted).map((c) => String(c.content).replace(/<[^>]+>/g, ' ')).join('\n').slice(0, 4000);
+      if (cm) g = findAddress(ix, cm); }
     if (g) { out[key] = [g.lat, g.lon, g.label.slice(0, 60)]; const bk = branchKey(String(p.title || '')); if (bk && !branches.has(bk)) branches.set(bk, out[key]); }
     else later.push([p, key, text]);
   };
