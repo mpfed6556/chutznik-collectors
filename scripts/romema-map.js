@@ -187,7 +187,7 @@ async function runBuildings() {
   try {
     let mark = {}; try { mark = JSON.parse(fs.readFileSync(MARK, 'utf8')); } catch (e) {}
     mark.btiles = mark.btiles || {};
-    if (mark.bver !== 2) { mark.btiles = {}; mark.bver = 2; fs.writeFileSync(MARK, JSON.stringify(mark)); LOG('🏘️ buildings: fetching every square again, now with the house numbers'); }
+    if ((Number(mark.bver) || 0) < 2) { mark.btiles = {}; mark.bver = 2; fs.writeFileSync(MARK, JSON.stringify(mark)); LOG('🏘️ buildings: fetching every square again, now with the house numbers'); }
     // once the footprints are here, every square is drawn again with the missing buildings filled in (9 Nov 2026)
     try { const ML = require('./ml-footprints.js'); ML.start(LOG); const md = await ML.ensure(); if (md && md.n && mark.bver !== 3) { mark.btiles = {}; mark.bver = 3; fs.writeFileSync(MARK, JSON.stringify(mark)); LOG('🏘️ buildings: fetching every square again, now with ' + md.n + ' footprints to fill the gaps'); } } catch (e) { LOG('🏘️ footprints: ' + (e && e.message)); }
     // Romema's square first, then outwards
