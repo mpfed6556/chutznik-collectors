@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-09T11:18:07.634Z",
+  "lastRun": "2026-12-10T01:40:45.092Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -24,7 +24,7 @@
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
-    "Superbus": "ok via page-scan (4 items) — no RSS found",
+    "Superbus": "blocked: robots.txt unreachable — skipping to be safe",
     "Dan": "ok via page-scan (3 items) — no RSS found",
     "Rav-Kav": "ok via page-scan (5 items) — no RSS found",
     "Bezeq": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,16 +61,16 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-09T11:18:07.633Z",
-      "sent": 0,
+      "lastRun": "2026-12-10T01:40:45.090Z",
+      "sent": 1,
       "sources": {
-        "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
+        "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (1 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
         "Jerusalem Municipality": "blocked: robots.txt unreachable — skipping to be safe",
         "Reconnect Shiurim": "ok via https://reconnectshiurim.com/?post_type=product&feed=rss2 (10)",
         "The Kotel": "ok via https://thekotel.org/en/feed/ (10)",
-        "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId vhxIwPL8W_jHi0Z33i66V",
-        "iTravelJerusalem": "40 cards, nothing new (20 distinct)",
+        "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId hSaxwuG7SytfSC_YTstxI",
+        "iTravelJerusalem": "ok via listing cards (1 new of 40)",
         "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (10 upcoming)",
         "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (10 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (9 upcoming)",
@@ -79,7 +79,7 @@
         "Israel Museum": "no events · nothing parsed at https://www.imj.org.il/en",
         "Tower of David": "no events · nothing parsed at https://www.tod.org.il/en/",
         "Bible Lands Museum": "no events · nothing parsed at https://www.blmj.org/en/",
-        "Bloomfield Science Museum": "no events · HTTP 404",
+        "Bloomfield Science Museum": "no events · HTTP 522",
         "Jerusalem Botanical Gardens": "no events · nothing parsed at https://www.botanic.co.il/en/",
         "Biblical Zoo": "no events · HTTP 403",
         "Jerusalem Symphony": "ok via https://www.jso.co.il/feed/ (10 upcoming)",
@@ -152,7 +152,15 @@
           }
         ],
         "Jerusalem Municipality": [],
-        "iTravelJerusalem": [],
+        "iTravelJerusalem": [
+          {
+            "title": "Sweet Winter Moments at the American Colony Hotel",
+            "date": "2026-12-10",
+            "time": "12:00",
+            "link": "https://www.itraveljerusalem.com/event/american-colony-hotel-christmes-sweet-tastes",
+            "raw": "1 dates; first {\"startDate\":\"2026-12-10T10:00:00.000Z\",\"endDate\":\"\",\"startTime\":\"12:00\",\"endTime\":\"23:45\",\"repeats\":\"no\"}"
+          }
+        ],
         "Fun In Jerusalem": [
           {
             "title": "The Inbal Soup Festival",
@@ -219,34 +227,10 @@
         ],
         "Nefesh B'Nefesh": [
           {
-            "title": "The Hanukkah Toothbrush Challenge – 8 Nights of Light",
-            "date": null,
+            "title": "Friday Night Hanukkah Dinner",
+            "date": "2026-12-11",
             "time": "",
-            "link": "https://www.nbn.org.il/events/the-hanukkah-toothbrush-challenge-8-nights-of-light/"
-          },
-          {
-            "title": "High Tea & Torah in the Garden",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/high-tea-torah-in-the-garden/"
-          },
-          {
-            "title": "Translation Station TLV",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/translation-station-2/"
-          },
-          {
-            "title": "Nishmat Online Beit Midrash",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
-          },
-          {
-            "title": "A Great Miracle Happened Here: a free Chanukah menorah walk on your phone",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/a-great-miracle-happened-here-a-free-chanukah-menorah-walk-on-your-phone/"
+            "link": "https://www.nbn.org.il/events/friday-night-hanukkah-dinner/"
           }
         ],
         "Pardes": [
