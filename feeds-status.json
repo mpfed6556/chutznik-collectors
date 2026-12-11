@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-10T16:02:35.859Z",
+  "lastRun": "2026-12-11T08:04:53.167Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -24,7 +24,7 @@
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
-    "Superbus": "ok via page-scan (4 items) — no RSS found",
+    "Superbus": "blocked: robots.txt unreachable — skipping to be safe",
     "Dan": "ok via page-scan (3 items) — no RSS found",
     "Rav-Kav": "ok via page-scan (5 items) — no RSS found",
     "Bezeq": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,7 +61,7 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-10T16:02:35.857Z",
+      "lastRun": "2026-12-11T08:04:53.165Z",
       "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (1 upcoming)",
@@ -70,9 +70,9 @@
         "Reconnect Shiurim": "ok via https://reconnectshiurim.com/?post_type=product&feed=rss2 (10)",
         "The Kotel": "ok via https://thekotel.org/en/feed/ (10)",
         "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId hSaxwuG7SytfSC_YTstxI",
-        "iTravelJerusalem": "40 cards, nothing new (20 distinct)",
+        "iTravelJerusalem": "ok via listing cards (2 new of 40)",
         "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (10 upcoming)",
-        "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (10 upcoming)",
+        "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (9 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (9 upcoming)",
         "Beit Avi Chai": "ok via https://www.bac.org.il/en/events (8 upcoming)",
         "Jerusalem Theatre": "no events · HTTP 404",
@@ -152,7 +152,22 @@
           }
         ],
         "Jerusalem Municipality": [],
-        "iTravelJerusalem": [],
+        "iTravelJerusalem": [
+          {
+            "title": "Christmas Magic in Jerusalem: The New Gate Christmas Market",
+            "date": "2026-12-14",
+            "time": "17:00",
+            "link": "https://www.itraveljerusalem.com/event/christmas-market-at-the-new-gate",
+            "raw": "1 dates; first {\"startDate\":\"2026-12-14T15:00:00.000Z\",\"endDate\":\"\",\"startTime\":\"17:00\",\"endTime\":\"22:00\",\"repeats\":\"no\"}"
+          },
+          {
+            "title": "Christmas Tours at the Tower of David",
+            "date": "2026-12-14",
+            "time": "18:00",
+            "link": "https://www.itraveljerusalem.com/event/tower-of-david-christmas-tours",
+            "raw": "1 dates; first {\"startDate\":\"2026-12-14T16:00:00.000Z\",\"endDate\":\"\",\"startTime\":\"18:00\",\"endTime\":\"20:00\",\"repeats\":\"no\"}"
+          }
+        ],
         "Fun In Jerusalem": [
           {
             "title": "The Inbal Soup Festival",
@@ -187,12 +202,6 @@
         ],
         "OU Israel Center": [
           {
-            "title": "ATID Chanukah Event",
-            "date": "2026-12-09",
-            "time": "20:00",
-            "link": "https://www.ouisrael.org/events/atid-chanukah-event/"
-          },
-          {
             "title": "Rosh Chodesh Tevet Yerushalayim",
             "date": "2026-12-10",
             "time": "09:15",
@@ -215,6 +224,12 @@
             "date": "2026-12-17",
             "time": "09:15",
             "link": "https://www.ouisrael.org/events/yechezkel2026/"
+          },
+          {
+            "title": "Tuesday Learning for Women",
+            "date": "2026-12-22",
+            "time": "09:15",
+            "link": "https://www.ouisrael.org/events/tuesday-learning-for-women-3-2026-12-22/"
           }
         ],
         "Nefesh B'Nefesh": [
