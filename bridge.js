@@ -455,12 +455,16 @@ async function sendToQueue(item) {
     const asksSomething = itemKind === 'question' || /\?/.test(String(item.title || '')) || /\b(?:anyone|anybody|someone|does any|seeking|looking for|recommend)\b/i.test(String(item.title || '') + ' ' + String(item.memo || '').slice(0, 200));
     const ownAd = d9.length === 9 && !asksSomething && (senderD9 === d9 || (!senderD9 && isAdvertText(String(item.title || '') + ' ' + String(item.memo || ''), !!(item.attachments || []).length)));
     if (ownAd && curatable(item)) {
-      const biz = Object.values(global._updItems || {}).find((u) => u && u.source === 'business' && String(u.contactPhone || '').replace(/\D/g, '').slice(-9) === d9);
+      const biz = Object.values(global._updItems || {}).find((u) => u && u.source === 'business' && u.status === 'public' && String(u.contactPhone || '').replace(/\D/g, '').slice(-9) === d9);
       if (biz) {
+        // marked as the business's own advert (kind 'ad'), with the id of the message it was and its picture, so the site shows
+        // it as an update and brings the page to the top (Miriam, 11 Dec 2026: "...to get bumped to the top as most recent")
         const r = await fetch(INGEST_URL + '?file=updates', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY },
-          body: JSON.stringify({ file: 'updates', action: 'comment', group: item.group || '', target: { id: String(biz.id) }, comment: { author: biz.author || 'The business', content: (String(item.title || '') + '\n\n' + String(item.memo || '')).trim().slice(0, 2000), timestamp: item.created || Date.now() } }) });
+          body: JSON.stringify({ file: 'updates', action: 'comment', kind: 'ad', group: item.group || '', target: { id: String(biz.id) }, comment: { author: biz.author || 'The business', content: (String(item.title || '') + '\n\n' + String(item.memo || '')).trim().slice(0, 2000), timestamp: item.created || Date.now(), srcId: String(item.id || item.dedupeKey || ''), attachments: (Array.isArray(item.attachments) ? item.attachments : []).filter((a) => a && typeof a.url === 'string' && a.url).slice(0, 6) } }) });
         const j = await r.json().catch(() => ({}));
-        if (r.ok && j.ok) { log('   🏷️ joined the business page "' + String(biz.title || '').slice(0, 50) + '" as a comment'); return true; }
+        // a site that turned it away ("comments are off") has not taken it: it goes on as a post of its own below, never lost
+        if (r.ok && j.ok && !j.skipped) { log('   🏷️ joined the business page "' + String(biz.title || '').slice(0, 50) + '" as an update'); return true; }
+        if (j.skipped) log('   🏷️ the business page "' + String(biz.title || '').slice(0, 50) + '" did not take it (' + j.skipped + ') — posting it on its own');
       }
     }
   } catch (e) {}
