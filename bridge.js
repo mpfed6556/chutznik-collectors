@@ -1336,6 +1336,15 @@ function saveMsgs() {
 // whose quote we never saw still gives the quoted words WhatsApp carried; an answer that quotes nothing follows the
 // chat's last open question
 const ASKED_RE = /\?|\b(?:anyone|anybody|someone|somebody|seeking|looking for|searching for|in search of|recommend\w*|where can|where do|who has|who knows|who can|know of|does any|do any|is there|are there|need(?:ed|s|ing)?\b|iso\b|wanted|number for|contact for|phone for|suggestions?|ideas? for|advice|help (?:me|with|finding))\b|מחפש|מחפשת|מישהו|מישהי|המלצ|צריכ|איפה|יש למישה/i;
+// a quoted message really asks something only when it reads as a request: an advert with a catchy "Is it cold outside?" or "everything
+// a family needs" is not a question (Miriam, 11 Dec 2026: a grocery advert went on top of a road-works notice as "Someone asked")
+const ASK_STRONG_RE = /\b(?:anyone|anybody|someone|somebody|does any|do any|who has|who knows|who can|where can|where do|know of|recommend\w*|looking for|seeking|searching for|in search of|iso|suggestions?|advice|help (?:me|with|finding))\b|מחפש|מחפשת|מישהו|מישהי|המלצ|יש למישה|איפה/i;
+function reallyAsked(t) {
+  const s = stripEmoji(String(t || '')).replace(/https?:\/\/\S+/g, ' ').trim();
+  if (!s || !ASKED_RE.test(s)) return false;
+  if (ASK_STRONG_RE.test(s)) return true;
+  return s.length <= 220 && ((s.length <= 160 && /\?\s*$/.test(s)) || !AD_RE.test(s));   // a short plain question ("Is it open today?"), never a long advert
+}
 function chainOf(m) {
   const out = []; const seenIds = new Set([m.id]);
   let id = m.quotedId, text = m.quotedText;
@@ -1802,7 +1811,7 @@ async function buildPost(cluster, chatName) {
     const card = first.cards[0];
     title = card.name || smartTitle(cleanBody(first.body, contacts), first.kind, chatName);
     const praise = stripEmoji(first.body || '').trim();
-    const asked = (first.quotedText && ASKED_RE.test(stripEmoji(String(first.quotedText)).replace(/https?:\/\/\S+/g, ' '))) ? 'Someone asked: \u201c' + stripEmoji(first.quotedText) + '\u201d' : '';   // only a real question (7 Dec 2026)
+    const asked = (first.quotedText && reallyAsked(first.quotedText)) ? 'Someone asked: \u201c' + stripEmoji(first.quotedText) + '\u201d' : '';   // only a real question (7 Dec 2026)
     memo = [asked, praise, ...first.cards.map(c => [c.name, c.phones.join(', ')].filter(Boolean).join(' — '))].filter(Boolean).join('\n\n');
     if (asked) title = 'Recommended: ' + smartTitle(cleanBody(first.quotedText, contacts), 'question', chatName).replace(/^(?:anyone|does anyone|do you|who)\s+(?:know|have|has|recommend)s?\s*(?:a |an |of |the )?/i, '').replace(/\?+$/, '').slice(0, 60) + (card.name ? ' \u2014 ' + card.name : '');
   } else if (first.link && first.link.title && !first.kind.match(/rental|ad/)) {
@@ -1833,7 +1842,7 @@ async function buildPost(cluster, chatName) {
     // was titled from it, and the two businesses became one post. A message only carries what it replies to when that was a
     // question or a request; a reply to an advert, a notice or a bare link is a post of its own.
     if (chain.length) { const rootTxt = stripEmoji(String((chain[chain.length - 1] || {}).body || '')).replace(/https?:\/\/\S+/g, ' ');
-      if (!ASKED_RE.test(rootTxt)) chain = []; }
+      if (!reallyAsked(rootTxt)) chain = []; }
     if (chain.length && !/^wanted/i.test(title)) {
       const lines = chain.slice().reverse().map(a => stripEmoji(a.body || '').replace(/\s+/g, ' ').trim().slice(0, 240)).filter(Boolean);
       const root = lines[0] || '';
@@ -3299,7 +3308,8 @@ async function handleMessages(sock, messages, label) {
       if (adsOnly && isNewsMessage(m)) continue;
       const it = await intake(sock, m, name);
       try { require(path.join(__dirname, 'scripts', 'shul-times.js')).note(name, it, ts); } catch (e) {}   // a shul's times for the week, for its post (only listens)
-      if (!it.body && !it.media) { if (label === 'live') { const inner = innerOf(m); log('⊘ ' + name + ' · ' + (it.sender || '?') + ': nothing to post (' + Object.keys(inner).filter((k) => /Message$/.test(k)).join(',') + ')'); } continue; }
+      // a picture that could not be read is always logged, whatever the round (11 Dec 2026: flyers that never came in left no trace)
+      if (!it.body && !it.media) { const inner0 = innerOf(m); if (label === 'live' || inner0.imageMessage || inner0.documentMessage) { const inner = inner0; log('⊘ ' + (label === 'live' ? '' : '[' + label + '] ') + name + ' · ' + (it.sender || '?') + ': nothing to post (' + Object.keys(inner).filter((k) => /Message$/.test(k)).join(',') + ')'); } continue; }
       if (adsOnly && !isAdvertText(it.body + ' ' + (it.docText || ''), !!it.media)) continue;
       if (isOptedOut(it)) continue;                          // asked us not to post her messages
       buffersPush(name, it); n++;
