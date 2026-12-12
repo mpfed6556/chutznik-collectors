@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-12T01:31:43.726Z",
+  "lastRun": "2026-12-12T16:05:37.196Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -61,7 +61,7 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-12T01:31:43.724Z",
+      "lastRun": "2026-12-12T16:05:37.194Z",
       "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
