@@ -382,6 +382,7 @@ function rememberPhotos(post, id) {
 }
 async function mergeInto(id, post, how) {
   try {
+    await heldFirst(id);
     const item = { title: post.title, memo: post.memo, attachments: post.attachments || [], created: post.created, contactPhone: post.contactPhone || '', dedupeKey: post.dedupeKey };
     const r = await fetch(INGEST_URL + '?file=updates', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY }, body: JSON.stringify({ file: 'updates', action: 'merge', target: { id }, how, item }) });
     const j = await r.json().catch(() => ({})); return !!(r.ok && j.ok);
@@ -411,6 +412,46 @@ async function siteRoom() {
     if (_room != null && _room < SITE_ROOM_SLOW) await _nap(15000);
   } catch (e) {}
 }
+// ── Fewer saves of the site's big file (Miriam, 13 Dec 2026: "Ok" to saving in small groups). Every post sent to the site rewrites
+//    one large file, some 450 times a day, and four in five of those are messages that only wait in her review queue. Those are
+//    now HELD here for up to ten minutes and go up together: with the next post that is public or is a request (they ride along
+//    in the same save), or by themselves when ten minutes have passed. What is never held: anything public, a request (her phone
+//    hears of a lead at once), the jobs mail. Kept on disk, so a restart loses nothing. HOLD_MINUTES=0 switches it off.
+const HOLD_MS = Math.max(0, Number(process.env.HOLD_MINUTES == null ? 10 : process.env.HOLD_MINUTES) || 0) * 60000, HOLD_MAX = 12;
+const HELD_FILE = path.join(__dirname, 'held-items.json');
+let HELD = []; try { const h = JSON.parse(fs.readFileSync(HELD_FILE, 'utf8')); if (Array.isArray(h)) HELD = h.filter((x) => x && x.item && x.item.id); } catch (e) {}
+function saveHeld() { try { fs.writeFileSync(HELD_FILE, JSON.stringify(HELD)); } catch (e) {} }
+// the site's own rule for a request (api/ingest-whatsapp.js, isRequestRec): such a post is a lead and is never held
+function leadLike(item) { const ti = String(item.title || ''), me = String(item.memo || '').slice(0, 240);
+  return /\?/.test(ti) || /^(?:seeking|looking for|wanted|iso\b|anyone|does anyone|where can|need(?:ed)? a|recommend|in search of)/i.test(ti.trim()) || /\b(?:does anyone|anyone know|anyone have|where can i|looking for a|recommendations? for|can anyone|any recommendations)\b/i.test(me); }
+// …nor one for the babysitting or cleaners thread: those threads are public, and the message shows there as it comes
+function holdable(item) { try { return HOLD_MS > 0 && !!item && !!item.id && item.status !== 'public' && item.source !== 'email' && !leadLike(item) && !threadFor(String(item.title || '') + '\n' + String(item.memo || ''), item.group || ''); } catch (e) { return false; } }
+function heldDone(sent) { if (!sent || !sent.length) return; HELD = HELD.filter((h) => !sent.includes(h)); saveHeld(); }
+let _heldBusy = false, _heldFails = 0;
+async function postItems(items) { const r = await fetch(INGEST_URL + '?file=updates', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY }, body: JSON.stringify({ file: 'updates', items }) });
+  const j = await r.json().catch(() => ({})); return { r, j }; }
+async function flushHeld(why) {
+  if (_heldBusy || !HELD.length || !INGEST_KEY) return; _heldBusy = true;
+  try {
+    while (HELD.length) {
+      const batch = HELD.slice(0, HOLD_MAX);
+      await siteRoom();
+      const { r, j } = await postItems(batch.map((h) => h.item));
+      if (r.ok) { _heldFails = 0; heldDone(batch); log('   ⇪ ' + batch.length + ' held for review went up in one save (' + why + '; the site added ' + (Number(j.added) || 0) + ')'); continue; }
+      // the site busy or down: tried again in a minute; after three such answers the group goes one post at a time (it may be too much for one save)
+      if ((r.status >= 500 || r.status === 429) && ++_heldFails < 3) { log('   ⇪ ' + batch.length + ' held for review wait: the site answered ' + r.status + ' — tried again in a minute'); break; }
+      // the site turned the group away: one at a time, so one bad post cannot keep the others back
+      for (const h of batch) { let ok = false, st = 0; try { const one = await postItems([h.item]); ok = one.r.ok; st = one.r.status; } catch (e) {}
+        if (ok) _heldFails = 0;
+        if (ok || (st >= 400 && st < 500 && st !== 429)) { heldDone([h]); if (!ok) log('   ✗ ingest error ' + st + ' on a held post · "' + String(h.item.title || '').slice(0, 50) + '"'); } }
+      break;
+    }
+  } catch (e) { log('   ⇪ held posts not sent yet: ' + (e && e.message)); }
+  _heldBusy = false;
+}
+// a later step that names a post still held here (a reply to it, its number, a correction): the held posts go up first
+async function heldFirst(id) { try { id = String(id || ''); if (id && HELD.some((h) => String(h.item.id) === id || String(h.item.dedupeKey || '') === id)) await flushHeld('needed now'); } catch (e) {} }
+setInterval(() => { try { if (HELD.length && Date.now() - (Number(HELD[0].at) || 0) >= HOLD_MS) flushHeld('ten minutes').catch(() => {}); } catch (e) {} }, 60000);
 async function sendToQueue(item) {
   // Same text already came through another group in the last few hours? Skip.
   if (item._contentKey && isRecentDuplicate(item._contentKey, item.created || Date.now())) {
@@ -497,20 +538,29 @@ async function sendToQueue(item) {
       }
     }
   }
+  // one that only waits for review is held and goes up with the next group (see HOLD_MS above)
+  if (holdable(item)) {
+    HELD.push({ at: Date.now(), item }); saveHeld();
+    log('   → queued for review (goes up with the next save, ' + HELD.length + ' held): "' + String(item.title || '').slice(0, 60) + '"');
+    if (HELD.length >= HOLD_MAX) flushHeld('twelve held').catch(() => {});
+    return true;
+  }
+  let ride = _heldBusy ? [] : HELD.slice(0, HOLD_MAX);   // what is held rides along: one save for all of them
   for (let attempt = 0; ; attempt++) {
     let why = '';
     try {
-      const r = await fetch(INGEST_URL + '?file=updates', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY },
-        body: JSON.stringify({ file: 'updates', items: [item] }),
-      });
-      const j = await r.json().catch(() => ({}));
+      ride = ride.filter((h) => HELD.includes(h));
+      const { r, j } = await postItems(ride.map((h) => h.item).concat([item]));
+      if (r.ok && ride.length) { const n = ride.length; heldDone(ride); const all = Number(j.added) === n + 1;
+        log('   → ' + (item.status === 'public' ? 'PUBLISHED (' + (item.source === 'email' ? 'email' : (item.types || [])[0] || 'auto') + ')' : 'queued for review') + (all ? '' : ' (the site added ' + (Number(j.added) || 0) + ' of ' + (n + 1) + ')') + ': "' + item.title.slice(0, 60) + '"');
+        log('   ⇪ ' + n + ' held for review went up in the same save');
+        return true; }
       if (r.ok && j.added) {
         log('   → ' + (item.status === 'public' ? 'PUBLISHED (' + (item.source === 'email' ? 'email' : (item.types || [])[0] || 'auto') + ')' : 'queued for review') + ': "' + item.title.slice(0, 60) + '"');
         return true;
       }
       if (r.ok) { log('   → duplicate, site skipped it'); return true; }
+      if (ride.length && !(r.status >= 500 || r.status === 429)) { ride = []; attempt--; continue; }   // turned away as a group: this one goes by itself, the held ones in their own turn
       if (!(r.status >= 500 || r.status === 429) || attempt >= 40) { log('   ✗ ingest error ' + r.status + ' ' + (j.error || '') + (r.status === 401 ? '  (check INGEST_KEY!)' : '')); return false; }
       why = 'the site answered ' + r.status + (j.error ? ' (' + String(j.error).slice(0, 90) + ')' : '');
     } catch (e) { if (attempt >= 40) { log('   ✗ could not reach Chutznik: ' + (e && e.message)); return false; } why = 'Chutznik could not be reached (' + (e && e.message) + ')'; }
@@ -1597,6 +1647,7 @@ async function sendComment(target, m) {
   if (!content) return false;
   const post = typeof target === 'string' ? { post: target } : target;
   try {
+    await heldFirst(post.post); await heldFirst(post.dedupeKey);
     const r = await fetch(INGEST_URL + '?file=updates', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY },
@@ -2303,7 +2354,7 @@ async function curateCatchup() {
         if (c.title && String(c.title).trim().length >= 8 && !/https?:\/\//i.test(c.title)) patch.title = String(c.title).trim().substring(0, 150);
         if (c.publish) patch.status = 'public';
         if (c.category && !/^(Rental|Jobs)$/.test(String((it.types || [])[0] || ''))) patch.types = [c.category];   // the reader's section for it (15 Nov 2026)
-        try { const pr = await fetch(INGEST_URL, { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY }, body: JSON.stringify({ file: 'updates', id: String(it.id), patch }) }); if (!pr.ok) { failed++; continue; } } catch (e) { failed++; continue; }
+        try { await heldFirst(it.id); const pr = await fetch(INGEST_URL, { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY }, body: JSON.stringify({ file: 'updates', id: String(it.id), patch }) }); if (!pr.ok) { failed++; continue; } } catch (e) { failed++; continue; }
         if (c.publish) { published++; log('   ✍️ published late · "' + String(patch.title || it.title || '').slice(0, 60) + '"' + (c.why ? ' · ' + c.why : '')); } else waiting++;
         await new Promise((res) => setTimeout(res, 350));
       }
@@ -2345,7 +2396,7 @@ async function retitleBacklog() {
         if (c.title && c.title !== it.title) patch.title = c.title.substring(0, 150);
         if (c.memo && c.memo !== it.memo) patch.memo = c.memo.substring(0, 4000);
         if (c.flag) { flagged.push(String(it.id) + ' · ' + String(it.title || '').slice(0, 40) + ' · ' + c.flag); patch.curated = 'flagged: ' + c.flag; }
-        try { const pr = await fetch(INGEST_URL, { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY }, body: JSON.stringify({ file: 'updates', id: String(it.id), patch }) }); if (pr.ok && (patch.title || patch.memo)) changed++; } catch (e) {}
+        try { await heldFirst(it.id); const pr = await fetch(INGEST_URL, { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY }, body: JSON.stringify({ file: 'updates', id: String(it.id), patch }) }); if (pr.ok && (patch.title || patch.memo)) changed++; } catch (e) {}
         await new Promise((res) => setTimeout(res, 350));
       }
       if ((i / 8) % 10 === 9) { log('✍️ review: ' + Math.min(i + 8, list.length) + ' of ' + list.length + ' done, ' + changed + ' changed'); done[want.stamp].progress = i + 8; fs.writeFileSync(RETITLE_FILE, JSON.stringify(done)); }
@@ -2432,6 +2483,7 @@ async function backfillContacts() {
     if (!phone && e.nameSent) continue;
     if (phone) e.phone = phone;
     try {
+      await heldFirst(id);
       const r = await fetch(INGEST_URL + '?file=updates', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY },
         body: JSON.stringify({ file: 'updates', action: 'contact', id, phone, name: pname }) });
       const j = await r.json().catch(() => ({}));
@@ -2527,7 +2579,7 @@ async function replyNotes() {
       const e = POSTED[id] || {};
       let jid = e.jid || '';
       if (!jid) { let d = String(u.contactPhone || e.phone || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '972' + d.slice(1); if (d.length >= 11 && d.length <= 13) jid = d + '@s.whatsapp.net'; }
-      const mark = async (patch) => { try { await fetch(INGEST_URL, { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY }, body: JSON.stringify({ file: 'updates', id, patch }) }); } catch (err) {} };
+      const mark = async (patch) => { try { await heldFirst(id); await fetch(INGEST_URL, { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY }, body: JSON.stringify({ file: 'updates', id, patch }) }); } catch (err) {} };
       if (!jid) { log('📲 reply note: no number on ' + id + ' — skipped'); u.replyNoted = Date.now(); await mark({ replyNoted: u.replyNoted }); continue; }
       const who = optKey({ jid }); if (who && OPTOUT.has(who)) { log('📲 reply note: ' + who + ' opted out — skipped'); u.replyNoted = Date.now(); await mark({ replyNoted: u.replyNoted }); continue; }
       // never twice: whoever the site ever wrote to, from any button, is not written to again (Miriam, 26 Oct 2026)
@@ -2593,7 +2645,7 @@ async function notifyPosters() {
       try { if (SL && NOTIFY_MODE === 'live') SL.contactedAdd(who, 'notify', postId); } catch (err) {}
       savePosted();
       if (NOTIFY_MODE === 'live') {
-        try { await fetch(INGEST_URL, { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY },
+        try { await heldFirst(postId); await fetch(INGEST_URL, { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'x-ingest-key': INGEST_KEY },
           body: JSON.stringify({ file: 'updates', id: String(postId), patch: { notified: e.notifiedAt } }) }); } catch (err) {}
       }
       await new Promise(r => setTimeout(r, 60000 + Math.floor(Math.random() * 90000)));   // 60–150 s between notes
@@ -3622,7 +3674,7 @@ async function start() {
   });
   sock.ev.on('messages.upsert', ({ messages, type }) => { if (global._conn) { global._conn.upserts++; global._conn.msgs += (messages || []).length; } waNote(messages, type); if (type !== 'notify' && gentle()) { holdHistory(sock, messages || []); return; } global._hm = (global._hm || 0) + 1; Promise.resolve(handleMessages(sock, messages || [], type === 'notify' ? 'live' : 'history')).catch(() => {}).then(() => { global._hm = Math.max(0, (global._hm || 0) - 1); }); });
 }
-process.on('SIGINT', async () => { log('flushing before exit…'); await flush(); try { if (SL) await SL.memoryFlush(); } catch (e) {} process.exit(0); });
+process.on('SIGINT', async () => { log('flushing before exit…'); await flush(); try { await flushHeld('closing'); } catch (e) {} try { if (SL) await SL.memoryFlush(); } catch (e) {} process.exit(0); });
 // A stray error must never take the whole feed down (the bridge went quiet for a day, 15 Sep 2026):
 // log it, upload the status so it shows on the site, and carry on
 process.on('uncaughtException', (e) => { try { log('💥 uncaught: ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : e)); } catch (x) {} });
