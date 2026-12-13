@@ -1050,6 +1050,10 @@ const JOB_POST_RE = /\b(?:job (?:opportunit\w*|opening|offer|description|title)|
 const HOME_SERVICE_RE = /\b(?:painting|painters?|repaint\w*|mold (?:removal|treatment)|wall repairs?|plaster(?:ing|er)|tiling|handym[ae]n|plumb(?:er|ers|ing)|electricians?|contractors?|moving (?:company|services?)|movers|pest control|exterminat\w+|cleaning (?:services?|company)|interior design\w*|free (?:estimates?|quotes?)|our services|(?:we(?:'|’)?re|we are|is) here to help)\b/i;
 const FLAT_ON_OFFER_RE = /\b(?:for rent|to rent|to let|available (?:from|now|immediately)|avail\b|bdrm|\d+(?:\.5)?\s*(?:bedrooms?|rooms?)|per month|\/\s?month|a month)\b|להשכרה/i;
 const homeService = (t) => HOME_SERVICE_RE.test(String(t || '')) && !FLAT_ON_OFFER_RE.test(String(t || ''));
+// a retreat or trip that mentions the house the group stays in is not a rental (Miriam, 13 Dec 2026: "Huh" — a girls' surf retreat,
+// "beautiful private house with a pool", went up as "Wanted: apartment"): retreat words and no sign of a flat on offer
+const GETAWAY_RE = /\b(?:retreats?|shabbaton|surf(?:ing)? (?:lessons?|camp|trip)|yoga sessions?|(?:lessons?|sessions?|hike|meals)[^.\n]{0,40}\bincluded|what(?:'|’)?s included|meals (?:daily|a day))\b/i;
+const getaway = (t) => GETAWAY_RE.test(String(t || '')) && !FLAT_ON_OFFER_RE.test(String(t || ''));
 const HOUSING_RE = /\b(?<!in[- ])(apartments?|apt|apts|flat|dira|dirot|studios?|penthouse|cottage|duplex|basement unit|units?|houses?|villa|rooms? (?:for rent|to rent|available)|roommates?|vacation rentals?|short[- ]term rentals?|holiday (?:apartment|rental)|sublet|sublease|airbnb)\b|דירה|להשכרה/i;
 const RENT_WORD_RE = /\b(rent|rental|rentals|renting|to let|for let|sublet|sublease|lease|available|avail|looking for|seeking|wanted|need)\b|להשכרה|מחפש/i;
 function rentalIsWanted(low) {
@@ -1341,10 +1345,10 @@ async function intake(sock, m, chatName) {
   if ((kind === 'info' || kind === 'chatter') && /^(?:he|she|they|his|her|their|here (?:are|is) (?:his|her|their))\b/i.test(body.trim()) && (quotedId || body.length > 40) && !cards.length) kind = 'answer';
   if (personalNote && (kind === 'answer' || kind === 'info')) kind = 'chatter';
   // in a rental group, a housing message is a Rental even without "for rent"
-  if (kind !== 'rental' && kind !== 'chatter' && kind !== 'question' && isRentalChat(chatName) && RENT_STRONG.test(body) && body.length > 25 && !GIVE_APPEAL_RE.test(body) && !JOB_POST_RE.test(body) && !homeService(body)) kind = 'rental';
+  if (kind !== 'rental' && kind !== 'chatter' && kind !== 'question' && isRentalChat(chatName) && RENT_STRONG.test(body) && body.length > 25 && !GIVE_APPEAL_RE.test(body) && !JOB_POST_RE.test(body) && !homeService(body) && !getaway(body)) kind = 'rental';
   // a home offered or looked for is a Rental in ANY group — "studios to rent in Rechavia?",
   // "vacation rental on Paran after Sukkos" — so it goes public with the rentals (Miriam, 25 Sep 2026)
-  if (kind !== 'rental' && kind !== 'chatter' && HOUSING_RE.test(body) && RENT_WORD_RE.test(body) && body.length > 20 && !GROUP_NOTICE_RE.test(body) && !GIVE_APPEAL_RE.test(body) && !JOB_POST_RE.test(body) && !isJobChat(chatName) && !homeService(body)) kind = 'rental';
+  if (kind !== 'rental' && kind !== 'chatter' && HOUSING_RE.test(body) && RENT_WORD_RE.test(body) && body.length > 20 && !GROUP_NOTICE_RE.test(body) && !GIVE_APPEAL_RE.test(body) && !JOB_POST_RE.test(body) && !isJobChat(chatName) && !homeService(body) && !getaway(body)) kind = 'rental';
   if (kind === 'rental' && isRaffle(body)) kind = 'info';
   return { id: key.id || String(Date.now()+Math.random()), ts, chat: chatName, sender, phone, body, media, docText, kind,
            quotedId, quotedText, quotedBy, mentions, cards, link,
@@ -1965,10 +1969,11 @@ async function buildPost(cluster, chatName) {
   // waits for Miriam like any other group message.
   // a housing request/offer in a rental group (asked as a question, with or
   // without replies) is a Rental too, with the structured rental title
-  if (kind !== 'rental' && isRentalChat(chatName) && RENT_STRONG.test(allText) && !GIVE_APPEAL_RE.test(allText) && !JOB_POST_RE.test(allText) && !homeService(allText)) { kind = 'rental'; title = rentalTitle(first.body + ' ' + allText); }
+  if (kind !== 'rental' && isRentalChat(chatName) && RENT_STRONG.test(allText) && !GIVE_APPEAL_RE.test(allText) && !JOB_POST_RE.test(allText) && !homeService(allText) && !getaway(allText)) { kind = 'rental'; title = rentalTitle(first.body + ' ' + allText); }
   const jobChat = isJobChat(chatName);
   // a job offered or sought is a Job wherever it was filed: a job group, or words that plainly offer a position (7 Dec 2026)
   if (kind === 'rental' && homeService(allText)) { kind = 'ad'; title = smartTitle(cleanBody(first.body, contacts), 'ad', chatName); }
+  if (kind === 'rental' && getaway(allText)) { kind = 'ad'; title = smartTitle(cleanBody(first.body, contacts), 'ad', chatName); }
   if (kind === 'rental' && JOB_POST_RE.test(allText) && (jobChat || !isRentalChat(chatName))) { kind = 'info'; title = smartTitle(cleanBody(first.body, contacts), 'job', chatName); }
   if ((jobChat || JOB_POST_RE.test(allText)) && kind !== 'rental' && looksLikeJob(allText)) kind = 'job';
   if (isRaffle(allText)) kind = 'appeal';
