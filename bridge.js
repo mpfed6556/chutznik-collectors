@@ -995,6 +995,11 @@ const GROUP_NOTICE_RE = /please be courteous|no[- ]?shows?\b|leave (?:us|them|pe
 // someone "to find suitable apartments" for travelers went up as "Wanted: tov Ha'aretz", a Rental). A message that reads as a
 // position offered or sought is never a rental, and in a job group the job wins over the apartment words.
 const JOB_POST_RE = /\b(?:job (?:opportunit\w*|opening|offer|description|title)|we(?:'re| are) hiring|now hiring|is hiring|hiring (?:a|an|for)|looking (?:for|to hire) (?:someone|a person|a (?:girl|woman|lady)) to (?:handle|work|help (?:in|with|out in|me|us)|manage|run|sell|answer|join (?:our|my) (?:team|staff|business)|clean|come (?:to (?:my|our) (?:apartment|home|house) )?(?:and |to )?(?:clean|help|babysit|cook)|put (?:up )?flyers|do (?:cleaning|housework|deliveries)|cook|babysit|watch (?:my|our) (?:kids|children)|deliver|drive)|looking (?:for|to hire) (?:someone|a person) for (?:a|the) (?:job|position|role)|(?:recurring|steady|permanent) job|\bpay:|(?:looking for|seeking|need(?:ed)?|wanted:?) an? (?:assistant|secretary|office manager|sales ?(?:person|rep|agent)|representative|coordinator|bookkeeper|developer|designer|copywriter|teacher|morah|cleaner|cleaning lady|household help|babysitter|nanny|flyer distributor|delivery (?:person|driver)|driver)|commission[- ]based|on commission|salary|hourly wage|the (?:job|role|position) (?:involves|includes|requires)|(?:full|part)[- ]time (?:job|position|role)|work (?:remotely|from home)|remote (?:job|position|role|work)|send (?:your |a )?(?:cv|resume|résumé)|(?:cv|resume|résumé)s? to|apply (?:now|today|here|at|by|via)|position (?:available|open)|requirements?:|qualifications?:)\b|דרוש|דרושה|דרושים|משרה|קורות חיים/i;
+// a business offering work on homes is not a rental (Miriam, 13 Dec 2026: "Huh" — a painter's "need your entire apartment repainted?
+// we're here to help" went up as "Wanted: apartment in Jerusalem"): service words and no sign of a flat on offer
+const HOME_SERVICE_RE = /\b(?:painting|painters?|repaint\w*|mold (?:removal|treatment)|wall repairs?|plaster(?:ing|er)|tiling|handym[ae]n|plumb(?:er|ers|ing)|electricians?|contractors?|moving (?:company|services?)|movers|pest control|exterminat\w+|cleaning (?:services?|company)|interior design\w*|free (?:estimates?|quotes?)|our services|(?:we(?:'|’)?re|we are|is) here to help)\b/i;
+const FLAT_ON_OFFER_RE = /\b(?:for rent|to rent|to let|available (?:from|now|immediately)|avail\b|bdrm|\d+(?:\.5)?\s*(?:bedrooms?|rooms?)|per month|\/\s?month|a month)\b|להשכרה/i;
+const homeService = (t) => HOME_SERVICE_RE.test(String(t || '')) && !FLAT_ON_OFFER_RE.test(String(t || ''));
 const HOUSING_RE = /\b(?<!in[- ])(apartments?|apt|apts|flat|dira|dirot|studios?|penthouse|cottage|duplex|basement unit|units?|houses?|villa|rooms? (?:for rent|to rent|available)|roommates?|vacation rentals?|short[- ]term rentals?|holiday (?:apartment|rental)|sublet|sublease|airbnb)\b|דירה|להשכרה/i;
 const RENT_WORD_RE = /\b(rent|rental|rentals|renting|to let|for let|sublet|sublease|lease|available|avail|looking for|seeking|wanted|need)\b|להשכרה|מחפש/i;
 function rentalIsWanted(low) {
@@ -1286,10 +1291,10 @@ async function intake(sock, m, chatName) {
   if ((kind === 'info' || kind === 'chatter') && /^(?:he|she|they|his|her|their|here (?:are|is) (?:his|her|their))\b/i.test(body.trim()) && (quotedId || body.length > 40) && !cards.length) kind = 'answer';
   if (personalNote && (kind === 'answer' || kind === 'info')) kind = 'chatter';
   // in a rental group, a housing message is a Rental even without "for rent"
-  if (kind !== 'rental' && kind !== 'chatter' && kind !== 'question' && isRentalChat(chatName) && RENT_STRONG.test(body) && body.length > 25 && !GIVE_APPEAL_RE.test(body) && !JOB_POST_RE.test(body)) kind = 'rental';
+  if (kind !== 'rental' && kind !== 'chatter' && kind !== 'question' && isRentalChat(chatName) && RENT_STRONG.test(body) && body.length > 25 && !GIVE_APPEAL_RE.test(body) && !JOB_POST_RE.test(body) && !homeService(body)) kind = 'rental';
   // a home offered or looked for is a Rental in ANY group — "studios to rent in Rechavia?",
   // "vacation rental on Paran after Sukkos" — so it goes public with the rentals (Miriam, 25 Sep 2026)
-  if (kind !== 'rental' && kind !== 'chatter' && HOUSING_RE.test(body) && RENT_WORD_RE.test(body) && body.length > 20 && !GROUP_NOTICE_RE.test(body) && !GIVE_APPEAL_RE.test(body) && !JOB_POST_RE.test(body) && !isJobChat(chatName)) kind = 'rental';
+  if (kind !== 'rental' && kind !== 'chatter' && HOUSING_RE.test(body) && RENT_WORD_RE.test(body) && body.length > 20 && !GROUP_NOTICE_RE.test(body) && !GIVE_APPEAL_RE.test(body) && !JOB_POST_RE.test(body) && !isJobChat(chatName) && !homeService(body)) kind = 'rental';
   if (kind === 'rental' && isRaffle(body)) kind = 'info';
   return { id: key.id || String(Date.now()+Math.random()), ts, chat: chatName, sender, phone, body, media, docText, kind,
            quotedId, quotedText, quotedBy, mentions, cards, link,
@@ -1342,6 +1347,8 @@ const ASK_STRONG_RE = /\b(?:anyone|anybody|someone|somebody|does any|do any|who 
 function reallyAsked(t) {
   const s = stripEmoji(String(t || '')).replace(/https?:\/\/\S+/g, ' ').trim();
   if (!s || !ASKED_RE.test(s)) return false;
+  // a business's own pitch ("Looking for a reliable painter? Signature Finish is here to help!") is an advert, not a question
+  if ((s.length > 200 && homeService(s)) || /\b(?:we offer|call us|contact us|message us|dm us|book (?:now|today)|free (?:estimates?|quotes?)|is here to help|we(?:'|’)?re here)\b/i.test(s)) return false;
   if (ASK_STRONG_RE.test(s)) return true;
   return s.length <= 220 && ((s.length <= 160 && /\?\s*$/.test(s)) || !AD_RE.test(s));   // a short plain question ("Is it open today?"), never a long advert
 }
@@ -1907,9 +1914,10 @@ async function buildPost(cluster, chatName) {
   // waits for Miriam like any other group message.
   // a housing request/offer in a rental group (asked as a question, with or
   // without replies) is a Rental too, with the structured rental title
-  if (kind !== 'rental' && isRentalChat(chatName) && RENT_STRONG.test(allText) && !GIVE_APPEAL_RE.test(allText) && !JOB_POST_RE.test(allText)) { kind = 'rental'; title = rentalTitle(first.body + ' ' + allText); }
+  if (kind !== 'rental' && isRentalChat(chatName) && RENT_STRONG.test(allText) && !GIVE_APPEAL_RE.test(allText) && !JOB_POST_RE.test(allText) && !homeService(allText)) { kind = 'rental'; title = rentalTitle(first.body + ' ' + allText); }
   const jobChat = isJobChat(chatName);
   // a job offered or sought is a Job wherever it was filed: a job group, or words that plainly offer a position (7 Dec 2026)
+  if (kind === 'rental' && homeService(allText)) { kind = 'ad'; title = smartTitle(cleanBody(first.body, contacts), 'ad', chatName); }
   if (kind === 'rental' && JOB_POST_RE.test(allText) && (jobChat || !isRentalChat(chatName))) { kind = 'info'; title = smartTitle(cleanBody(first.body, contacts), 'job', chatName); }
   if ((jobChat || JOB_POST_RE.test(allText)) && kind !== 'rental' && looksLikeJob(allText)) kind = 'job';
   if (isRaffle(allText)) kind = 'appeal';
