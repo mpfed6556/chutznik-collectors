@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-13T22:12:25.325Z",
+  "lastRun": "2026-12-14T10:04:37.954Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -20,7 +20,7 @@
     "Leumit": "no feed, no scannable items, nothing in the news last 48h",
     "Ben Gurion Airport": "page HTTP 404",
     "El Al": "no feed, no scannable items, nothing in the news last 48h",
-    "Israir": "no feed, no scannable items, nothing in the news last 48h",
+    "Israir": "ok via page-scan (1 items) — no RSS found",
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,8 +61,8 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-13T22:12:25.324Z",
-      "sent": 0,
+      "lastRun": "2026-12-14T10:04:37.952Z",
+      "sent": 1,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
@@ -71,10 +71,10 @@
         "The Kotel": "ok via https://thekotel.org/en/feed/ (10)",
         "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId hSaxwuG7SytfSC_YTstxI",
         "iTravelJerusalem": "40 cards, nothing new (20 distinct)",
-        "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (10 upcoming)",
+        "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (3 upcoming)",
         "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (7 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (9 upcoming)",
-        "Beit Avi Chai": "ok via https://www.bac.org.il/en/events (7 upcoming)",
+        "Beit Avi Chai": "no events · HTTP 500",
         "Jerusalem Theatre": "no events · HTTP 404",
         "Israel Museum": "no events · nothing parsed at https://www.imj.org.il/en",
         "Tower of David": "no events · nothing parsed at https://www.tod.org.il/en/",
@@ -155,34 +155,22 @@
         "iTravelJerusalem": [],
         "Fun In Jerusalem": [
           {
-            "title": "The Inbal Soup Festival",
-            "date": "2026-11-03",
+            "title": "Winter Tours with Debra Tours",
+            "date": "2026-12-14",
             "time": "",
-            "link": "https://www.funinjerusalem.com/events/the-inbal-soup-festival/"
+            "link": "https://www.funinjerusalem.com/events/winter-tours-with-debra-tours/"
           },
           {
-            "title": "Children's Tours of the National Library of Israel",
-            "date": "2026-11-05",
+            "title": "Winter Photography Workshops",
+            "date": "2026-12-20",
             "time": "",
-            "link": "https://www.funinjerusalem.com/events/kids-tours-national-library-of-israel/"
+            "link": "https://www.funinjerusalem.com/events/photography-workshops/"
           },
           {
-            "title": "Hanukkah Gift Ideas from Tamarim Concierge",
-            "date": "2026-11-11",
+            "title": "Moonlight Stories - Tevet",
+            "date": "2026-12-23",
             "time": "",
-            "link": "https://www.funinjerusalem.com/events/hanukkah-gifts-tamarim/"
-          },
-          {
-            "title": "Winter Dreams - Lights Festival at Botanical Gardens",
-            "date": "2026-11-17",
-            "time": "",
-            "link": "https://www.funinjerusalem.com/events/winter-lights-festival/"
-          },
-          {
-            "title": "Hebron: A Family Friendly Tour this Hanukkah",
-            "date": "2026-11-25",
-            "time": "",
-            "link": "https://www.funinjerusalem.com/events/hebron-hanukkah/"
+            "link": "https://www.funinjerusalem.com/events/moonlight-stories-tevet/"
           }
         ],
         "OU Israel Center": [
@@ -219,34 +207,34 @@
         ],
         "Nefesh B'Nefesh": [
           {
-            "title": "The Hanukkah Toothbrush Challenge – 8 Nights of Light",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/the-hanukkah-toothbrush-challenge-8-nights-of-light/"
-          },
-          {
             "title": "Nishmat Online Beit Midrash",
             "date": null,
             "time": "",
             "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
           },
           {
-            "title": "Finding Your Footing – Workshop Series for Olim",
+            "title": "Tel Aviv International Salon, presents: Michael Rapaport",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/finding-your-footing-workshop-series-for-olim/"
+            "link": "https://www.nbn.org.il/events/tel-aviv-international-salon-presents-michael-rapaport/"
           },
           {
-            "title": "Letters: artwork sale",
+            "title": "Salsa Classes in Spanish",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/letters-artwork-sale/"
+            "link": "https://www.nbn.org.il/events/salsa-classes-in-spanish/"
           },
           {
-            "title": "Avigayils Boot Camp",
+            "title": "Bad Decisions Make Better Stories",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/avigayils-boot-camp/"
+            "link": "https://www.nbn.org.il/events/bad-decisions-make-better-stories/"
+          },
+          {
+            "title": "Camp Dror Chashmonaim Open House",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/camp-dror-chashmonaim-open-house/"
           }
         ],
         "Pardes": [
@@ -281,38 +269,7 @@
             "link": "https://pardes.org.il/events/orchard-sessions-rabbi-jessica-minnen/"
           }
         ],
-        "Beit Avi Chai": [
-          {
-            "title": "Spontaneity and Structure Rabbi Dr. Yakov Nagen Series: Prayer and Spirituality in the Mishnah zoom December 20, 2026 Su",
-            "date": "2026-12-20",
-            "time": "7pm",
-            "link": "https://www.bac.org.il/en/events/?eventID=26225"
-          },
-          {
-            "title": "Meditation and Transformation Rabbi Dr. Yakov Nagen Series: Prayer and Spirituality in the Mishnah zoom December 27, 202",
-            "date": "2026-12-27",
-            "time": "7pm",
-            "link": "https://www.bac.org.il/en/events/?eventID=26226"
-          },
-          {
-            "title": "An Ambivalent Relationship Dr. Katherine Aron-Beller Series: The Popes and the Jews zoom January 03, 2027 Sun | 7pm (12p",
-            "date": "2027-01-03",
-            "time": "7pm",
-            "link": "https://www.bac.org.il/en/events/?eventID=26346"
-          },
-          {
-            "title": "Medieval Period Dr. Katherine Aron-Beller Series: The Popes and the Jews zoom January 10, 2027 Sun | 7pm (12pm EST)",
-            "date": "2027-01-10",
-            "time": "7pm",
-            "link": "https://www.bac.org.il/en/events/?eventID=26348"
-          },
-          {
-            "title": "Counter Reformation & Ghettoization Dr. Katherine Aron-Beller Series: The Popes and the Jews zoom January 17, 2027 Sun |",
-            "date": "2027-01-17",
-            "time": "7pm",
-            "link": "https://www.bac.org.il/en/events/?eventID=26349"
-          }
-        ],
+        "Beit Avi Chai": [],
         "Jerusalem Theatre": [],
         "Israel Museum": [],
         "Tower of David": [],
