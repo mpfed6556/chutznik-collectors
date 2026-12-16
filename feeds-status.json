@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-16T03:17:08.339Z",
+  "lastRun": "2026-12-16T14:42:49.785Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -24,7 +24,7 @@
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
-    "Superbus": "ok via page-scan (4 items) — no RSS found",
+    "Superbus": "blocked: robots.txt unreachable — skipping to be safe",
     "Dan": "ok via page-scan (3 items) — no RSS found",
     "Rav-Kav": "ok via page-scan (5 items) — no RSS found",
     "Bezeq": "no feed, no scannable items, nothing in the news last 48h",
@@ -48,7 +48,7 @@
     "Hagihon (Jerusalem Water)": "blocked: robots.txt unreachable — skipping to be safe",
     "Magen David Adom": "no feed, no scannable items, nothing in the news last 48h",
     "United Hatzalah": "page HTTP 403",
-    "Yad Sarah": "ok via RSS (6 items)",
+    "Yad Sarah": "no feed, no scannable items, nothing in the news last 48h",
     "Chief Rabbinate (kashrut alerts)": "page HTTP 403",
     "Bank of Israel": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Welfare": "page HTTP 403",
@@ -59,10 +59,10 @@
     "Moovit": "ok via RSS (6 items)",
     "Hadassah Medical Center": "blocked: robots.txt unreachable — skipping to be safe",
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
-    "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
+    "Herzog Medical Center": "page HTTP 502",
     "_events": {
-      "lastRun": "2026-12-16T03:17:08.337Z",
-      "sent": 3,
+      "lastRun": "2026-12-16T14:42:49.784Z",
+      "sent": 1,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
@@ -187,12 +187,6 @@
         ],
         "OU Israel Center": [
           {
-            "title": "Tuesday Learning for Women",
-            "date": "2026-12-15",
-            "time": "09:15",
-            "link": "https://www.ouisrael.org/events/tuesday-learning-for-women-3-2026-12-15/"
-          },
-          {
             "title": "Nach Yomi- Sefer Yechezkel Yom Iyun",
             "date": "2026-12-17",
             "time": "09:15",
@@ -215,6 +209,12 @@
             "date": "2026-12-28",
             "time": "09:45",
             "link": "https://www.ouisrael.org/events/machonhamikdash26/"
+          },
+          {
+            "title": "Tuesday Learning for Women",
+            "date": "2026-12-29",
+            "time": "09:15",
+            "link": "https://www.ouisrael.org/events/tuesday-learning-for-women-3-2026-12-29/"
           }
         ],
         "Nefesh B'Nefesh": [
@@ -231,22 +231,22 @@
             "link": "https://www.nbn.org.il/events/high-tea-torah-in-the-garden/"
           },
           {
-            "title": "Translation Station TLV",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/translation-station-2/"
-          },
-          {
-            "title": "Support Group for Moms of Neurodivergent/Behaviorally Challenged Children",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/support-group-for-moms-of-neurodivergent-behaviorally-challenged-children/"
-          },
-          {
             "title": "Nishmat Online Beit Midrash",
             "date": null,
             "time": "",
             "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
+          },
+          {
+            "title": "Art Wednesday",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/art-wednesday/"
+          },
+          {
+            "title": "Camp Dror Beer Sheva Open House",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/camp-dror-beer-sheva-open-house/"
           }
         ],
         "Pardes": [
