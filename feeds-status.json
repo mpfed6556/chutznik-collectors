@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-15T07:36:45.558Z",
+  "lastRun": "2026-12-16T03:17:08.339Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -24,7 +24,7 @@
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
-    "Superbus": "blocked: robots.txt unreachable — skipping to be safe",
+    "Superbus": "ok via page-scan (4 items) — no RSS found",
     "Dan": "ok via page-scan (3 items) — no RSS found",
     "Rav-Kav": "ok via page-scan (5 items) — no RSS found",
     "Bezeq": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,8 +61,8 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-15T07:36:45.557Z",
-      "sent": 0,
+      "lastRun": "2026-12-16T03:17:08.337Z",
+      "sent": 3,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
@@ -71,7 +71,7 @@
         "The Kotel": "ok via https://thekotel.org/en/feed/ (10)",
         "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId hSaxwuG7SytfSC_YTstxI",
         "iTravelJerusalem": "40 cards, nothing new (20 distinct)",
-        "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (2 upcoming)",
+        "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (5 upcoming)",
         "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (7 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (9 upcoming)",
         "Beit Avi Chai": "ok via https://www.bac.org.il/en/events (7 upcoming)",
@@ -155,16 +155,34 @@
         "iTravelJerusalem": [],
         "Fun In Jerusalem": [
           {
-            "title": "Winter Photography Workshops",
-            "date": "2026-12-20",
+            "title": "Glass Sculpting Winter Workshops",
+            "date": "2026-12-16",
             "time": "",
-            "link": "https://www.funinjerusalem.com/events/photography-workshops/"
+            "link": "https://www.funinjerusalem.com/events/glass-blowing-workshops/"
           },
           {
-            "title": "Moonlight Stories - Tevet",
-            "date": "2026-12-23",
+            "title": "Hot Glass Fusing Winter Workshop at Artesana",
+            "date": "2026-12-16",
             "time": "",
-            "link": "https://www.funinjerusalem.com/events/moonlight-stories-tevet/"
+            "link": "https://www.funinjerusalem.com/events/winter-workshop-at-artesana/"
+          },
+          {
+            "title": "Winter Tours with Debra Tours",
+            "date": "2026-12-17",
+            "time": "",
+            "link": "https://www.funinjerusalem.com/events/winter-tours-with-debra-tours/"
+          },
+          {
+            "title": "Christmas Fair",
+            "date": "2026-12-17",
+            "time": "",
+            "link": "https://www.funinjerusalem.com/events/christmas-fair/"
+          },
+          {
+            "title": "Winter Judaica Workshop - The Workshop Jerusalem",
+            "date": "2026-12-17",
+            "time": "",
+            "link": "https://www.funinjerusalem.com/events/winter-the-workshop-jerusalem/"
           }
         ],
         "OU Israel Center": [
@@ -201,28 +219,28 @@
         ],
         "Nefesh B'Nefesh": [
           {
-            "title": "SUSHI & SPIRITUALITY",
+            "title": "Childbirth Preparation Course",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/sushi-spirituality/"
+            "link": "https://www.nbn.org.il/events/childbirth-preparation-course/"
           },
           {
-            "title": "Olim Al Hakvish | Driver’s License for Conversion for Olim",
+            "title": "High Tea & Torah in the Garden",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/olim-al-hakvish-3/"
+            "link": "https://www.nbn.org.il/events/high-tea-torah-in-the-garden/"
           },
           {
-            "title": "Memoir Workshop with Carol Ungar",
+            "title": "Translation Station TLV",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/memoir-workshop-with-carol-ungar/"
+            "link": "https://www.nbn.org.il/events/translation-station-2/"
           },
           {
-            "title": "The Nighters Chess Club – Adults",
+            "title": "Support Group for Moms of Neurodivergent/Behaviorally Challenged Children",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/the-nighters-chess-club-adults/"
+            "link": "https://www.nbn.org.il/events/support-group-for-moms-of-neurodivergent-behaviorally-challenged-children/"
           },
           {
             "title": "Nishmat Online Beit Midrash",
