@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-17T20:06:24.484Z",
+  "lastRun": "2026-12-17T23:41:52.467Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -14,7 +14,7 @@
     "Consumer Protection Authority": "page HTTP 403",
     "Home Front Command": "blocked: robots.txt unreachable — skipping to be safe",
     "Employment Service": "page HTTP 403",
-    "Meuhedet": "blocked: robots.txt unreachable — skipping to be safe",
+    "Meuhedet": "no feed, no scannable items, nothing in the news last 48h",
     "Clalit": "blocked: robots.txt unreachable — skipping to be safe",
     "Maccabi": "no feed, no scannable items, nothing in the news last 48h",
     "Leumit": "no feed, no scannable items, nothing in the news last 48h",
@@ -24,18 +24,18 @@
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
-    "Superbus": "blocked: robots.txt unreachable — skipping to be safe",
+    "Superbus": "ok via page-scan (4 items) — no RSS found",
     "Dan": "ok via page-scan (3 items) — no RSS found",
     "Rav-Kav": "ok via page-scan (5 items) — no RSS found",
-    "Bezeq": "blocked: robots.txt unreachable — skipping to be safe",
+    "Bezeq": "no feed, no scannable items, nothing in the news last 48h",
     "Israel Electric Corporation": "blocked: robots.txt disallows this path",
     "Cellcom": "no feed, no scannable items, nothing in the news last 48h",
     "Partner": "blocked: robots.txt disallows this path",
     "HOT": "blocked: robots.txt unreachable — skipping to be safe",
     "AACI": "no feed, no scannable items, nothing in the news last 48h",
-    "Janglo": "no feed, no scannable items, nothing in the news last 48h",
+    "Janglo": "ok via page-scan (5 items) — no RSS found",
     "Gvahim": "blocked: robots.txt disallows this path",
-    "AllJobs": "no feed, no scannable items, nothing in the news last 48h",
+    "AllJobs": "blocked: robots.txt disallows this path",
     "Drushim": "ok via page-scan (4 items) — no RSS found",
     "Jerusalem Light Rail (Cfir)": "no feed, no scannable items, nothing in the news last 48h",
     "JET Jerusalem Transportation": "blocked: robots.txt unreachable — skipping to be safe",
@@ -48,27 +48,27 @@
     "Hagihon (Jerusalem Water)": "blocked: robots.txt unreachable — skipping to be safe",
     "Magen David Adom": "no feed, no scannable items, nothing in the news last 48h",
     "United Hatzalah": "page HTTP 403",
-    "Yad Sarah": "no feed, no scannable items, nothing in the news last 48h",
+    "Yad Sarah": "ok via RSS (6 items)",
     "Chief Rabbinate (kashrut alerts)": "page HTTP 403",
     "Bank of Israel": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Welfare": "page HTTP 403",
     "Tipat Chalav (Family Health Centers)": "page HTTP 403",
     "Harel Insurance": "blocked: robots.txt disallows this path",
     "Israel Nature & Parks Authority": "blocked: robots.txt unreachable — skipping to be safe",
-    "Chaim V'Chessed": "blocked: robots.txt unreachable — skipping to be safe",
+    "Chaim V'Chessed": "no feed, no scannable items, nothing in the news last 48h",
     "Moovit": "ok via RSS (6 items)",
     "Hadassah Medical Center": "blocked: robots.txt unreachable — skipping to be safe",
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-17T20:06:24.483Z",
+      "lastRun": "2026-12-17T23:41:52.466Z",
       "sent": 0,
       "sources": {
-        "Nefesh B'Nefesh": "no events · HTTP 429",
-        "Nefesh B'Nefesh Jobs": "page HTTP 429",
+        "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
+        "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
         "Jerusalem Municipality": "blocked: robots.txt unreachable — skipping to be safe",
         "Reconnect Shiurim": "ok via https://reconnectshiurim.com/?post_type=product&feed=rss2 (10)",
-        "The Kotel": "nothing parsed · SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+        "The Kotel": "ok via https://thekotel.org/en/feed/ (10)",
         "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId rHEwPgk8aB9uQRhgC1Acm",
         "iTravelJerusalem": "40 cards, nothing new (20 distinct)",
         "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (3 upcoming)",
@@ -82,7 +82,7 @@
         "Bloomfield Science Museum": "no events · HTTP 404",
         "Jerusalem Botanical Gardens": "no events · nothing parsed at https://www.botanic.co.il/en/",
         "Biblical Zoo": "no events · HTTP 403",
-        "Jerusalem Symphony": "no events · nothing parsed at https://www.jso.co.il/feed/",
+        "Jerusalem Symphony": "ok via https://www.jso.co.il/feed/ (10 upcoming)",
         "Janglo events": "no events · nothing parsed at https://www.janglo.net/events",
         "Secret Jerusalem": "no events · HTTP 403"
       },
@@ -119,7 +119,38 @@
             "link": "https://reconnectshiurim.com/product/listening-and-the-four-family-types/"
           }
         ],
-        "The Kotel": [],
+        "The Kotel": [
+          {
+            "title": "Preserving the Sense of Shame – Parashat Vayigash",
+            "date": null,
+            "time": "",
+            "link": "https://thekotel.org/en/158905/"
+          },
+          {
+            "title": "“Spreading Light to the World”: Sixth Night of Chanukah Candle Lighting at the Western Wall, with Foreign Ambassadors and Thousands of Visitors",
+            "date": null,
+            "time": "",
+            "link": "https://thekotel.org/en/158555/"
+          },
+          {
+            "title": "The Polygraph of the Heart – Miketz – Chanukah",
+            "date": null,
+            "time": "",
+            "link": "https://thekotel.org/en/158483/"
+          },
+          {
+            "title": "A Chain of Small Miracles – Parashat Vayeshev",
+            "date": null,
+            "time": "",
+            "link": "https://thekotel.org/en/158282/"
+          },
+          {
+            "title": "We Must Not Rely on Miracles – Parashat Vayishlach",
+            "date": null,
+            "time": "",
+            "link": "https://thekotel.org/en/158247/"
+          }
+        ],
         "Jerusalem Municipality": [],
         "iTravelJerusalem": [],
         "Fun In Jerusalem": [
@@ -174,7 +205,38 @@
             "link": "https://www.ouisrael.org/events/tuesday-learning-for-women-3-2026-12-29/"
           }
         ],
-        "Nefesh B'Nefesh": [],
+        "Nefesh B'Nefesh": [
+          {
+            "title": "ACADEMY BY SAR-EL",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/academy-by-sar-el/"
+          },
+          {
+            "title": "Daniella Rudoff | Marriage Architect | Dating Roundtable: Age 32-39, Dati Leumi | Zimmerman Wine",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/daniella-rudoff-marriage-architect-dating-roundtable-age-32-39-dati-leumi-zimmerman-wine/"
+          },
+          {
+            "title": "Moti Shmitt: From Baroque to Bloch – A Violin Journey",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/moti-shmitt-from-baroque-to-bloch-a-violin-journey/"
+          },
+          {
+            "title": "Bad Decisions Make Better Stories",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/bad-decisions-make-better-stories/"
+          },
+          {
+            "title": "Night Seder Program!",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/night-seder-program/"
+          }
+        ],
         "Pardes": [
           {
             "title": "Jewish Wisdom for End-of-Life – Rabbi Deborah Anstandig",
@@ -246,7 +308,38 @@
         "Bloomfield Science Museum": [],
         "Jerusalem Botanical Gardens": [],
         "Biblical Zoo": [],
-        "Jerusalem Symphony": [],
+        "Jerusalem Symphony": [
+          {
+            "title": "האופרה 'העטלף' מאת שטראוס – בהפקה מלאה!",
+            "date": null,
+            "time": "",
+            "link": "https://www.jso.co.il/%d7%9c%d7%a8%d7%90%d7%a9%d7%95%d7%a0%d7%94-%d7%91%d7%99%d7%a9%d7%a8%d7%90%d7%9c-%d7%94%d7%90%d7%95%d7%a4%d7%a8%d7%94-%d7%94%d7%a2%d7%98%d7%9c%d7%a3-%d7%9e%d7%90%d7%aa-%d7%a9%d7%98%d7%a8%d7%90/"
+          },
+          {
+            "title": "סדרת המוסיקה הקאמרית",
+            "date": "2022-12-27",
+            "time": "",
+            "link": "https://www.jso.co.il/%d7%94%d7%a1%d7%93%d7%a8%d7%94-%d7%94%d7%a7%d7%90%d7%9e%d7%a8%d7%99%d7%aa/"
+          },
+          {
+            "title": "הסדרה הקלאסית",
+            "date": null,
+            "time": "",
+            "link": "https://www.jso.co.il/%d7%94%d7%a1%d7%93%d7%a8%d7%94-%d7%94%d7%a7%d7%9c%d7%90%d7%a1%d7%99%d7%aa/"
+          },
+          {
+            "title": "פסטיבל הללויה",
+            "date": "2022-12-05",
+            "time": "",
+            "link": "https://www.jso.co.il/%d7%a4%d7%a1%d7%98%d7%99%d7%91%d7%9c-%d7%94%d7%9c%d7%9c%d7%95%d7%99%d7%94/"
+          },
+          {
+            "title": "בין הפטיש למגל",
+            "date": "2023-02-04",
+            "time": "",
+            "link": "https://www.jso.co.il/%d7%91%d7%99%d7%9f-%d7%94%d7%a4%d7%98%d7%99%d7%a9-%d7%9c%d7%9e%d7%92%d7%9c/"
+          }
+        ],
         "Janglo events": [],
         "Secret Jerusalem": []
       }
