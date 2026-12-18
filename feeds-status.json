@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-17T23:41:52.467Z",
+  "lastRun": "2026-12-18T02:47:56.610Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -55,13 +55,13 @@
     "Tipat Chalav (Family Health Centers)": "page HTTP 403",
     "Harel Insurance": "blocked: robots.txt disallows this path",
     "Israel Nature & Parks Authority": "blocked: robots.txt unreachable — skipping to be safe",
-    "Chaim V'Chessed": "no feed, no scannable items, nothing in the news last 48h",
+    "Chaim V'Chessed": "blocked: robots.txt unreachable — skipping to be safe",
     "Moovit": "ok via RSS (6 items)",
     "Hadassah Medical Center": "blocked: robots.txt unreachable — skipping to be safe",
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-17T23:41:52.466Z",
+      "lastRun": "2026-12-18T02:47:56.608Z",
       "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
@@ -71,7 +71,7 @@
         "The Kotel": "ok via https://thekotel.org/en/feed/ (10)",
         "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId rHEwPgk8aB9uQRhgC1Acm",
         "iTravelJerusalem": "40 cards, nothing new (20 distinct)",
-        "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (3 upcoming)",
+        "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (10 upcoming)",
         "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (9 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (9 upcoming)",
         "Beit Avi Chai": "ok via https://www.bac.org.il/en/events (7 upcoming)",
@@ -155,22 +155,34 @@
         "iTravelJerusalem": [],
         "Fun In Jerusalem": [
           {
-            "title": "Winter Tours with Debra Tours",
-            "date": "2026-12-17",
+            "title": "The Inbal Soup Festival",
+            "date": "2026-11-03",
             "time": "",
-            "link": "https://www.funinjerusalem.com/events/winter-tours-with-debra-tours/"
+            "link": "https://www.funinjerusalem.com/events/the-inbal-soup-festival/"
           },
           {
-            "title": "Christmas Fair",
-            "date": "2026-12-17",
+            "title": "Children's Tours of the National Library of Israel",
+            "date": "2026-11-05",
             "time": "",
-            "link": "https://www.funinjerusalem.com/events/christmas-fair/"
+            "link": "https://www.funinjerusalem.com/events/kids-tours-national-library-of-israel/"
           },
           {
-            "title": "Winter Judaica Workshop - The Workshop Jerusalem",
-            "date": "2026-12-17",
+            "title": "Winter Dreams - Lights Festival at Botanical Gardens",
+            "date": "2026-11-17",
             "time": "",
-            "link": "https://www.funinjerusalem.com/events/winter-the-workshop-jerusalem/"
+            "link": "https://www.funinjerusalem.com/events/winter-lights-festival/"
+          },
+          {
+            "title": "Hebron: A Family Friendly Tour this Hanukkah",
+            "date": "2026-11-25",
+            "time": "",
+            "link": "https://www.funinjerusalem.com/events/hebron-hanukkah/"
+          },
+          {
+            "title": "Winter at Tzuba",
+            "date": "2026-12-15",
+            "time": "",
+            "link": "https://www.funinjerusalem.com/events/winter-tzuba/"
           }
         ],
         "OU Israel Center": [
