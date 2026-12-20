@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-20T05:49:10.041Z",
+  "lastRun": "2026-12-20T11:18:18.438Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -30,7 +30,7 @@
     "Bezeq": "no feed, no scannable items, nothing in the news last 48h",
     "Israel Electric Corporation": "blocked: robots.txt disallows this path",
     "Cellcom": "no feed, no scannable items, nothing in the news last 48h",
-    "Partner": "blocked: robots.txt unreachable — skipping to be safe",
+    "Partner": "blocked: robots.txt disallows this path",
     "HOT": "blocked: robots.txt unreachable — skipping to be safe",
     "AACI": "no feed, no scannable items, nothing in the news last 48h",
     "Janglo": "ok via page-scan (5 items) — no RSS found",
@@ -61,8 +61,8 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-20T05:49:10.040Z",
-      "sent": 0,
+      "lastRun": "2026-12-20T11:18:18.437Z",
+      "sent": 1,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
@@ -70,7 +70,7 @@
         "Reconnect Shiurim": "ok via https://reconnectshiurim.com/?post_type=product&feed=rss2 (10)",
         "The Kotel": "ok via https://thekotel.org/en/feed/ (10)",
         "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId rHEwPgk8aB9uQRhgC1Acm",
-        "iTravelJerusalem": "40 cards, nothing new (20 distinct)",
+        "iTravelJerusalem": "ok via listing cards (1 new of 40)",
         "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (1 upcoming)",
         "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (9 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (9 upcoming)",
@@ -152,7 +152,15 @@
           }
         ],
         "Jerusalem Municipality": [],
-        "iTravelJerusalem": [],
+        "iTravelJerusalem": [
+          {
+            "title": "A \"Deep Dive\" tour exploring vodka and gin with THINKERS Distillery",
+            "date": "2026-12-25",
+            "time": "12:00",
+            "link": "https://www.itraveljerusalem.com/event/deep-dive-tour-thinkers-distillery",
+            "raw": "1 dates; first {\"startDate\":\"2026-12-25T10:00:00.000Z\",\"endDate\":\"\",\"startTime\":\"12:00\",\"endTime\":\"13:15\",\"repeats\":\"no\"}"
+          }
+        ],
         "Fun In Jerusalem": [
           {
             "title": "Winter Photography Workshops",
@@ -195,34 +203,34 @@
         ],
         "Nefesh B'Nefesh": [
           {
-            "title": "‘Chiburim Cozmim: Into the Dark, Into the Light’ Shabbat",
+            "title": "Nishmat Online Beit Midrash",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/chiburim-cozmim-into-the-dark-into-the-light-shabbat/"
+            "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
           },
           {
-            "title": "Community Shabbat Dinner",
+            "title": "Lecture Series",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/community-shabbat-dinner-9/"
+            "link": "https://www.nbn.org.il/events/lecture-series-2/"
           },
           {
-            "title": "MielureTLV Shabbat Supper Club",
+            "title": "Finding Your Footing – Workshop Series for Olim",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/mieluretlv-shabbat-supper-club/"
+            "link": "https://www.nbn.org.il/events/finding-your-footing-workshop-series-for-olim/"
           },
           {
-            "title": "Shabbat Ten – 10 People. One Table. New Connections.",
+            "title": "Shefa, a course on Torah and AI",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/shabbat-ten-10-people-one-table-new-connections/"
+            "link": "https://www.nbn.org.il/events/shefa-a-course-on-torah-and-ai/"
           },
           {
-            "title": "Midrash Agnon: The Jewish Genius of S.Y. Agnon",
+            "title": "Night Seder Program!",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/midrash-agnon-the-jewish-genius-of-s-y-agnon/"
+            "link": "https://www.nbn.org.il/events/night-seder-program/"
           }
         ],
         "Pardes": [
