@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-20T11:18:18.438Z",
+  "lastRun": "2026-12-20T16:20:06.341Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "page HTTP 403",
@@ -24,7 +24,7 @@
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
-    "Superbus": "blocked: robots.txt unreachable — skipping to be safe",
+    "Superbus": "ok via page-scan (4 items) — no RSS found",
     "Dan": "ok via page-scan (3 items) — no RSS found",
     "Rav-Kav": "ok via page-scan (5 items) — no RSS found",
     "Bezeq": "no feed, no scannable items, nothing in the news last 48h",
@@ -48,7 +48,7 @@
     "Hagihon (Jerusalem Water)": "blocked: robots.txt unreachable — skipping to be safe",
     "Magen David Adom": "no feed, no scannable items, nothing in the news last 48h",
     "United Hatzalah": "page HTTP 403",
-    "Yad Sarah": "ok via RSS (6 items)",
+    "Yad Sarah": "no feed, no scannable items, nothing in the news last 48h",
     "Chief Rabbinate (kashrut alerts)": "page HTTP 403",
     "Bank of Israel": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Welfare": "page HTTP 403",
@@ -61,8 +61,8 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-20T11:18:18.437Z",
-      "sent": 1,
+      "lastRun": "2026-12-20T16:20:06.339Z",
+      "sent": 2,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
@@ -72,7 +72,7 @@
         "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId rHEwPgk8aB9uQRhgC1Acm",
         "iTravelJerusalem": "ok via listing cards (1 new of 40)",
         "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (1 upcoming)",
-        "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (9 upcoming)",
+        "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (10 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (9 upcoming)",
         "Beit Avi Chai": "ok via https://www.bac.org.il/en/events (7 upcoming)",
         "Jerusalem Theatre": "no events · HTTP 404",
@@ -121,6 +121,12 @@
         ],
         "The Kotel": [
           {
+            "title": "Preserving the Home We Have Built – The Fast of Asara B’Tevet",
+            "date": null,
+            "time": "",
+            "link": "https://thekotel.org/en/159004/"
+          },
+          {
             "title": "Preserving the Sense of Shame – Parashat Vayigash",
             "date": null,
             "time": "",
@@ -143,22 +149,16 @@
             "date": null,
             "time": "",
             "link": "https://thekotel.org/en/158282/"
-          },
-          {
-            "title": "We Must Not Rely on Miracles – Parashat Vayishlach",
-            "date": null,
-            "time": "",
-            "link": "https://thekotel.org/en/158247/"
           }
         ],
         "Jerusalem Municipality": [],
         "iTravelJerusalem": [
           {
-            "title": "A \"Deep Dive\" tour exploring vodka and gin with THINKERS Distillery",
-            "date": "2026-12-25",
-            "time": "12:00",
-            "link": "https://www.itraveljerusalem.com/event/deep-dive-tour-thinkers-distillery",
-            "raw": "1 dates; first {\"startDate\":\"2026-12-25T10:00:00.000Z\",\"endDate\":\"\",\"startTime\":\"12:00\",\"endTime\":\"13:15\",\"repeats\":\"no\"}"
+            "title": "Jerusalem's Ramada Hotel Soup Festival",
+            "date": "2026-12-20",
+            "time": "16:00",
+            "link": "https://www.itraveljerusalem.com/event/soup-festival-ramada-hotel",
+            "raw": "1 dates; first {\"startDate\":\"2026-12-20T14:00:00.000Z\",\"endDate\":\"\",\"startTime\":\"16:00\",\"endTime\":\"22:00\",\"repeats\":\"no\"}"
           }
         ],
         "Fun In Jerusalem": [
@@ -235,6 +235,12 @@
         ],
         "Pardes": [
           {
+            "title": "Torah with a Twist: Red Flags in the Torah",
+            "date": null,
+            "time": "",
+            "link": "https://pardes.org.il/events/torah-with-a-twist-red-flags-in-the-torah/"
+          },
+          {
             "title": "Jewish Wisdom for End-of-Life – Rabbi Deborah Anstandig",
             "date": null,
             "time": "",
@@ -257,12 +263,6 @@
             "date": null,
             "time": "",
             "link": "https://pardes.org.il/events/125880/"
-          },
-          {
-            "title": "Orchard Sessions – Rabbi Jessica Minnen",
-            "date": null,
-            "time": "",
-            "link": "https://pardes.org.il/events/orchard-sessions-rabbi-jessica-minnen/"
           }
         ],
         "Beit Avi Chai": [
