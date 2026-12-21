@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-21T02:50:31.340Z",
+  "lastRun": "2026-12-21T09:54:01.749Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "no feed, no scannable items, nothing in the news last 48h",
@@ -20,7 +20,7 @@
     "Leumit": "no feed, no scannable items, nothing in the news last 48h",
     "Ben Gurion Airport": "page HTTP 404",
     "El Al": "no feed, no scannable items, nothing in the news last 48h",
-    "Israir": "ok via page-scan (1 items) — no RSS found",
+    "Israir": "no feed, no scannable items, nothing in the news last 48h",
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
@@ -48,7 +48,7 @@
     "Hagihon (Jerusalem Water)": "blocked: robots.txt unreachable — skipping to be safe",
     "Magen David Adom": "no feed, no scannable items, nothing in the news last 48h",
     "United Hatzalah": "page HTTP 403",
-    "Yad Sarah": "no feed, no scannable items, nothing in the news last 48h",
+    "Yad Sarah": "ok via RSS (6 items)",
     "Chief Rabbinate (kashrut alerts)": "no feed, no scannable items, nothing in the news last 48h",
     "Bank of Israel": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Welfare": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,8 +61,8 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-21T02:50:31.339Z",
-      "sent": 0,
+      "lastRun": "2026-12-21T09:54:01.748Z",
+      "sent": 3,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
@@ -72,7 +72,7 @@
         "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId rHEwPgk8aB9uQRhgC1Acm",
         "iTravelJerusalem": "40 cards, nothing new (20 distinct)",
         "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (10 upcoming)",
-        "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (10 upcoming)",
+        "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (11 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (9 upcoming)",
         "Beit Avi Chai": "ok via https://www.bac.org.il/en/events (6 upcoming)",
         "Jerusalem Theatre": "no events · HTTP 404",
@@ -148,10 +148,10 @@
             "link": "https://www.funinjerusalem.com/events/hebron-hanukkah/"
           },
           {
-            "title": "Winter at Tzuba",
-            "date": "2026-12-15",
+            "title": "Glass Sculpting Winter Workshops",
+            "date": "2026-12-16",
             "time": "",
-            "link": "https://www.funinjerusalem.com/events/winter-tzuba/"
+            "link": "https://www.funinjerusalem.com/events/glass-blowing-workshops/"
           }
         ],
         "OU Israel Center": [
@@ -188,34 +188,34 @@
         ],
         "Nefesh B'Nefesh": [
           {
+            "title": "Clients on Autopilot Masterclasses Event",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/clients-on-autopilot-masterclasses-event/"
+          },
+          {
+            "title": "Interview Prep Workshop for Olim",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/interview-prep-workshop-for-olim/"
+          },
+          {
             "title": "Nishmat Online Beit Midrash",
             "date": null,
             "time": "",
             "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
           },
           {
-            "title": "Lecture Series",
+            "title": "Neve Tzedek Walking Tour and Pizza at Teder",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/lecture-series-2/"
+            "link": "https://www.nbn.org.il/events/neve-tzedek-walking-tour-and-pizza-at-teder/"
           },
           {
-            "title": "Finding Your Footing – Workshop Series for Olim",
+            "title": "Find Your Career Path in Israel",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/finding-your-footing-workshop-series-for-olim/"
-          },
-          {
-            "title": "Shefa, a course on Torah and AI",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/shefa-a-course-on-torah-and-ai/"
-          },
-          {
-            "title": "Night Seder Program!",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/night-seder-program/"
+            "link": "https://www.nbn.org.il/events/find-your-career-path-in-israel/"
           }
         ],
         "Pardes": [
