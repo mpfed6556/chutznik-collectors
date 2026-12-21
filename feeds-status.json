@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-21T09:54:01.749Z",
+  "lastRun": "2026-12-21T19:39:10.480Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "no feed, no scannable items, nothing in the news last 48h",
@@ -20,7 +20,7 @@
     "Leumit": "no feed, no scannable items, nothing in the news last 48h",
     "Ben Gurion Airport": "page HTTP 404",
     "El Al": "no feed, no scannable items, nothing in the news last 48h",
-    "Israir": "no feed, no scannable items, nothing in the news last 48h",
+    "Israir": "ok via page-scan (1 items) — no RSS found",
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
@@ -48,12 +48,12 @@
     "Hagihon (Jerusalem Water)": "blocked: robots.txt unreachable — skipping to be safe",
     "Magen David Adom": "no feed, no scannable items, nothing in the news last 48h",
     "United Hatzalah": "page HTTP 403",
-    "Yad Sarah": "ok via RSS (6 items)",
+    "Yad Sarah": "no feed, no scannable items, nothing in the news last 48h",
     "Chief Rabbinate (kashrut alerts)": "no feed, no scannable items, nothing in the news last 48h",
     "Bank of Israel": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Welfare": "no feed, no scannable items, nothing in the news last 48h",
     "Tipat Chalav (Family Health Centers)": "page HTTP 404",
-    "Harel Insurance": "blocked: robots.txt disallows this path",
+    "Harel Insurance": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Nature & Parks Authority": "blocked: robots.txt unreachable — skipping to be safe",
     "Chaim V'Chessed": "blocked: robots.txt unreachable — skipping to be safe",
     "Moovit": "ok via RSS (6 items)",
@@ -61,8 +61,8 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-21T09:54:01.748Z",
-      "sent": 3,
+      "lastRun": "2026-12-21T19:39:10.479Z",
+      "sent": 2,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
@@ -71,8 +71,8 @@
         "The Kotel": "nothing parsed · SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
         "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId rHEwPgk8aB9uQRhgC1Acm",
         "iTravelJerusalem": "40 cards, nothing new (20 distinct)",
-        "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (10 upcoming)",
-        "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (11 upcoming)",
+        "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (1 upcoming)",
+        "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (12 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (9 upcoming)",
         "Beit Avi Chai": "ok via https://www.bac.org.il/en/events (6 upcoming)",
         "Jerusalem Theatre": "no events · HTTP 404",
@@ -124,34 +124,10 @@
         "iTravelJerusalem": [],
         "Fun In Jerusalem": [
           {
-            "title": "The Inbal Soup Festival",
-            "date": "2026-11-03",
+            "title": "Hadara Ceramic Winter Workshops",
+            "date": "2026-12-21",
             "time": "",
-            "link": "https://www.funinjerusalem.com/events/the-inbal-soup-festival/"
-          },
-          {
-            "title": "Children's Tours of the National Library of Israel",
-            "date": "2026-11-05",
-            "time": "",
-            "link": "https://www.funinjerusalem.com/events/kids-tours-national-library-of-israel/"
-          },
-          {
-            "title": "Winter Dreams - Lights Festival at Botanical Gardens",
-            "date": "2026-11-17",
-            "time": "",
-            "link": "https://www.funinjerusalem.com/events/winter-lights-festival/"
-          },
-          {
-            "title": "Hebron: A Family Friendly Tour this Hanukkah",
-            "date": "2026-11-25",
-            "time": "",
-            "link": "https://www.funinjerusalem.com/events/hebron-hanukkah/"
-          },
-          {
-            "title": "Glass Sculpting Winter Workshops",
-            "date": "2026-12-16",
-            "time": "",
-            "link": "https://www.funinjerusalem.com/events/glass-blowing-workshops/"
+            "link": "https://www.funinjerusalem.com/events/hadara-winter-workshops/"
           }
         ],
         "OU Israel Center": [
@@ -188,18 +164,6 @@
         ],
         "Nefesh B'Nefesh": [
           {
-            "title": "Clients on Autopilot Masterclasses Event",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/clients-on-autopilot-masterclasses-event/"
-          },
-          {
-            "title": "Interview Prep Workshop for Olim",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/interview-prep-workshop-for-olim/"
-          },
-          {
             "title": "Nishmat Online Beit Midrash",
             "date": null,
             "time": "",
@@ -216,9 +180,33 @@
             "date": null,
             "time": "",
             "link": "https://www.nbn.org.il/events/find-your-career-path-in-israel/"
+          },
+          {
+            "title": "Open House M.A. in Visual Art Therapy The Only Visual Art Therapy M.A. in Israel Taught Entirely in English",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/open-house-m-a-in-visual-art-therapy-the-only-visual-art-therapy-m-a-in-israel-taught-entirely-in-english/"
+          },
+          {
+            "title": "Cafe Oleh | Winter 2026-2027",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/cafe-oleh-winter-2026-2027/"
           }
         ],
         "Pardes": [
+          {
+            "title": "Parshat HaShavua – Rabbi Michael Hattin",
+            "date": null,
+            "time": "",
+            "link": "https://pardes.org.il/events/parshat-hashavua-rabbi-michael-hattin/"
+          },
+          {
+            "title": "Confronting Religious Violence – Rabbi Amirit Rosen",
+            "date": null,
+            "time": "",
+            "link": "https://pardes.org.il/events/confronting-religious-violence-rabbi-amirit-rosen/"
+          },
           {
             "title": "Torah with a Twist: Red Flags in the Torah",
             "date": null,
@@ -236,18 +224,6 @@
             "date": null,
             "time": "",
             "link": "https://pardes.org.il/events/a-back-to-the-beit-midrash-session-with-rabbi-david-levin-kruss/"
-          },
-          {
-            "title": "Back to the Beit Midrash with Rabbi Daniel Landes",
-            "date": null,
-            "time": "",
-            "link": "https://pardes.org.il/events/back-to-the-beit-midrash-with-rabbi-daniel-landes/"
-          },
-          {
-            "title": "Orchard Sessions – Rabbi Megan GoldMarche",
-            "date": null,
-            "time": "",
-            "link": "https://pardes.org.il/events/125880/"
           }
         ],
         "Beit Avi Chai": [
