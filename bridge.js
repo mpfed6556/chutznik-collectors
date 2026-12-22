@@ -1055,6 +1055,11 @@ const homeService = (t) => HOME_SERVICE_RE.test(String(t || '')) && !FLAT_ON_OFF
 const GETAWAY_RE = /\b(?:retreats?|shabbaton|surf(?:ing)? (?:lessons?|camp|trip)|yoga sessions?|(?:lessons?|sessions?|hike|meals)[^.\n]{0,40}\bincluded|what(?:'|’)?s included|meals (?:daily|a day))\b/i;
 const getaway = (t) => GETAWAY_RE.test(String(t || '')) && !FLAT_ON_OFFER_RE.test(String(t || ''));
 const HOUSING_RE = /\b(?<!in[- ])(apartments?|apt|apts|flat|dira|dirot|studios?|penthouse|cottage|duplex|basement unit|units?|houses?|villa|rooms? (?:for rent|to rent|available)|roommates?|vacation rentals?|short[- ]term rentals?|holiday (?:apartment|rental)|sublet|sublease|airbnb)\b|דירה|להשכרה/i;
+// music and shows are not homes: "recorded in the studio" and "not available anywhere else" made a musical's cast album a rental (Miriam,
+// 22 Dec 2026: "Huh subject? Fix all future") — unless the message plainly offers or asks for a place to live
+const SHOW_RE = /\b(?:musicals?|albums?|cast recording|soundtrack|bonus tracks?|songs?|singers?|broadway|stage (?:show|production|film)|in the studio|recorded|performances?|(?:recording|music|dance|yoga|pilates|art|photo(?:graphy)?) studio)\b/i;
+const HOME_SURE_RE = /\b(?:for rent|to let|sub-?let|bed ?rooms?|bdrms?|\d+(?:\.5)?\s*(?:rooms?|br|bdrm)|apartment|apt|penthouse|room ?mates?)\b|להשכרה|דירה/i;
+function showNotHome(t) { return SHOW_RE.test(String(t || '')) && !HOME_SURE_RE.test(String(t || '')); }
 const RENT_WORD_RE = /\b(rent|rental|rentals|renting|to let|for let|sublet|sublease|lease|available|avail|looking for|seeking|wanted|need)\b|להשכרה|מחפש/i;
 function rentalIsWanted(low) {
   let t = String(low || '').toLowerCase();
@@ -1350,6 +1355,7 @@ async function intake(sock, m, chatName) {
   // "vacation rental on Paran after Sukkos" — so it goes public with the rentals (Miriam, 25 Sep 2026)
   if (kind !== 'rental' && kind !== 'chatter' && HOUSING_RE.test(body) && RENT_WORD_RE.test(body) && body.length > 20 && !GROUP_NOTICE_RE.test(body) && !GIVE_APPEAL_RE.test(body) && !JOB_POST_RE.test(body) && !isJobChat(chatName) && !homeService(body) && !getaway(body)) kind = 'rental';
   if (kind === 'rental' && isRaffle(body)) kind = 'info';
+  if (kind === 'rental' && showNotHome(body)) kind = 'info';
   return { id: key.id || String(Date.now()+Math.random()), ts, chat: chatName, sender, phone, body, media, docText, kind,
            quotedId, quotedText, quotedBy, mentions, cards, link,
            // where a private "your post is up" note can be sent (real number first, privacy id as fallback)
@@ -1974,6 +1980,7 @@ async function buildPost(cluster, chatName) {
   // a job offered or sought is a Job wherever it was filed: a job group, or words that plainly offer a position (7 Dec 2026)
   if (kind === 'rental' && homeService(allText)) { kind = 'ad'; title = smartTitle(cleanBody(first.body, contacts), 'ad', chatName); }
   if (kind === 'rental' && getaway(allText)) { kind = 'ad'; title = smartTitle(cleanBody(first.body, contacts), 'ad', chatName); }
+  if (kind === 'rental' && showNotHome(allText)) { kind = 'info'; title = smartTitle(cleanBody(first.body, contacts), 'info', chatName); }
   if (kind === 'rental' && JOB_POST_RE.test(allText) && (jobChat || !isRentalChat(chatName))) { kind = 'info'; title = smartTitle(cleanBody(first.body, contacts), 'job', chatName); }
   if ((jobChat || JOB_POST_RE.test(allText)) && kind !== 'rental' && looksLikeJob(allText)) kind = 'job';
   if (isRaffle(allText)) kind = 'appeal';
