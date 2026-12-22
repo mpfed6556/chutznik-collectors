@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-22T16:26:05.012Z",
+  "lastRun": "2026-12-22T21:39:29.195Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "no feed, no scannable items, nothing in the news last 48h",
@@ -27,7 +27,7 @@
     "Superbus": "blocked: robots.txt unreachable — skipping to be safe",
     "Dan": "ok via page-scan (3 items) — no RSS found",
     "Rav-Kav": "ok via page-scan (5 items) — no RSS found",
-    "Bezeq": "blocked: robots.txt unreachable — skipping to be safe",
+    "Bezeq": "no feed, no scannable items, nothing in the news last 48h",
     "Israel Electric Corporation": "blocked: robots.txt disallows this path",
     "Cellcom": "no feed, no scannable items, nothing in the news last 48h",
     "Partner": "blocked: robots.txt disallows this path",
@@ -48,7 +48,7 @@
     "Hagihon (Jerusalem Water)": "blocked: robots.txt unreachable — skipping to be safe",
     "Magen David Adom": "no feed, no scannable items, nothing in the news last 48h",
     "United Hatzalah": "page HTTP 403",
-    "Yad Sarah": "no feed, no scannable items, nothing in the news last 48h",
+    "Yad Sarah": "ok via RSS (6 items)",
     "Chief Rabbinate (kashrut alerts)": "no feed, no scannable items, nothing in the news last 48h",
     "Bank of Israel": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Welfare": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,8 +61,8 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-22T16:26:05.011Z",
-      "sent": 2,
+      "lastRun": "2026-12-22T21:39:29.193Z",
+      "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (9 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
@@ -225,28 +225,28 @@
             "link": "https://www.nbn.org.il/events/winter-break-learning-intensive-nothing-new-under-the-sun-enduring-dilemmas-of-being-a-jew/"
           },
           {
-            "title": "Memoir Workshop with Carol Ungar",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/memoir-workshop-with-carol-ungar/"
-          },
-          {
-            "title": "Nishmat Online Beit Midrash",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
-          },
-          {
-            "title": "The Nighters Chess Club – Children",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/the-nighters-chess-club-children/"
-          },
-          {
             "title": "Tel Aviv | Claude Content Meetup",
             "date": null,
             "time": "",
             "link": "https://www.nbn.org.il/events/tel-aviv-claude-content-meetup/"
+          },
+          {
+            "title": "Evening Hebrew Club",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/evening-hebrew-club/"
+          },
+          {
+            "title": "From Ancient Roots to Modern Conflict: Understanding the Middle East with Charlotte Korchak",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/from-ancient-roots-to-modern-conflict-understanding-israel-the-arab-world-the-palestinians-with-charlotte-korchak/"
+          },
+          {
+            "title": "CONVERSATIONAL HEBREW WORKSHOPS",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/conversational-hebrew-workshops/"
           }
         ],
         "Pardes": [
