@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-22T01:58:12.751Z",
+  "lastRun": "2026-12-22T08:45:42.081Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "no feed, no scannable items, nothing in the news last 48h",
@@ -20,16 +20,16 @@
     "Leumit": "no feed, no scannable items, nothing in the news last 48h",
     "Ben Gurion Airport": "page HTTP 404",
     "El Al": "no feed, no scannable items, nothing in the news last 48h",
-    "Israir": "no feed, no scannable items, nothing in the news last 48h",
+    "Israir": "ok via page-scan (1 items) — no RSS found",
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
-    "Superbus": "ok via page-scan (4 items) — no RSS found",
+    "Superbus": "blocked: robots.txt unreachable — skipping to be safe",
     "Dan": "ok via page-scan (3 items) — no RSS found",
     "Rav-Kav": "ok via page-scan (5 items) — no RSS found",
     "Bezeq": "no feed, no scannable items, nothing in the news last 48h",
     "Israel Electric Corporation": "blocked: robots.txt disallows this path",
-    "Cellcom": "no feed, no scannable items, nothing in the news last 48h",
+    "Cellcom": "blocked: robots.txt unreachable — skipping to be safe",
     "Partner": "blocked: robots.txt disallows this path",
     "HOT": "blocked: robots.txt unreachable — skipping to be safe",
     "AACI": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,10 +61,10 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-22T01:58:12.750Z",
+      "lastRun": "2026-12-22T08:45:42.079Z",
       "sent": 0,
       "sources": {
-        "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
+        "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (9 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
         "Jerusalem Municipality": "blocked: robots.txt unreachable — skipping to be safe",
         "Reconnect Shiurim": "ok via https://reconnectshiurim.com/?post_type=product&feed=rss2 (10)",
@@ -121,6 +121,12 @@
         ],
         "The Kotel": [
           {
+            "title": "A Nation of Lions – Parashat Vayechi",
+            "date": null,
+            "time": "",
+            "link": "https://thekotel.org/en/159021/"
+          },
+          {
             "title": "Preserving the Home We Have Built – The Fast of Asara B’Tevet",
             "date": null,
             "time": "",
@@ -143,12 +149,6 @@
             "date": null,
             "time": "",
             "link": "https://thekotel.org/en/158483/"
-          },
-          {
-            "title": "A Chain of Small Miracles – Parashat Vayeshev",
-            "date": null,
-            "time": "",
-            "link": "https://thekotel.org/en/158282/"
           }
         ],
         "Jerusalem Municipality": [],
@@ -219,34 +219,34 @@
         ],
         "Nefesh B'Nefesh": [
           {
+            "title": "Winter Break Learning Intensive",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/winter-break-learning-intensive-nothing-new-under-the-sun-enduring-dilemmas-of-being-a-jew/"
+          },
+          {
+            "title": "Memoir Workshop with Carol Ungar",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/memoir-workshop-with-carol-ungar/"
+          },
+          {
+            "title": "The Nighters Chess Club – Adults",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/the-nighters-chess-club-adults/"
+          },
+          {
             "title": "Nishmat Online Beit Midrash",
             "date": null,
             "time": "",
             "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
           },
           {
-            "title": "Neve Tzedek Walking Tour and Pizza at Teder",
+            "title": "The Nighters Chess Club – Children",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/neve-tzedek-walking-tour-and-pizza-at-teder/"
-          },
-          {
-            "title": "Find Your Career Path in Israel",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/find-your-career-path-in-israel/"
-          },
-          {
-            "title": "Open House M.A. in Visual Art Therapy The Only Visual Art Therapy M.A. in Israel Taught Entirely in English",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/open-house-m-a-in-visual-art-therapy-the-only-visual-art-therapy-m-a-in-israel-taught-entirely-in-english/"
-          },
-          {
-            "title": "Cafe Oleh | Winter 2026-2027",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/cafe-oleh-winter-2026-2027/"
+            "link": "https://www.nbn.org.il/events/the-nighters-chess-club-children/"
           }
         ],
         "Pardes": [
