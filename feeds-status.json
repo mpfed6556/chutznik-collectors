@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-23T15:44:28.192Z",
+  "lastRun": "2026-12-23T21:02:45.852Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "no feed, no scannable items, nothing in the news last 48h",
@@ -24,7 +24,7 @@
     "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
-    "Superbus": "blocked: robots.txt unreachable — skipping to be safe",
+    "Superbus": "ok via page-scan (4 items) — no RSS found",
     "Dan": "ok via page-scan (3 items) — no RSS found",
     "Rav-Kav": "ok via page-scan (5 items) — no RSS found",
     "Bezeq": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,8 +61,8 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-23T15:44:28.191Z",
-      "sent": 1,
+      "lastRun": "2026-12-23T21:02:45.850Z",
+      "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
         "Nefesh B'Nefesh Jobs": "ok via RSS (1 items)",
@@ -72,7 +72,7 @@
         "iTravelJerusalem hints": "40 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId D24r4JAtagRMplyGvuu4E",
         "iTravelJerusalem": "40 cards, nothing new (20 distinct)",
         "Fun In Jerusalem": "ok via https://funinjerusalem.com/events/?ical=1 (10 upcoming)",
-        "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (11 upcoming)",
+        "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (10 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (2 upcoming)",
         "Beit Avi Chai": "ok via https://www.bac.org.il/en/events (6 upcoming)",
         "Jerusalem Theatre": "no events · HTTP 404",
@@ -187,12 +187,6 @@
         ],
         "OU Israel Center": [
           {
-            "title": "Dorot Choir Performance in Beit Shemesh",
-            "date": "2026-12-22",
-            "time": "19:30",
-            "link": "https://www.ouisrael.org/events/dorotbeitshemesh/"
-          },
-          {
             "title": "Machon Hamikdash Tiyul - Sefer Yechezkel",
             "date": "2026-12-28",
             "time": "09:45",
@@ -215,6 +209,12 @@
             "date": "2026-12-31",
             "time": "",
             "link": "https://www.ouisrael.org/events/test-confirmation/"
+          },
+          {
+            "title": "Atid Shabbat Dinner",
+            "date": "2027-01-01",
+            "time": "18:00",
+            "link": "https://www.ouisrael.org/events/atid-shabbat-dinner/"
           }
         ],
         "Nefesh B'Nefesh": [
