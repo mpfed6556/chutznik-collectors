@@ -213,6 +213,7 @@ const V_HOSTS = new Set(['Romema Community Center', 'OU Israel Center', 'Beit Av
 const V_NEAR = /(?:\bnear(?:by)?|\bclose to|\bnext to|\bsteps? (?:from|to|away)|\bwalk(?:ing)?(?: distance)?(?: from| to)?|\bmin(?:ute)?s?\.? (?:from|to|walk|away)|\bacross from|\bopposite|\bbehind|\bbeside|\bby the|\btoward|\bview of|\boverlooking|\bbetween|\bdeliver\w*(?: to)?|ליד|קרוב|סמוך|מול|דקות|הליכה|משלוח\w*)[^\n.!?]{0,40}$/i;
 const V_AT = /(?:@|📍|\bat|\bin|\binside|\bvenue|\blocation|\bwhere|\bplace|\bmeet(?:ing)? (?:at|in)|מיקום|מקום|כתובת|איפה)\s*[:\-–]?\s*(?:the\s+|ה)?(?:new\s+|beautiful\s+|famous\s+)?[*_"“]*$|(?:^|[\s(])[בל]ה?$/i;
 const V_RENTAL = /rent|apartment|sublet|real estate|housing|דירה|השכרה/i;
+const HOME_POST = /rental|for sale|real estate|housing/i;
 // strict (30 Nov 2026): true — only a place the words say the thing is held AT ("at the Nevat Yisrael pool", "📍 Hadarya",
 // "in the National Library"); 'title' — only a place named in the title. Not a host named somewhere in the words. For an
 // event such a place comes before any street address in the post, which is often the organiser's office.
@@ -250,7 +251,11 @@ function geocodePosts(ix, updates, posts) {
   const each = (p, key) => {
     if (!p || p.deleted || (p.status && p.status !== 'public')) return;
     // the title and the address field are addresses by their place: marked, so a number the map lacks may be worked out there
-    const text = [p.title ? '📍 ' + p.title : '', p.memo, p.contactAddress ? '📍 ' + p.contactAddress : '', p.picText].filter(Boolean).join('\n');
+    let text = [p.title ? '📍 ' + p.title : '', p.memo, p.contactAddress ? '📍 ' + p.contactAddress : '', p.picText].filter(Boolean).join('\n');
+    // a home to rent or to buy stands where the home is, never at the agent's office or at the place it says it is near (Miriam,
+    // 24 Dec 2026: "Anywhere that the location and post have no connection" — an agency's every listing stood on "Main Office:
+    // 35 Emek Refaim"). What follows "office" on its line, and what follows "near", "next to", "across from", is not read for it.
+    if (HOME_POST.test([].concat(p.types || [], p.category || []).join(' '))) text = text.replace(/(?:\b(?:main|our|head)\s+offices?\b|\boffices?\s*[:–-]|משרדנו|משרד\s+ראשי|המשרד\s*[:–-])[^\n]{0,90}/gi, ' ').replace(/(?:\bnear(?:by)?|\bnext\s+to|\bclose\s+to|\bacross\s+from|\bopposite|\bwalk(?:ing)?\s+(?:distance\s+)?(?:to|from)|\bminutes?\s+(?:walk\s+)?(?:to|from)|ליד|מול|קרוב\s+ל)[^\n.!]{0,70}/gi, ' ');
     // an event: the place its title names, or the place its words say it is held at, comes before a street address (which is
     // often the organiser's office). Anything else — a doctor, a shop, a question — keeps its own address first.
     const ev = /event/i.test([].concat(p.types || [], p.category || []).join(' '));
