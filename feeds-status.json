@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-24T01:23:27.545Z",
+  "lastRun": "2026-12-24T07:38:50.272Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "no feed, no scannable items, nothing in the news last 48h",
@@ -55,13 +55,13 @@
     "Tipat Chalav (Family Health Centers)": "page HTTP 404",
     "Harel Insurance": "blocked: robots.txt unreachable — skipping to be safe",
     "Israel Nature & Parks Authority": "blocked: robots.txt unreachable — skipping to be safe",
-    "Chaim V'Chessed": "no feed, no scannable items, nothing in the news last 48h",
+    "Chaim V'Chessed": "blocked: robots.txt unreachable — skipping to be safe",
     "Moovit": "ok via RSS (6 items)",
     "Hadassah Medical Center": "blocked: robots.txt unreachable — skipping to be safe",
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-24T01:23:27.544Z",
+      "lastRun": "2026-12-24T07:38:50.271Z",
       "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
