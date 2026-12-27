@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-27T08:04:00.470Z",
+  "lastRun": "2026-12-27T15:19:00.981Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "no feed, no scannable items, nothing in the news last 48h",
@@ -21,7 +21,7 @@
     "Ben Gurion Airport": "page HTTP 404",
     "El Al": "no feed, no scannable items, nothing in the news last 48h",
     "Israir": "ok via page-scan (1 items) — no RSS found",
-    "Arkia": "blocked: robots.txt unreachable — skipping to be safe",
+    "Arkia": "page HTTP 403",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
     "Superbus": "ok via page-scan (4 items) — no RSS found",
@@ -61,7 +61,7 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-27T08:04:00.469Z",
+      "lastRun": "2026-12-27T15:19:00.979Z",
       "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
@@ -219,34 +219,34 @@
         ],
         "Nefesh B'Nefesh": [
           {
-            "title": "ACADEMY BY SAR-EL",
+            "title": "Nishmat Online Beit Midrash",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/academy-by-sar-el/"
+            "link": "https://www.nbn.org.il/events/nishmat-online-beit-midrash/"
           },
           {
-            "title": "Mat Club Tel Aviv | Mat & Matcha is Back!",
+            "title": "Shefa, a course on Torah and AI",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/mat-club-tel-aviv-mat-matcha-is-back/"
+            "link": "https://www.nbn.org.il/events/shefa-a-course-on-torah-and-ai/"
           },
           {
-            "title": "Winter at the Mesila Park",
+            "title": "Night Seder Program!",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/winter-at-the-mesila-park/"
+            "link": "https://www.nbn.org.il/events/night-seder-program/"
           },
           {
-            "title": "Shabbat Dinner – Parshat Vayechi",
+            "title": "How To Find Work The “Israeli Way”",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/shabbat-dinner-parshat-vayechi/"
+            "link": "https://www.nbn.org.il/events/how-to-find-work-the-israeli-way-3/"
           },
           {
-            "title": "MielureTLV Shabbat Supper Club",
+            "title": "Olim Toolbox Talks",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/mieluretlv-shabbat-supper-club/"
+            "link": "https://www.nbn.org.il/events/olim-toolbox-talks/"
           }
         ],
         "Pardes": [
