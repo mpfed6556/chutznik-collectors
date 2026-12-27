@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-27T15:19:00.981Z",
+  "lastRun": "2026-12-27T19:56:51.312Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "no feed, no scannable items, nothing in the news last 48h",
@@ -15,12 +15,12 @@
     "Home Front Command": "blocked: robots.txt unreachable — skipping to be safe",
     "Employment Service": "no feed, no scannable items, nothing in the news last 48h",
     "Meuhedet": "no feed, no scannable items, nothing in the news last 48h",
-    "Clalit": "blocked: robots.txt unreachable — skipping to be safe",
+    "Clalit": "no feed, no scannable items, nothing in the news last 48h",
     "Maccabi": "no feed, no scannable items, nothing in the news last 48h",
     "Leumit": "no feed, no scannable items, nothing in the news last 48h",
     "Ben Gurion Airport": "page HTTP 404",
     "El Al": "no feed, no scannable items, nothing in the news last 48h",
-    "Israir": "ok via page-scan (1 items) — no RSS found",
+    "Israir": "no feed, no scannable items, nothing in the news last 48h",
     "Arkia": "page HTTP 403",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
@@ -36,13 +36,13 @@
     "Janglo": "ok via page-scan (5 items) — no RSS found",
     "Gvahim": "blocked: robots.txt disallows this path",
     "AllJobs": "blocked: robots.txt disallows this path",
-    "Drushim": "ok via page-scan (4 items) — no RSS found",
+    "Drushim": "blocked: robots.txt unreachable — skipping to be safe",
     "Jerusalem Light Rail (Cfir)": "no feed, no scannable items, nothing in the news last 48h",
     "JET Jerusalem Transportation": "blocked: robots.txt unreachable — skipping to be safe",
     "Tel Aviv Light Rail (Dankal)": "blocked: robots.txt unreachable — skipping to be safe",
     "Kavim": "blocked: robots.txt unreachable — skipping to be safe",
     "Metropoline": "no feed, no scannable items, nothing in the news last 48h",
-    "Israel Post": "no feed, no scannable items, nothing in the news last 48h",
+    "Israel Post": "blocked: robots.txt unreachable — skipping to be safe",
     "Kol Zchut (All Rights)": "page HTTP 403",
     "Beit Shemesh Municipality": "blocked: robots.txt unreachable — skipping to be safe",
     "Hagihon (Jerusalem Water)": "blocked: robots.txt unreachable — skipping to be safe",
@@ -61,7 +61,7 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-27T15:19:00.979Z",
+      "lastRun": "2026-12-27T19:56:51.311Z",
       "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
@@ -121,6 +121,12 @@
         ],
         "The Kotel": [
           {
+            "title": "A Cry of Faith – Parashat Shemot",
+            "date": null,
+            "time": "",
+            "link": "https://thekotel.org/en/159029/"
+          },
+          {
             "title": "A Nation of Lions – Parashat Vayechi",
             "date": null,
             "time": "",
@@ -143,12 +149,6 @@
             "date": null,
             "time": "",
             "link": "https://thekotel.org/en/158555/"
-          },
-          {
-            "title": "The Polygraph of the Heart – Miketz – Chanukah",
-            "date": null,
-            "time": "",
-            "link": "https://thekotel.org/en/158483/"
           }
         ],
         "Jerusalem Municipality": [],
