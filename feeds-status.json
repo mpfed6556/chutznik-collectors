@@ -1,12 +1,12 @@
 {
-  "lastRun": "2026-12-29T13:07:34.033Z",
+  "lastRun": "2026-12-29T20:49:34.792Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "no feed, no scannable items, nothing in the news last 48h",
     "Population & Immigration Authority": "no feed, no scannable items, nothing in the news last 48h",
     "Ministry of Interior": "no feed, no scannable items, nothing in the news last 48h",
     "Ministry of Health": "no feed, no scannable items, nothing in the news last 48h",
-    "gov.il News": "unreachable: fetch failed",
+    "gov.il News": "no feed, no scannable items, nothing in the news last 48h",
     "Tax Authority": "no feed, no scannable items, nothing in the news last 48h",
     "Ministry of Housing": "no feed, no scannable items, nothing in the news last 48h",
     "Ministry of Education": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,7 +61,7 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-29T13:07:34.032Z",
+      "lastRun": "2026-12-29T20:49:34.791Z",
       "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
@@ -194,18 +194,6 @@
             "link": "https://www.nbn.org.il/events/memoir-workshop-with-carol-ungar/"
           },
           {
-            "title": "Mahjong Afternoon",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/mahjong-afternoon-9/"
-          },
-          {
-            "title": "The Nighters Chess Club – Adults",
-            "date": null,
-            "time": "",
-            "link": "https://www.nbn.org.il/events/the-nighters-chess-club-adults/"
-          },
-          {
             "title": "Nishmat Online Beit Midrash",
             "date": null,
             "time": "",
@@ -216,6 +204,18 @@
             "date": null,
             "time": "",
             "link": "https://www.nbn.org.il/events/the-nighters-chess-club-children/"
+          },
+          {
+            "title": "Evening Hebrew Club",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/evening-hebrew-club/"
+          },
+          {
+            "title": "CONVERSATIONAL HEBREW WORKSHOPS",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/conversational-hebrew-workshops/"
           }
         ],
         "Pardes": [
