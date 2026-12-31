@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-31T03:08:34.314Z",
+  "lastRun": "2026-12-31T10:50:30.950Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,7 +61,7 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2026-12-31T03:08:34.312Z",
+      "lastRun": "2026-12-31T10:50:30.949Z",
       "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
@@ -69,8 +69,8 @@
         "Jerusalem Municipality": "blocked: robots.txt unreachable — skipping to be safe",
         "Reconnect Shiurim": "ok via https://reconnectshiurim.com/?post_type=product&feed=rss2 (10)",
         "The Kotel": "ok via https://thekotel.org/en/feed/ (10)",
-        "iTravelJerusalem hints": "20 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId vv5KApkn3cENHjDg0etQu",
-        "iTravelJerusalem": "20 cards, nothing new (20 distinct)",
+        "iTravelJerusalem hints": "19 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId vv5KApkn3cENHjDg0etQu",
+        "iTravelJerusalem": "19 cards, nothing new (19 distinct)",
         "Fun In Jerusalem": "no events · HTTP 403",
         "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (9 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (2 upcoming)",
@@ -188,34 +188,34 @@
         ],
         "Nefesh B'Nefesh": [
           {
-            "title": "Art Wednesday",
+            "title": "The Magical Hula Valley: A Birdwatching Bus Tour",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/art-wednesday/"
+            "link": "https://www.nbn.org.il/events/the-magical-hula-valley-a-birdwatching-bus-tour/"
           },
           {
-            "title": "Cafe Oleh Conversations | Winter 2026-2027",
-            "date": null,
-            "time": "7 pm",
-            "link": "https://www.nbn.org.il/events/cafe-oleh-conversations-winter-2026-2027/"
-          },
-          {
-            "title": "Electro Acoustic and Song (Tribe Tel Aviv)",
+            "title": "New Years Eve Happy Hour",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/electro-acoustic-and-song-tribe-tel-aviv/"
+            "link": "https://www.nbn.org.il/events/new-years-eve-happy-hour/"
           },
           {
-            "title": "Open Mic Night | For Young Professionals",
+            "title": "Camp Dror Givot Eden Open House!",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/open-mic-night-for-young-professionals/"
+            "link": "https://www.nbn.org.il/events/camp-dror-givot-eden-open-house/"
           },
           {
-            "title": "Camp Dror Modiin Open House",
+            "title": "Night Seder Program!",
             "date": null,
             "time": "",
-            "link": "https://www.nbn.org.il/events/camp-dror-modiin-open-house/"
+            "link": "https://www.nbn.org.il/events/night-seder-program/"
+          },
+          {
+            "title": "Chiburim Cozmim – Crafts & Wine: A Vision-Board Night",
+            "date": null,
+            "time": "",
+            "link": "https://www.nbn.org.il/events/chiburim-cozmim-crafts-wine-a-vision-board-night/"
           }
         ],
         "Pardes": [
