@@ -1,5 +1,5 @@
 {
-  "lastRun": "2027-01-01T12:52:37.040Z",
+  "lastRun": "2027-01-01T20:40:12.589Z",
   "orgs": {
     "Bituach Leumi": "ok via page-scan (5 items) — no RSS found",
     "Ministry of Aliyah & Integration": "no feed, no scannable items, nothing in the news last 48h",
@@ -24,7 +24,7 @@
     "Arkia": "page HTTP 403",
     "Israel Railways": "blocked: robots.txt unreachable — skipping to be safe",
     "Egged": "no feed, no scannable items, nothing in the news last 48h",
-    "Superbus": "ok via page-scan (4 items) — no RSS found",
+    "Superbus": "blocked: robots.txt unreachable — skipping to be safe",
     "Dan": "ok via page-scan (3 items) — no RSS found",
     "Rav-Kav": "ok via page-scan (5 items) — no RSS found",
     "Bezeq": "no feed, no scannable items, nothing in the news last 48h",
@@ -61,7 +61,7 @@
     "Shaare Zedek Medical Center": "blocked: robots.txt disallows this path",
     "Herzog Medical Center": "ok via page-scan (5 items) — no RSS found",
     "_events": {
-      "lastRun": "2027-01-01T12:52:37.038Z",
+      "lastRun": "2027-01-01T20:40:12.587Z",
       "sent": 0,
       "sources": {
         "Nefesh B'Nefesh": "ok via https://www.nbn.org.il/events/feed/ (10 upcoming)",
@@ -69,8 +69,8 @@
         "Jerusalem Municipality": "blocked: robots.txt unreachable — skipping to be safe",
         "Reconnect Shiurim": "ok via https://reconnectshiurim.com/?post_type=product&feed=rss2 (10)",
         "The Kotel": "ok via https://thekotel.org/en/feed/ (10)",
-        "iTravelJerusalem hints": "18 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId vv5KApkn3cENHjDg0etQu",
-        "iTravelJerusalem": "18 cards, nothing new (18 distinct)",
+        "iTravelJerusalem hints": "17 cards · card keys: id,name,body,previewAltText,previewCaption,previewURL,entity_infos,startDate,endDate,startTime,endTime,priceAmount,priceCurrency,urlPath,location,itemType,trueID,googleReviewCount,googleReviewRating,eventListingDate,minPrice,hideDates · buildId vv5KApkn3cENHjDg0etQu",
+        "iTravelJerusalem": "17 cards, nothing new (17 distinct)",
         "Fun In Jerusalem": "no events · HTTP 403",
         "OU Israel Center": "ok via https://www.ouisrael.org/events/?ical=1 (7 upcoming)",
         "Pardes": "ok via https://www.pardes.org.il/events/feed/ (2 upcoming)",
